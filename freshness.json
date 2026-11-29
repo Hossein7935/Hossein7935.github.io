@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-29T17:20:43.597Z",
+ "checkedAt": "2026-11-29T22:14:11.364Z",
  "today": "2026-11-29",
  "summary": {
   "info": 13,
@@ -109,8 +109,8 @@
   {
    "page": "USA · Seite 1",
    "label": "DXY",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-29",
+   "srcDate": "2026-11-29",
    "source": "Yahoo DX-Y.NYB",
    "status": "ok",
    "note": ""
@@ -599,7 +599,7 @@
    "srcDate": "2026-11-27",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.712 · TradingView 4.712"
+   "note": "Seite 4.716 · TradingView 4.716"
   },
   {
    "page": "AUS",
@@ -608,7 +608,7 @@
    "srcDate": "2026-11-27",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.851 · TradingView 4.851"
+   "note": "Seite 4.852 · TradingView 4.852"
   },
   {
    "page": "AUS",
