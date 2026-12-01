@@ -1,10 +1,11 @@
 {
- "checkedAt": "2026-12-01T05:11:12.606Z",
+ "checkedAt": "2026-12-01T23:16:37.355Z",
  "today": "2026-12-01",
  "summary": {
   "info": 13,
-  "ok": 49,
-  "alt": 7
+  "ok": 50,
+  "alt": 2,
+  "fehler": 4
  },
  "items": [
   {
@@ -19,8 +20,8 @@
   {
    "page": "USA · Seite 1",
    "label": "Leitzins (Fed-Zielspanne)",
-   "pageDate": "2026-11-30",
-   "srcDate": "2026-11-30",
+   "pageDate": "2026-12-01",
+   "srcDate": "2026-12-01",
    "source": "FRED DFEDTARU",
    "status": "ok",
    "note": ""
@@ -32,7 +33,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.774 · TradingView 4.774"
+   "note": "Seite 4.851 · TradingView 4.851"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +42,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.976 · TradingView 4.976"
+   "note": "Seite 5.066 · TradingView 5.066"
   },
   {
    "page": "USA · Seite 1",
@@ -55,20 +56,20 @@
   {
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 5 Jahre",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-30",
+   "pageDate": "2026-11-30",
+   "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
-   "status": "alt",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 404"
   },
   {
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 10 Jahre",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-30",
+   "pageDate": "2026-11-30",
+   "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
-   "status": "alt",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 404"
   },
   {
    "page": "USA · Seite 1",
@@ -109,10 +110,10 @@
   {
    "page": "USA · Seite 1",
    "label": "DXY",
-   "pageDate": "2026-11-30",
+   "pageDate": "2026-12-01",
    "srcDate": "2026-12-01",
    "source": "Yahoo DX-Y.NYB",
-   "status": "alt",
+   "status": "ok",
    "note": ""
   },
   {
@@ -127,8 +128,8 @@
   {
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "FRED BAMLH0A3HYCEY",
    "status": "ok",
    "note": ""
@@ -136,10 +137,10 @@
   {
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
-   "pageDate": "2026-10-01",
+   "pageDate": "2026-12-01",
    "srcDate": "2026-12-01",
    "source": "Yahoo HG=F",
-   "status": "alt",
+   "status": "ok",
    "note": ""
   },
   {
@@ -154,8 +155,8 @@
   {
    "page": "USA · Seite 3",
    "label": "EFFR",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -163,8 +164,8 @@
   {
    "page": "USA · Seite 3",
    "label": "SOFR",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -172,8 +173,8 @@
   {
    "page": "USA · Seite 3",
    "label": "IORB",
-   "pageDate": "2026-12-01",
-   "srcDate": "2026-12-01",
+   "pageDate": "2026-12-02",
+   "srcDate": "2026-12-02",
    "source": "FRED IORB",
    "status": "ok",
    "note": ""
@@ -190,7 +191,7 @@
   {
    "page": "USA · Seite 4",
    "label": "Zinsstruktur nominal",
-   "pageDate": "2026-11-27",
+   "pageDate": "2026-11-30",
    "srcDate": "2026-12-01",
    "source": "Treasury + TradingView",
    "status": "alt",
@@ -199,11 +200,11 @@
   {
    "page": "USA · Seite 4",
    "label": "Zinsstruktur TIPS 10Y",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-30",
+   "pageDate": "2026-11-30",
+   "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
-   "status": "alt",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 404"
   },
   {
    "page": "USA · Seite 4",
@@ -217,8 +218,8 @@
   {
    "page": "USA · Seite 4",
    "label": "SOFR 30-Tage-Ø",
-   "pageDate": "2026-11-30",
-   "srcDate": "2026-11-30",
+   "pageDate": "2026-12-01",
+   "srcDate": "2026-12-01",
    "source": "NY Fed SOFRAI",
    "status": "ok",
    "note": ""
@@ -235,8 +236,8 @@
   {
    "page": "USA · Seite 5",
    "label": "Fed Funds Volumen",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -253,8 +254,8 @@
   {
    "page": "USA · Seite 6",
    "label": "MOVE Index",
-   "pageDate": "2026-11-30",
-   "srcDate": "2026-11-30",
+   "pageDate": "2026-12-01",
+   "srcDate": "2026-12-01",
    "source": "Yahoo ^MOVE",
    "status": "ok",
    "note": ""
@@ -272,10 +273,10 @@
    "page": "USA · Seite 7",
    "label": "TIPS 5Y / 10Y",
    "pageDate": "2026-11-30",
-   "srcDate": "2026-11-30",
+   "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 404"
   },
   {
    "page": "USA · Repo-Markt",
@@ -289,8 +290,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo TRI Volumen / Satz",
-   "pageDate": "2026-11-25",
-   "srcDate": "2026-11-25",
+   "pageDate": "2026-11-27",
+   "srcDate": "2026-11-27",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -298,8 +299,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo DVP Volumen / Satz",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -397,8 +398,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "High-Yield-OAS",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "FRED BAMLH0A0HYM2",
    "status": "ok",
    "note": ""
@@ -406,8 +407,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "Investment-Grade-OAS",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "FRED BAMLC0A0CM",
    "status": "ok",
    "note": ""
@@ -415,8 +416,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "Ausfallprämie Baa − Aaa",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "FRED DBAA",
    "status": "ok",
    "note": ""
@@ -455,7 +456,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.084 · TradingView 3.084"
+   "note": "Seite 3.160 · TradingView 3.160"
   },
   {
    "page": "DEU",
@@ -464,7 +465,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.241 · TradingView 3.241"
+   "note": "Seite 3.337 · TradingView 3.337"
   },
   {
    "page": "DEU",
@@ -491,7 +492,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.460 · TradingView 3.460"
+   "note": "Seite 3.561 · TradingView 3.561"
   },
   {
    "page": "FRA",
@@ -500,7 +501,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.611 · TradingView 4.611"
+   "note": "Seite 4.714 · TradingView 4.714"
   },
   {
    "page": "FRA",
@@ -527,7 +528,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.832 · TradingView 1.832"
+   "note": "Seite 1.826 · TradingView 1.826"
   },
   {
    "page": "JPN",
@@ -536,7 +537,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.656 · TradingView 2.656"
+   "note": "Seite 2.672 · TradingView 2.672"
   },
   {
    "page": "JPN",
@@ -563,7 +564,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:CN02Y",
    "status": "ok",
-   "note": "Seite 1.178 · TradingView 1.178"
+   "note": "Seite 1.227 · TradingView 1.227"
   },
   {
    "page": "CHN",
@@ -572,7 +573,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:CN10Y",
    "status": "ok",
-   "note": "Seite 1.564 · TradingView 1.564"
+   "note": "Seite 1.593 · TradingView 1.593"
   },
   {
    "page": "CHN",
@@ -599,7 +600,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.748 · TradingView 4.749"
+   "note": "Seite 4.768 · TradingView 4.768"
   },
   {
    "page": "AUS",
@@ -608,7 +609,7 @@
    "srcDate": "2026-12-01",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.862 · TradingView 4.863"
+   "note": "Seite 4.908 · TradingView 4.908"
   },
   {
    "page": "AUS",
