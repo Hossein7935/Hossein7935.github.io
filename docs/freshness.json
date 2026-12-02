@@ -1,11 +1,11 @@
 {
- "checkedAt": "2026-12-02T18:17:10.086Z",
+ "checkedAt": "2026-12-02T18:54:00.583Z",
  "today": "2026-12-02",
  "summary": {
   "info": 13,
-  "ok": 48,
+  "ok": 50,
   "alt": 2,
-  "fehler": 6
+  "fehler": 4
  },
  "items": [
   {
@@ -33,7 +33,7 @@
    "srcDate": "2026-12-02",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.858 · TradingView 4.856"
+   "note": "Seite 4.864 · TradingView 4.862"
   },
   {
    "page": "USA · Seite 1",
@@ -42,7 +42,7 @@
    "srcDate": "2026-12-02",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.070 · TradingView 5.068"
+   "note": "Seite 5.072 · TradingView 5.074"
   },
   {
    "page": "USA · Seite 1",
@@ -84,19 +84,19 @@
    "page": "USA · Seite 1",
    "label": "Haushaltsdefizit (MTS)",
    "pageDate": "2026-10",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED MTSDS133FMS",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 404"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
    "label": "Reales BIP (Chart)",
    "pageDate": "2026-07",
-   "srcDate": "—",
+   "srcDate": "2026-07-01",
    "source": "FRED A191RL1Q225SBEA",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 404"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
@@ -528,7 +528,7 @@
    "srcDate": "2026-12-02",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.863 · TradingView 1.863"
+   "note": "Seite 1.848 · TradingView 1.848"
   },
   {
    "page": "JPN",
@@ -537,7 +537,7 @@
    "srcDate": "2026-12-02",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.715 · TradingView 2.715"
+   "note": "Seite 2.719 · TradingView 2.719"
   },
   {
    "page": "JPN",
@@ -600,7 +600,7 @@
    "srcDate": "2026-12-02",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.779 · TradingView 4.779"
+   "note": "Seite 4.772 · TradingView 4.772"
   },
   {
    "page": "AUS",
@@ -609,7 +609,7 @@
    "srcDate": "2026-12-02",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.914 · TradingView 4.914"
+   "note": "Seite 4.919 · TradingView 4.919"
   },
   {
    "page": "AUS",
