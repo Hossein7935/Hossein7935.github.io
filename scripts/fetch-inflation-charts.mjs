@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 
 /**
- * Monthly/quarterly CPI → YoY charts (FRED + TradingView snapshot for Japan).
+ * Monthly/quarterly CPI → YoY charts (FRED + TradingView snapshot).
  */
 const MONTHLY = {
   USA: 'CPIAUCSL',
@@ -22,7 +22,7 @@ const QUARTERLY = {
   JPN: 'JPNCPIALLQINMEI'
 };
 
-const UA = 'MacroWatch/1.7 (+https://hossein7935.github.io/)';
+const UA = 'MacroWatch/1.8 (+https://hossein7935.github.io/)';
 
 async function fredCsv(id, start) {
   const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${start}`;
@@ -95,7 +95,7 @@ function looksLikeYoY(rows) {
   return Math.max(...vals) < 30;
 }
 
-async function tvInflationSnapshot(ticker) {
+async function tvSnapshot(tickers) {
   const r = await fetch('https://scanner.tradingview.com/global/scan', {
     method: 'POST',
     headers: {
@@ -104,7 +104,7 @@ async function tvInflationSnapshot(ticker) {
       'User-Agent': UA
     },
     body: JSON.stringify({
-      symbols: { tickers: [ticker], query: { types: [] } },
+      symbols: { tickers, query: { types: [] } },
       columns: ['close', 'description']
     }),
     signal: AbortSignal.timeout(30000),
@@ -112,13 +112,18 @@ async function tvInflationSnapshot(ticker) {
   });
   if (!r.ok) throw new Error(`TV HTTP ${r.status}`);
   const j = await r.json();
-  const row = (j.data || []).find(x => x.s === ticker) || (j.data || [])[0];
-  const v = row?.d?.[0];
-  if (v == null || !Number.isFinite(Number(v))) throw new Error('TV no value');
-  return {
-    period: new Date().toISOString().slice(0, 7),
-    value: Math.round(Number(v) * 100) / 100
-  };
+  for (const ticker of tickers) {
+    const row = (j.data || []).find(x => x.s === ticker);
+    const v = row?.d?.[0];
+    if (v != null && Number.isFinite(Number(v))) {
+      return {
+        period: new Date().toISOString().slice(0, 7),
+        value: Math.round(Number(v) * 100) / 100,
+        source: `TradingView · ${ticker}`
+      };
+    }
+  }
+  throw new Error('TV no value');
 }
 
 const payload = JSON.parse(fs.readFileSync('data.json', 'utf8'));
@@ -130,15 +135,33 @@ function mergeHist(prev, next) {
   const map = new Map();
   for (const p of prev || []) {
     if (p?.period != null && Number.isFinite(Number(p.value)))
-      map.set(String(p.period).slice(0, 7), Number(p.value));
+      map.set(String(p.period).slice(0, 7), {
+        value: Number(p.value),
+        interp: !!p.interp
+      });
   }
   for (const p of next || []) {
     if (p?.period != null && Number.isFinite(Number(p.value)))
-      map.set(String(p.period).slice(0, 7), Number(p.value));
+      map.set(String(p.period).slice(0, 7), {
+        value: Number(p.value),
+        interp: !!p.interp
+      });
   }
   return [...map.entries()]
     .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([period, value]) => ({ period, value: Math.round(value * 100) / 100 }));
+    .map(([period, o]) => ({
+      period,
+      value: Math.round(o.value * 100) / 100,
+      ...(o.interp ? { interp: true } : {})
+    }));
+}
+
+/** Prefer YYYY-MM over yearly YYYY for "current" */
+function bestCurrent(hist) {
+  if (!hist || !hist.length) return null;
+  const monthly = hist.filter(p => String(p.period).length >= 7);
+  if (monthly.length) return monthly[monthly.length - 1];
+  return hist[hist.length - 1];
 }
 
 async function loadCountry(id, seriesId, fallbackId) {
@@ -172,16 +195,29 @@ async function loadCountry(id, seriesId, fallbackId) {
     }
   }
   yoy = yoy.filter(p => p.period >= '2018-01');
-  if (!yoy.length && prev.length) yoy = prev;
-  if (!yoy.length) throw new Error('keine YoY-Punkte');
-  histories[`${id}-inflation`] = mergeHist(prev, yoy).slice(-120);
-  const last = histories[`${id}-inflation`].at(-1);
-  if (last && data[id]) {
+  // drop pure year points that sit after monthly (IMF pollution)
+  const merged = mergeHist(prev, yoy).filter(p => {
+    if (String(p.period).length === 4) {
+      // keep annual only if no monthly in that year
+      const hasM = yoy.some(x => String(x.period).startsWith(p.period + '-'));
+      return !hasM;
+    }
+    return true;
+  });
+  if (!merged.length && prev.length) {
+    histories[`${id}-inflation`] = prev;
+  } else if (!merged.length) {
+    throw new Error('keine YoY-Punkte');
+  } else {
+    histories[`${id}-inflation`] = merged.slice(-120);
+  }
+  const last = bestCurrent(histories[`${id}-inflation`]);
+  if (last) {
+    data[id] = data[id] || {};
     data[id].inflation = {
-      ...(data[id].inflation || {}),
       value: last.value,
       date: last.period,
-      source: (data[id].inflation && data[id].inflation.source) || `FRED · ${seriesId} YoY`
+      source: `FRED · ${seriesId} / fallback YoY`
     };
   }
 }
@@ -194,7 +230,8 @@ for (const [id, sid] of Object.entries(MONTHLY)) {
   }
 }
 for (const [id, sid] of Object.entries(QUARTERLY)) {
-  const n = (histories[`${id}-inflation`] || []).length;
+  const n = (histories[`${id}-inflation`] || []).filter(p => String(p.period).length >= 7)
+    .length;
   if (n >= 12) continue;
   try {
     await loadCountry(id, sid, MONTHLY_FB[id] || null);
@@ -203,22 +240,41 @@ for (const [id, sid] of Object.entries(QUARTERLY)) {
   }
 }
 
-try {
-  const snap = await tvInflationSnapshot('ECONOMICS:JPCPIYY');
-  histories['JPN-inflation'] = mergeHist(histories['JPN-inflation'], [snap]);
-  data.JPN = data.JPN || {};
-  data.JPN.inflation = {
-    value: snap.value,
-    date: snap.period,
-    source: 'TradingView · ECONOMICS:JPCPIYY (Japan Inflation Rate YoY)'
-  };
-  if ((histories['JPN-inflation'] || []).length) {
+// Live snapshots (especially Japan)
+const TV_INFL = {
+  JPN: ['ECONOMICS:JPCPIYY', 'ECONOMICS:JPIRYY'],
+  DEU: ['ECONOMICS:DEIRYY'],
+  FRA: ['ECONOMICS:FRIRYY'],
+  USA: ['ECONOMICS:USIRYY'],
+  AUS: ['ECONOMICS:AUIRYY'],
+  CHN: ['ECONOMICS:CNIRYY']
+};
+for (const [id, tickers] of Object.entries(TV_INFL)) {
+  try {
+    const snap = await tvSnapshot(tickers);
+    histories[`${id}-inflation`] = mergeHist(histories[`${id}-inflation`], [
+      { period: snap.period, value: snap.value }
+    ]);
+    // remove pure-year points after we have monthly current
+    histories[`${id}-inflation`] = (histories[`${id}-inflation`] || []).filter(
+      p => String(p.period).length >= 7 || p.period >= '2020'
+    );
+    data[id] = data[id] || {};
+    data[id].inflation = {
+      value: snap.value,
+      date: snap.period,
+      source: snap.source
+    };
     for (let i = errors.length - 1; i >= 0; i--) {
-      if (/Inflation-Chart JPN/i.test(errors[i])) errors.splice(i, 1);
+      if (new RegExp(`Inflation-Chart ${id}`, 'i').test(errors[i])) errors.splice(i, 1);
+    }
+  } catch (e) {
+    // only warn if we still have no monthly current
+    const last = bestCurrent(histories[`${id}-inflation`]);
+    if (!last || String(last.period).length < 7) {
+      errors.push(`Inflation-Chart ${id} TV: ${e.message}`);
     }
   }
-} catch (e) {
-  errors.push(`Inflation-Chart JPN TV: ${e.message}`);
 }
 
 payload.histories = histories;
@@ -232,5 +288,11 @@ fs.writeFileSync('data.json', JSON.stringify(payload, null, 2) + '\n');
 const ids = [...new Set([...Object.keys(MONTHLY), ...Object.keys(QUARTERLY)])];
 console.log(
   'inflation-charts',
-  ids.map(id => `${id}:${(histories[`${id}-inflation`] || []).length}`).join(' ')
+  ids
+    .map(id => {
+      const h = histories[`${id}-inflation`] || [];
+      const last = h.at(-1);
+      return `${id}:${h.length}:${last ? last.period + '=' + last.value : '-'}`;
+    })
+    .join(' ')
 );
