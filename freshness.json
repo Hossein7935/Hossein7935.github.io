@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-03T19:34:40.366Z",
+ "checkedAt": "2026-12-03T19:58:56.684Z",
  "today": "2026-12-03",
  "summary": {
-  "ok": 51,
-  "alt": 2,
+  "ok": 49,
+  "alt": 4,
   "fehler": 4,
   "info": 12
  },
@@ -33,7 +33,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.848 · TradingView 4.848"
+   "note": "Seite 4.846 · TradingView 4.848"
   },
   {
    "page": "USA · Seite 1",
@@ -42,7 +42,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.068 · TradingView 5.066"
+   "note": "Seite 5.064 · TradingView 5.064"
   },
   {
    "page": "USA · Seite 1",
@@ -291,18 +291,18 @@
    "page": "USA · Repo-Markt",
    "label": "Repo TRI Volumen / Satz",
    "pageDate": "2026-11-30",
-   "srcDate": "2026-11-30",
+   "srcDate": "2026-12-01",
    "source": "OFR",
-   "status": "ok",
+   "status": "alt",
    "note": ""
   },
   {
    "page": "USA · Repo-Markt",
    "label": "Repo DVP Volumen / Satz",
    "pageDate": "2026-12-01",
-   "srcDate": "2026-12-01",
+   "srcDate": "2026-12-02",
    "source": "OFR",
-   "status": "ok",
+   "status": "alt",
    "note": ""
   },
   {
@@ -465,7 +465,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.287 · TradingView 3.287"
+   "note": "Seite 3.286 · TradingView 3.287"
   },
   {
    "page": "DEU",
@@ -501,7 +501,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.604 · TradingView 4.604"
+   "note": "Seite 4.613 · TradingView 4.613"
   },
   {
    "page": "FRA",
@@ -600,7 +600,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.770 · TradingView 4.770"
+   "note": "Seite 4.759 · TradingView 4.759"
   },
   {
    "page": "AUS",
