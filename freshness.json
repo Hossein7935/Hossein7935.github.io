@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-03T13:54:15.414Z",
+ "checkedAt": "2026-12-03T14:18:52.648Z",
  "today": "2026-12-03",
  "summary": {
   "ok": 51,
@@ -33,7 +33,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.823 · TradingView 4.825"
+   "note": "Seite 4.846 · TradingView 4.843"
   },
   {
    "page": "USA · Seite 1",
@@ -42,7 +42,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.032 · TradingView 5.036"
+   "note": "Seite 5.060 · TradingView 5.056"
   },
   {
    "page": "USA · Seite 1",
@@ -155,8 +155,8 @@
   {
    "page": "USA · Seite 3",
    "label": "EFFR",
-   "pageDate": "2026-12-01",
-   "srcDate": "2026-12-01",
+   "pageDate": "2026-12-02",
+   "srcDate": "2026-12-02",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -236,8 +236,8 @@
   {
    "page": "USA · Seite 5",
    "label": "Fed Funds Volumen",
-   "pageDate": "2026-12-01",
-   "srcDate": "2026-12-01",
+   "pageDate": "2026-12-02",
+   "srcDate": "2026-12-02",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -254,8 +254,8 @@
   {
    "page": "USA · Seite 6",
    "label": "MOVE Index",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "Yahoo ^MOVE",
    "status": "ok",
    "note": ""
@@ -456,7 +456,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.094 · TradingView 3.099"
+   "note": "Seite 3.100 · TradingView 3.096"
   },
   {
    "page": "DEU",
@@ -465,7 +465,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.261 · TradingView 3.261"
+   "note": "Seite 3.269 · TradingView 3.267"
   },
   {
    "page": "DEU",
@@ -492,7 +492,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.492 · TradingView 3.492"
+   "note": "Seite 3.491 · TradingView 3.490"
   },
   {
    "page": "FRA",
@@ -501,7 +501,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.583 · TradingView 4.583"
+   "note": "Seite 4.581 · TradingView 4.579"
   },
   {
    "page": "FRA",
@@ -528,7 +528,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.843 · TradingView 1.843"
+   "note": "Seite 1.851 · TradingView 1.851"
   },
   {
    "page": "JPN",
@@ -537,7 +537,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.733 · TradingView 2.733"
+   "note": "Seite 2.740 · TradingView 2.740"
   },
   {
    "page": "JPN",
@@ -609,7 +609,7 @@
    "srcDate": "2026-12-03",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.862 · TradingView 4.862"
+   "note": "Seite 4.868 · TradingView 4.868"
   },
   {
    "page": "AUS",
