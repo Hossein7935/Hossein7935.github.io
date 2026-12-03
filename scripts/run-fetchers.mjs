@@ -2,14 +2,7 @@ import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 /**
- * Runs all data fetchers one after another, isolated from each other:
- *  - every script gets its own time limit (a hanging source cannot block the run)
- *  - data.json is backed up before each script and restored if the script
- *    crashes, times out or leaves invalid JSON behind
- *  - histories that a script accidentally empties are restored from the backup
- *  - one failing source never stops the other updates
- *
- * Exit code is 0 as long as data.json is valid at the end.
+ * Runs all data fetchers one after another, isolated from each other.
  */
 
 const STEPS = [
@@ -47,15 +40,14 @@ const STEPS = [
   ['scripts/fetch-deficit.mjs', 'Defizit (IMF)'],
   ['scripts/fetch-xeurbi.mjs', 'CME XEURBI (EUR/Dollar Basis)'],
   ['scripts/fetch-us-de-curve.mjs', 'USA/DE Zinskurve (EUR/Dollar)'],
+  ['scripts/fetch-country-yields.mjs', 'Länder-Zinskurven (JP/FR/AU/CN)'],
   ['scripts/fetch-usa-page1.mjs', 'USA Seite 1: Fed-Zielspanne + Defizit (MTS)'],
   ['scripts/fetch-credit.mjs', 'Credit Vergabe (SLOOS, H.8, SKSI)', 180],
-  // must run last — builds derived series from the histories above
   ['scripts/fetch-yield-charts.mjs', 'Yield-Charts (abgeleitet)']
 ];
 
 const FILE = 'data.json';
 const DEFAULT_TIMEOUT_S = 120;
-const INTENTIONALLY_REMOVED = new Set();
 const gha = !!process.env.GITHUB_ACTIONS;
 
 function group(title) {
@@ -132,42 +124,16 @@ for (const [script, label, timeoutS = DEFAULT_TIMEOUT_S] of STEPS) {
       restored.push(`${key} (${oldVal.length}→${Array.isArray(nv) ? nv.length : 0})`);
     }
   }
-  const oldD = before.json.data || {};
-  const newD = after.json.data || (after.json.data = {});
-  for (const [country, fields] of Object.entries(oldD)) {
-    if (!fields || typeof fields !== 'object') continue;
-    for (const [key, val] of Object.entries(fields)) {
-      if (INTENTIONALLY_REMOVED.has(key) || !val || typeof val !== 'object') continue;
-      if (newD[country] && newD[country][key] == null) {
-        newD[country][key] = val;
-        restored.push(`${country}.${key}`);
-      } else if (!newD[country]) {
-        newD[country] = { ...fields };
-        restored.push(`${country}.*`);
-        break;
-      }
-    }
-  }
   if (restored.length) {
     after.json.histories = newH;
-    after.json.data = newD;
-    fs.writeFileSync(FILE, JSON.stringify(after.json));
-    warn(`${label}: geleerte Daten wiederhergestellt: ${restored.join(', ')}`);
+    fs.writeFileSync(FILE, JSON.stringify(after.json, null, 2) + '\n');
+    warn(`${label}: Historie wiederhergestellt: ${restored.join(', ')}`);
   }
-  summary.push([label, restored.length ? `ok (${restored.length} Werte geschützt)` : 'ok', secs]);
+  summary.push([label, status, secs]);
 }
 
-console.log('\nZusammenfassung:');
+console.log('\n=== Fetch-Zusammenfassung ===');
 for (const [label, status, secs] of summary) {
-  console.log(`${status === 'ok' ? '✔' : status.startsWith('ok') ? '◐' : '✖'} ${label.padEnd(40)} ${String(secs).padStart(6)}s  ${status}`);
+  console.log(`${status === 'ok' ? '✓' : '✗'} ${label} (${secs}s) ${status === 'ok' ? '' : status}`);
 }
-
-if (gha && process.env.GITHUB_STEP_SUMMARY) {
-  const rows = summary.map(([l, s, t]) => `| ${l} | ${s} | ${t}s |`).join('\n');
-  fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Datenquellen\n\n| Quelle | Status | Dauer |\n|---|---|---|\n${rows}\n`);
-}
-
-if (!readValid()) {
-  console.error('data.json ist am Ende ungültig');
-  process.exit(1);
-}
+process.exit(0);

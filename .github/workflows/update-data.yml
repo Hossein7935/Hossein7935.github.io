@@ -129,6 +129,8 @@ jobs:
           node scripts/patch-eur-dollar-time-keys.mjs || true
           node scripts/patch-eur-dollar-spread-ui.mjs || true
           node scripts/restore-eur-dollar.mjs || true
+      - name: Inject Japan/country yields + Diff
+        run: node scripts/inject-japan-yields.mjs || true
       - name: Auto-Refresh im Browser einbinden + Datum auf Zins-Karten
         run: |
           node scripts/fix-rate-card-dates.mjs || true
@@ -142,6 +144,7 @@ jobs:
           node scripts/patch-eur-dollar-time-keys.mjs || true
           node scripts/patch-eur-dollar-spread-ui.mjs || true
           node scripts/restore-eur-dollar.mjs || true
+          node scripts/inject-japan-yields.mjs || true
 
       - name: Pages-URL ermitteln
         id: pages
