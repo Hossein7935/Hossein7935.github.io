@@ -1,20 +1,20 @@
 {
- "checkedAt": "2026-12-02T18:54:00.583Z",
- "today": "2026-12-02",
+ "checkedAt": "2026-12-03T06:48:06.833Z",
+ "today": "2026-12-03",
  "summary": {
-  "info": 13,
-  "ok": 50,
+  "ok": 51,
   "alt": 2,
-  "fehler": 4
+  "fehler": 4,
+  "info": 12
  },
  "items": [
   {
    "page": "USA · Seite 1",
    "label": "Inflation (CPI J/J)",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-10",
    "srcDate": "2026-10-01",
    "source": "FRED CPIAUCSL",
-   "status": "info",
+   "status": "ok",
    "note": ""
   },
   {
@@ -29,26 +29,26 @@
   {
    "page": "USA · Seite 1",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.864 · TradingView 4.862"
+   "note": "Seite 4.866 · TradingView 4.866"
   },
   {
    "page": "USA · Seite 1",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.072 · TradingView 5.074"
+   "note": "Seite 5.076 · TradingView 5.080"
   },
   {
    "page": "USA · Seite 1",
    "label": "Zinskurve 10Y − 2Y",
-   "pageDate": "2026-11-30",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-02",
+   "srcDate": "2026-12-03",
    "source": "Treasury + TradingView",
    "status": "alt",
    "note": "laufend (TradingView)"
@@ -56,7 +56,7 @@
   {
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 5 Jahre",
-   "pageDate": "2026-11-30",
+   "pageDate": "2026-12-01",
    "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
    "status": "fehler",
@@ -65,7 +65,7 @@
   {
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 10 Jahre",
-   "pageDate": "2026-11-30",
+   "pageDate": "2026-12-01",
    "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
    "status": "fehler",
@@ -110,8 +110,8 @@
   {
    "page": "USA · Seite 1",
    "label": "DXY",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "Yahoo DX-Y.NYB",
    "status": "ok",
    "note": ""
@@ -137,8 +137,8 @@
   {
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "Yahoo HG=F",
    "status": "ok",
    "note": ""
@@ -173,8 +173,8 @@
   {
    "page": "USA · Seite 3",
    "label": "IORB",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "FRED IORB",
    "status": "ok",
    "note": ""
@@ -182,8 +182,8 @@
   {
    "page": "USA · Seite 3",
    "label": "US 2Y (Dual-Chart)",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "Treasury + TradingView",
    "status": "ok",
    "note": "laufend (TradingView)"
@@ -191,8 +191,8 @@
   {
    "page": "USA · Seite 4",
    "label": "Zinsstruktur nominal",
-   "pageDate": "2026-11-30",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-01",
+   "srcDate": "2026-12-03",
    "source": "Treasury + TradingView",
    "status": "alt",
    "note": "laufend (TradingView)"
@@ -200,7 +200,7 @@
   {
    "page": "USA · Seite 4",
    "label": "Zinsstruktur TIPS 10Y",
-   "pageDate": "2026-11-30",
+   "pageDate": "2026-12-01",
    "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
    "status": "fehler",
@@ -209,8 +209,8 @@
   {
    "page": "USA · Seite 4",
    "label": "SOFR-Futures",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "Yahoo SR3=F",
    "status": "ok",
    "note": ""
@@ -245,8 +245,8 @@
   {
    "page": "USA · Seite 6",
    "label": "US 1Y",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "Treasury + TradingView",
    "status": "ok",
    "note": "laufend (TradingView)"
@@ -263,8 +263,8 @@
   {
    "page": "USA · Seite 7",
    "label": "US 3M … 30Y",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "Treasury + TradingView",
    "status": "ok",
    "note": "laufend (TradingView)"
@@ -272,7 +272,7 @@
   {
    "page": "USA · Seite 7",
    "label": "TIPS 5Y / 10Y",
-   "pageDate": "2026-11-30",
+   "pageDate": "2026-12-01",
    "srcDate": "—",
    "source": "U.S. Treasury Real Yield",
    "status": "fehler",
@@ -290,8 +290,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo TRI Volumen / Satz",
-   "pageDate": "2026-11-27",
-   "srcDate": "2026-11-27",
+   "pageDate": "2026-11-30",
+   "srcDate": "2026-11-30",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -299,8 +299,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo DVP Volumen / Satz",
-   "pageDate": "2026-11-30",
-   "srcDate": "2026-11-30",
+   "pageDate": "2026-12-01",
+   "srcDate": "2026-12-01",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -452,8 +452,8 @@
   {
    "page": "DEU",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
    "note": "Seite 3.138 · TradingView 3.138"
@@ -461,8 +461,8 @@
   {
    "page": "DEU",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
    "note": "Seite 3.317 · TradingView 3.317"
@@ -470,7 +470,7 @@
   {
    "page": "DEU",
    "label": "Leitzins",
-   "pageDate": "2026-12-02",
+   "pageDate": "2026-12-03",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -479,7 +479,7 @@
   {
    "page": "DEU",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -488,8 +488,8 @@
   {
    "page": "FRA",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
    "note": "Seite 3.509 · TradingView 3.509"
@@ -497,8 +497,8 @@
   {
    "page": "FRA",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
    "note": "Seite 4.577 · TradingView 4.577"
@@ -506,7 +506,7 @@
   {
    "page": "FRA",
    "label": "Leitzins",
-   "pageDate": "2026-12-02",
+   "pageDate": "2026-12-03",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -515,7 +515,7 @@
   {
    "page": "FRA",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -524,20 +524,20 @@
   {
    "page": "JPN",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.848 · TradingView 1.848"
+   "note": "Seite 1.866 · TradingView 1.866"
   },
   {
    "page": "JPN",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.719 · TradingView 2.719"
+   "note": "Seite 2.755 · TradingView 2.755"
   },
   {
    "page": "JPN",
@@ -551,7 +551,7 @@
   {
    "page": "JPN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -560,20 +560,20 @@
   {
    "page": "CHN",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:CN02Y",
    "status": "ok",
-   "note": "Seite 1.209 · TradingView 1.209"
+   "note": "Seite 1.184 · TradingView 1.184"
   },
   {
    "page": "CHN",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:CN10Y",
    "status": "ok",
-   "note": "Seite 1.601 · TradingView 1.601"
+   "note": "Seite 1.546 · TradingView 1.546"
   },
   {
    "page": "CHN",
@@ -587,7 +587,7 @@
   {
    "page": "CHN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -596,20 +596,20 @@
   {
    "page": "AUS",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.772 · TradingView 4.772"
+   "note": "Seite 4.778 · TradingView 4.779"
   },
   {
    "page": "AUS",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "pageDate": "2026-12-03",
+   "srcDate": "2026-12-03",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.919 · TradingView 4.919"
+   "note": "Seite 4.913 · TradingView 4.913"
   },
   {
    "page": "AUS",
@@ -623,7 +623,7 @@
   {
    "page": "AUS",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
