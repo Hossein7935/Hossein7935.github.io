@@ -3290,7 +3290,7 @@ refresh();
 </script>
 
 <script>
-/* Japan yields — UI clone of USA page 3 (face C). USA untouched. */
+/* Japan yields — line charts like y2/y10 cards + page3 diff */
 (function () {
   var JPN_LEGS = [
     { key: 'y3m', label: '3M · Japan Government' },
@@ -3324,35 +3324,33 @@ refresh();
     return a.length ? a[a.length - 1] : null;
   }
 
-  function jpnSpark(key) {
-    // Same path as USA page 3: historyHTML('JPN', key)
-    if (typeof historyHTML === 'function') {
-      try {
-        return historyHTML('JPN', key);
-      } catch (e) {}
-    }
+  /** Same line spark as historyHTML for y2/y10 — NOT the bar fallback */
+  function jpnSpark(key, label) {
     var arr = jpnHist(key);
     if (!arr.length) return '<div class="sparkempty">Verlauf nicht verfügbar</div>';
-    if (typeof renderLineChart === 'function') {
-      var pts = arr
-        .map(function (x) {
-          return { period: String(x.period), value: Number(x.value) };
-        })
-        .filter(function (x) {
-          return Number.isFinite(x.value);
-        });
-      if (!pts.length) return '<div class="sparkempty">Keine gültigen Werte</div>';
-      return (
-        '<div class="yield-chart-wrap" role="button" tabindex="0" data-chart="JPN|' +
-        key +
-        '|JPN ' +
-        key +
-        '">' +
-        renderLineChart(pts, { w: 220, h: 58 }) +
-        '</div>'
-      );
+    var pts = arr
+      .map(function (x) {
+        return { period: String(x.period), value: Number(x.value) };
+      })
+      .filter(function (x) {
+        return Number.isFinite(x.value);
+      });
+    if (!pts.length) return '<div class="sparkempty">Keine gültigen Werte</div>';
+    // Match other cards: show a reasonable window (~3y daily ≈ 780 pts)
+    if (pts.length > 900) pts = pts.slice(-900);
+    if (typeof renderLineChart !== 'function') {
+      return '<div class="sparkempty">' + pts.length + ' Punkte</div>';
     }
-    return '<div class="sparkempty">' + arr.length + ' Punkte</div>';
+    var chart = renderLineChart(pts, { w: 220, h: 58 });
+    return (
+      '<div class="yield-chart-wrap" role="button" tabindex="0" data-chart="JPN|' +
+      key +
+      '|' +
+      (label || key) +
+      '" title="Chart vergrößern">' +
+      chart +
+      '</div>'
+    );
   }
 
   function paintJpnDiff() {
@@ -3363,11 +3361,13 @@ refresh();
     var hint = document.getElementById('jpnDiffHint');
     if (!host) return;
     var boxes = [].slice.call(document.querySelectorAll('.jpn-diff-cb'));
-    var checked = boxes.filter(function (b) {
-      return b.checked;
-    }).map(function (b) {
-      return b.getAttribute('data-key');
-    });
+    var checked = boxes
+      .filter(function (b) {
+        return b.checked;
+      })
+      .map(function (b) {
+        return b.getAttribute('data-key');
+      });
     _jpnDiffOrder = _jpnDiffOrder.filter(function (k) {
       return checked.indexOf(k) >= 0;
     });
@@ -3376,17 +3376,9 @@ refresh();
     }
     while (_jpnDiffOrder.length > 2) {
       var drop = _jpnDiffOrder.shift();
-      var box = boxes.find(function (b) {
-        return b.getAttribute('data-key') === drop;
-      });
-      if (box) box.checked = false;
-    }
-    // max 2 checked
-    if (checked.length > 2) {
       boxes.forEach(function (b) {
-        if (_jpnDiffOrder.indexOf(b.getAttribute('data-key')) < 0) b.checked = false;
+        if (b.getAttribute('data-key') === drop) b.checked = false;
       });
-      checked = _jpnDiffOrder.slice();
     }
     var labels = {};
     JPN_LEGS.forEach(function (l) {
@@ -3423,15 +3415,14 @@ refresh();
         value: Math.round((Number(p.value) - mb.get(d)) * 10000) / 10000
       });
     });
+    if (diff.length > 900) diff = diff.slice(-900);
     var labA = labels[aKey] || aKey;
     var labB = labels[bKey] || bKey;
     if (title) title.textContent = 'Differenz · ' + labA + ' − ' + labB;
     if (!diff.length) {
       if (valEl) valEl.textContent = '—';
       if (dateEl) dateEl.textContent = 'Keine gemeinsamen Datenpunkte';
-      if (hint)
-        hint.textContent =
-          'Historie baut sich mit den täglichen Updates auf (außer 10Y/FRED).';
+      if (hint) hint.textContent = 'Gemeinsame Handelstage fehlen';
       host.innerHTML = '<div class="sparkempty">Keine gemeinsamen Punkte</div>';
       return;
     }
@@ -3439,9 +3430,8 @@ refresh();
     if (valEl) valEl.textContent = Number(last.value).toFixed(3) + ' pp';
     if (dateEl)
       dateEl.textContent = 'Stand ' + last.period + ' · ' + diff.length + ' Punkte';
-    if (hint)
-      hint.textContent = 'Erste Auswahl − zweite Auswahl (wie USA Seite 3)';
-    if (typeof historyHTML === 'function' && typeof renderLineChart === 'function') {
+    if (hint) hint.textContent = 'Erste Auswahl − zweite Auswahl';
+    if (typeof renderLineChart === 'function') {
       host.innerHTML =
         '<div class="yield-chart-wrap" role="button" tabindex="0" data-chart="JPN|diff-' +
         aKey +
@@ -3454,10 +3444,6 @@ refresh();
         '">' +
         renderLineChart(diff, { w: 220, h: 58 }) +
         '</div>';
-    } else if (typeof renderLineChart === 'function') {
-      host.innerHTML = renderLineChart(diff, { w: 220, h: 58 });
-    } else {
-      host.innerHTML = '<div class="sparkempty">' + diff.length + ' Punkte</div>';
     }
   }
 
@@ -3466,8 +3452,6 @@ refresh();
     if (!card) return;
     var metrics = card.querySelector('.metrics');
     if (!metrics) return;
-
-    // remove bloated old panel if still in DOM
     var old = card.querySelector('.country-yield-panel');
     if (old) old.remove();
 
@@ -3490,8 +3474,12 @@ refresh();
       } catch (e) {
         if (last) val = String(last.value);
       }
+      var n = jpnHist(leg.key).length;
       var date =
-        'TradingView/FRED · Stand ' + (last ? last.period : '—');
+        (leg.key === 'y3m' ? 'FRED/TV · ' : 'MOF Japan · ') +
+        'Stand ' +
+        (last ? last.period : '—') +
+        (n ? ' · ' + n + ' Punkte' : '');
       html +=
         '<div class="metric has-chart" data-jpn-key="' +
         leg.key +
@@ -3505,7 +3493,7 @@ refresh();
         '<div class="date">' +
         date +
         '</div>' +
-        jpnSpark(leg.key) +
+        jpnSpark(leg.key, leg.label) +
         '<label class="diff-pick"><input type="checkbox" class="jpn-diff-cb" data-key="' +
         leg.key +
         '"> für Differenz wählen</label>' +
@@ -3521,8 +3509,6 @@ refresh();
       '</div>';
 
     face.innerHTML = html;
-
-    // restore checks
     var boxes = face.querySelectorAll('.jpn-diff-cb');
     for (var j = 0; j < boxes.length; j++) {
       var k = boxes[j].getAttribute('data-key');
@@ -3567,7 +3553,7 @@ refresh();
 <script src="credit.js?v=3d6ef6289c"></script><script src="autorefresh.js?v=8c3727a1a5"></script>
 
 <script>
-/* Japan yields — UI clone of USA page 3 (face C). USA untouched. */
+/* Japan yields — line charts like y2/y10 cards + page3 diff */
 (function () {
   var JPN_LEGS = [
     { key: 'y3m', label: '3M · Japan Government' },
@@ -3601,35 +3587,33 @@ refresh();
     return a.length ? a[a.length - 1] : null;
   }
 
-  function jpnSpark(key) {
-    // Same path as USA page 3: historyHTML('JPN', key)
-    if (typeof historyHTML === 'function') {
-      try {
-        return historyHTML('JPN', key);
-      } catch (e) {}
-    }
+  /** Same line spark as historyHTML for y2/y10 — NOT the bar fallback */
+  function jpnSpark(key, label) {
     var arr = jpnHist(key);
     if (!arr.length) return '<div class="sparkempty">Verlauf nicht verfügbar</div>';
-    if (typeof renderLineChart === 'function') {
-      var pts = arr
-        .map(function (x) {
-          return { period: String(x.period), value: Number(x.value) };
-        })
-        .filter(function (x) {
-          return Number.isFinite(x.value);
-        });
-      if (!pts.length) return '<div class="sparkempty">Keine gültigen Werte</div>';
-      return (
-        '<div class="yield-chart-wrap" role="button" tabindex="0" data-chart="JPN|' +
-        key +
-        '|JPN ' +
-        key +
-        '">' +
-        renderLineChart(pts, { w: 220, h: 58 }) +
-        '</div>'
-      );
+    var pts = arr
+      .map(function (x) {
+        return { period: String(x.period), value: Number(x.value) };
+      })
+      .filter(function (x) {
+        return Number.isFinite(x.value);
+      });
+    if (!pts.length) return '<div class="sparkempty">Keine gültigen Werte</div>';
+    // Match other cards: show a reasonable window (~3y daily ≈ 780 pts)
+    if (pts.length > 900) pts = pts.slice(-900);
+    if (typeof renderLineChart !== 'function') {
+      return '<div class="sparkempty">' + pts.length + ' Punkte</div>';
     }
-    return '<div class="sparkempty">' + arr.length + ' Punkte</div>';
+    var chart = renderLineChart(pts, { w: 220, h: 58 });
+    return (
+      '<div class="yield-chart-wrap" role="button" tabindex="0" data-chart="JPN|' +
+      key +
+      '|' +
+      (label || key) +
+      '" title="Chart vergrößern">' +
+      chart +
+      '</div>'
+    );
   }
 
   function paintJpnDiff() {
@@ -3640,11 +3624,13 @@ refresh();
     var hint = document.getElementById('jpnDiffHint');
     if (!host) return;
     var boxes = [].slice.call(document.querySelectorAll('.jpn-diff-cb'));
-    var checked = boxes.filter(function (b) {
-      return b.checked;
-    }).map(function (b) {
-      return b.getAttribute('data-key');
-    });
+    var checked = boxes
+      .filter(function (b) {
+        return b.checked;
+      })
+      .map(function (b) {
+        return b.getAttribute('data-key');
+      });
     _jpnDiffOrder = _jpnDiffOrder.filter(function (k) {
       return checked.indexOf(k) >= 0;
     });
@@ -3653,17 +3639,9 @@ refresh();
     }
     while (_jpnDiffOrder.length > 2) {
       var drop = _jpnDiffOrder.shift();
-      var box = boxes.find(function (b) {
-        return b.getAttribute('data-key') === drop;
-      });
-      if (box) box.checked = false;
-    }
-    // max 2 checked
-    if (checked.length > 2) {
       boxes.forEach(function (b) {
-        if (_jpnDiffOrder.indexOf(b.getAttribute('data-key')) < 0) b.checked = false;
+        if (b.getAttribute('data-key') === drop) b.checked = false;
       });
-      checked = _jpnDiffOrder.slice();
     }
     var labels = {};
     JPN_LEGS.forEach(function (l) {
@@ -3700,15 +3678,14 @@ refresh();
         value: Math.round((Number(p.value) - mb.get(d)) * 10000) / 10000
       });
     });
+    if (diff.length > 900) diff = diff.slice(-900);
     var labA = labels[aKey] || aKey;
     var labB = labels[bKey] || bKey;
     if (title) title.textContent = 'Differenz · ' + labA + ' − ' + labB;
     if (!diff.length) {
       if (valEl) valEl.textContent = '—';
       if (dateEl) dateEl.textContent = 'Keine gemeinsamen Datenpunkte';
-      if (hint)
-        hint.textContent =
-          'Historie baut sich mit den täglichen Updates auf (außer 10Y/FRED).';
+      if (hint) hint.textContent = 'Gemeinsame Handelstage fehlen';
       host.innerHTML = '<div class="sparkempty">Keine gemeinsamen Punkte</div>';
       return;
     }
@@ -3716,9 +3693,8 @@ refresh();
     if (valEl) valEl.textContent = Number(last.value).toFixed(3) + ' pp';
     if (dateEl)
       dateEl.textContent = 'Stand ' + last.period + ' · ' + diff.length + ' Punkte';
-    if (hint)
-      hint.textContent = 'Erste Auswahl − zweite Auswahl (wie USA Seite 3)';
-    if (typeof historyHTML === 'function' && typeof renderLineChart === 'function') {
+    if (hint) hint.textContent = 'Erste Auswahl − zweite Auswahl';
+    if (typeof renderLineChart === 'function') {
       host.innerHTML =
         '<div class="yield-chart-wrap" role="button" tabindex="0" data-chart="JPN|diff-' +
         aKey +
@@ -3731,10 +3707,6 @@ refresh();
         '">' +
         renderLineChart(diff, { w: 220, h: 58 }) +
         '</div>';
-    } else if (typeof renderLineChart === 'function') {
-      host.innerHTML = renderLineChart(diff, { w: 220, h: 58 });
-    } else {
-      host.innerHTML = '<div class="sparkempty">' + diff.length + ' Punkte</div>';
     }
   }
 
@@ -3743,8 +3715,6 @@ refresh();
     if (!card) return;
     var metrics = card.querySelector('.metrics');
     if (!metrics) return;
-
-    // remove bloated old panel if still in DOM
     var old = card.querySelector('.country-yield-panel');
     if (old) old.remove();
 
@@ -3767,8 +3737,12 @@ refresh();
       } catch (e) {
         if (last) val = String(last.value);
       }
+      var n = jpnHist(leg.key).length;
       var date =
-        'TradingView/FRED · Stand ' + (last ? last.period : '—');
+        (leg.key === 'y3m' ? 'FRED/TV · ' : 'MOF Japan · ') +
+        'Stand ' +
+        (last ? last.period : '—') +
+        (n ? ' · ' + n + ' Punkte' : '');
       html +=
         '<div class="metric has-chart" data-jpn-key="' +
         leg.key +
@@ -3782,7 +3756,7 @@ refresh();
         '<div class="date">' +
         date +
         '</div>' +
-        jpnSpark(leg.key) +
+        jpnSpark(leg.key, leg.label) +
         '<label class="diff-pick"><input type="checkbox" class="jpn-diff-cb" data-key="' +
         leg.key +
         '"> für Differenz wählen</label>' +
@@ -3798,8 +3772,6 @@ refresh();
       '</div>';
 
     face.innerHTML = html;
-
-    // restore checks
     var boxes = face.querySelectorAll('.jpn-diff-cb');
     for (var j = 0; j < boxes.length; j++) {
       var k = boxes[j].getAttribute('data-key');
