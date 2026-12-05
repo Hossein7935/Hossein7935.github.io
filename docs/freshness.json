@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-05T11:41:36.831Z",
+ "checkedAt": "2026-12-05T18:29:34.704Z",
  "today": "2026-12-05",
  "summary": {
   "ok": 56,
@@ -19,8 +19,8 @@
   {
    "page": "USA · Seite 1",
    "label": "Leitzins (Fed-Zielspanne)",
-   "pageDate": "2026-12-04",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-05",
+   "srcDate": "2026-12-05",
    "source": "FRED DFEDTARU",
    "status": "ok",
    "note": ""
