@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-06T00:31:48.704Z",
+ "checkedAt": "2026-12-06T02:36:50.940Z",
  "today": "2026-12-06",
  "summary": {
   "ok": 56,
@@ -469,7 +469,7 @@
   {
    "page": "DEU",
    "label": "Leitzins",
-   "pageDate": "2026-12-05",
+   "pageDate": "2026-12-06",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -505,7 +505,7 @@
   {
    "page": "FRA",
    "label": "Leitzins",
-   "pageDate": "2026-12-05",
+   "pageDate": "2026-12-06",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
