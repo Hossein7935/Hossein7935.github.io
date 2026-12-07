@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-06T23:33:15.716Z",
- "today": "2026-12-06",
+ "checkedAt": "2026-12-07T04:19:56.162Z",
+ "today": "2026-12-07",
  "summary": {
-  "ok": 56,
-  "info": 12,
-  "alt": 1
+  "ok": 55,
+  "alt": 2,
+  "info": 12
  },
  "items": [
   {
@@ -28,28 +28,28 @@
   {
    "page": "USA · Seite 1",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.806 · TradingView 4.806"
+   "note": "Seite 4.813 · TradingView 4.813"
   },
   {
    "page": "USA · Seite 1",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.016 · TradingView 5.016"
+   "note": "Seite 5.032 · TradingView 5.036"
   },
   {
    "page": "USA · Seite 1",
    "label": "Zinskurve 10Y − 2Y",
    "pageDate": "2026-12-04",
-   "srcDate": "2026-12-04",
+   "srcDate": "2026-12-07",
    "source": "Treasury + TradingView",
-   "status": "ok",
+   "status": "alt",
    "note": "laufend (TradingView)"
   },
   {
@@ -109,8 +109,8 @@
   {
    "page": "USA · Seite 1",
    "label": "DXY",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-06",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "Yahoo DX-Y.NYB",
    "status": "ok",
    "note": ""
@@ -136,8 +136,8 @@
   {
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-06",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "Yahoo HG=F",
    "status": "ok",
    "note": ""
@@ -181,8 +181,8 @@
   {
    "page": "USA · Seite 3",
    "label": "US 2Y (Dual-Chart)",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "Treasury + TradingView",
    "status": "ok",
    "note": "laufend (TradingView)"
@@ -191,7 +191,7 @@
    "page": "USA · Seite 4",
    "label": "Zinsstruktur nominal",
    "pageDate": "2026-12-03",
-   "srcDate": "2026-12-04",
+   "srcDate": "2026-12-07",
    "source": "Treasury + TradingView",
    "status": "alt",
    "note": "laufend (TradingView)"
@@ -208,8 +208,8 @@
   {
    "page": "USA · Seite 4",
    "label": "SOFR-Futures",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-06",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "Yahoo SR3=F",
    "status": "ok",
    "note": ""
@@ -244,8 +244,8 @@
   {
    "page": "USA · Seite 6",
    "label": "US 1Y",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "Treasury + TradingView",
    "status": "ok",
    "note": "laufend (TradingView)"
@@ -262,8 +262,8 @@
   {
    "page": "USA · Seite 7",
    "label": "US 3M … 30Y",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "Treasury + TradingView",
    "status": "ok",
    "note": "laufend (TradingView)"
@@ -451,8 +451,8 @@
   {
    "page": "DEU",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
    "note": "Seite 3.072 · TradingView 3.072"
@@ -460,8 +460,8 @@
   {
    "page": "DEU",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
    "note": "Seite 3.235 · TradingView 3.235"
@@ -469,7 +469,7 @@
   {
    "page": "DEU",
    "label": "Leitzins",
-   "pageDate": "2026-12-06",
+   "pageDate": "2026-12-07",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -487,8 +487,8 @@
   {
    "page": "FRA",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
    "note": "Seite 3.458 · TradingView 3.458"
@@ -496,8 +496,8 @@
   {
    "page": "FRA",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
    "note": "Seite 4.535 · TradingView 4.535"
@@ -505,7 +505,7 @@
   {
    "page": "FRA",
    "label": "Leitzins",
-   "pageDate": "2026-12-06",
+   "pageDate": "2026-12-07",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -523,20 +523,20 @@
   {
    "page": "JPN",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.854 · TradingView 1.854"
+   "note": "Seite 1.850 · TradingView 1.850"
   },
   {
    "page": "JPN",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.746 · TradingView 2.746"
+   "note": "Seite 2.734 · TradingView 2.734"
   },
   {
    "page": "JPN",
@@ -559,20 +559,20 @@
   {
    "page": "CHN",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:CN02Y",
    "status": "ok",
-   "note": "Seite 1.204 · TradingView 1.204"
+   "note": "Seite 1.165 · TradingView 1.165"
   },
   {
    "page": "CHN",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:CN10Y",
    "status": "ok",
-   "note": "Seite 1.590 · TradingView 1.590"
+   "note": "Seite 1.554 · TradingView 1.554"
   },
   {
    "page": "CHN",
@@ -595,20 +595,20 @@
   {
    "page": "AUS",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.735 · TradingView 4.735"
+   "note": "Seite 4.756 · TradingView 4.756"
   },
   {
    "page": "AUS",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-06",
-   "srcDate": "2026-12-04",
+   "pageDate": "2026-12-07",
+   "srcDate": "2026-12-07",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.840 · TradingView 4.840"
+   "note": "Seite 4.863 · TradingView 4.863"
   },
   {
    "page": "AUS",
