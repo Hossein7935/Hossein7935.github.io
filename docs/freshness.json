@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-08T04:36:57.647Z",
+ "checkedAt": "2026-12-08T05:01:30.353Z",
  "today": "2026-12-08",
  "summary": {
   "ok": 52,
@@ -110,7 +110,7 @@
    "page": "USA · Seite 1",
    "label": "DXY",
    "pageDate": "2026-12-08",
-   "srcDate": "2026-12-08",
+   "srcDate": "2026-12-07",
    "source": "Yahoo DX-Y.NYB",
    "status": "ok",
    "note": ""
@@ -137,7 +137,7 @@
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
    "pageDate": "2026-12-08",
-   "srcDate": "2026-12-08",
+   "srcDate": "2026-12-07",
    "source": "Yahoo HG=F",
    "status": "ok",
    "note": ""
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-08",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.685 · TradingView 2.685"
+   "note": "Seite 2.688 · TradingView 2.688"
   },
   {
    "page": "JPN",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-08",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.779 · TradingView 4.779"
+   "note": "Seite 4.778 · TradingView 4.778"
   },
   {
    "page": "AUS",
