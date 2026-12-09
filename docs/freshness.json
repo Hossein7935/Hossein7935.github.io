@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-09T01:44:28.516Z",
+ "checkedAt": "2026-12-09T02:08:19.065Z",
  "today": "2026-12-09",
  "summary": {
   "ok": 52,
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-09",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.815 · TradingView 4.815"
+   "note": "Seite 4.817 · TradingView 4.817"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-09",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.008 · TradingView 5.008"
+   "note": "Seite 5.014 · TradingView 5.012"
   },
   {
    "page": "USA · Seite 1",
@@ -469,7 +469,7 @@
   {
    "page": "DEU",
    "label": "Leitzins",
-   "pageDate": "2026-12-08",
+   "pageDate": "2026-12-09",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -505,7 +505,7 @@
   {
    "page": "FRA",
    "label": "Leitzins",
-   "pageDate": "2026-12-08",
+   "pageDate": "2026-12-09",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-09",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.668 · TradingView 2.668"
+   "note": "Seite 2.662 · TradingView 2.662"
   },
   {
    "page": "JPN",
@@ -563,7 +563,7 @@
    "srcDate": "2026-12-09",
    "source": "TradingView TVC:CN02Y",
    "status": "ok",
-   "note": "Seite 1.162 · TradingView 1.162"
+   "note": "Seite 1.160 · TradingView 1.160"
   },
   {
    "page": "CHN",
@@ -572,7 +572,7 @@
    "srcDate": "2026-12-09",
    "source": "TradingView TVC:CN10Y",
    "status": "ok",
-   "note": "Seite 1.547 · TradingView 1.547"
+   "note": "Seite 1.545 · TradingView 1.546"
   },
   {
    "page": "CHN",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-09",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.785 · TradingView 4.785"
+   "note": "Seite 4.783 · TradingView 4.783"
   },
   {
    "page": "AUS",
