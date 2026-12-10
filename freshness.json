@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-10T04:41:11.488Z",
+ "checkedAt": "2026-12-10T05:05:03.233Z",
  "today": "2026-12-10",
  "summary": {
   "ok": 51,
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-10",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.782 · TradingView 4.784"
+   "note": "Seite 4.782 · TradingView 4.782"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-10",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.943 · TradingView 4.945"
+   "note": "Seite 4.947 · TradingView 4.947"
   },
   {
    "page": "USA · Seite 1",
@@ -109,8 +109,8 @@
   {
    "page": "USA · Seite 1",
    "label": "DXY",
-   "pageDate": "2026-12-10",
-   "srcDate": "2026-12-10",
+   "pageDate": "2026-12-09",
+   "srcDate": "2026-12-09",
    "source": "Yahoo DX-Y.NYB",
    "status": "ok",
    "note": ""
@@ -137,7 +137,7 @@
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
    "pageDate": "2026-12-10",
-   "srcDate": "2026-12-10",
+   "srcDate": "2026-12-09",
    "source": "Yahoo HG=F",
    "status": "ok",
    "note": ""
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-10",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.634 · TradingView 2.634"
+   "note": "Seite 2.636 · TradingView 2.636"
   },
   {
    "page": "JPN",
@@ -572,7 +572,7 @@
    "srcDate": "2026-12-10",
    "source": "TradingView TVC:CN10Y",
    "status": "ok",
-   "note": "Seite 1.527 · TradingView 1.527"
+   "note": "Seite 1.528 · TradingView 1.528"
   },
   {
    "page": "CHN",
@@ -599,7 +599,7 @@
    "srcDate": "2026-12-10",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.676 · TradingView 4.676"
+   "note": "Seite 4.679 · TradingView 4.679"
   },
   {
    "page": "AUS",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-10",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.744 · TradingView 4.744"
+   "note": "Seite 4.752 · TradingView 4.752"
   },
   {
    "page": "AUS",
