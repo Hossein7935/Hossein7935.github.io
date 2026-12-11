@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-11T10:39:17.490Z",
+ "checkedAt": "2026-12-11T11:19:11.935Z",
  "today": "2026-12-11",
  "summary": {
   "ok": 52,
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.740 · TradingView 4.738"
+   "note": "Seite 4.736 · TradingView 4.740"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.911 · TradingView 4.907"
+   "note": "Seite 4.903 · TradingView 4.907"
   },
   {
    "page": "USA · Seite 1",
@@ -455,7 +455,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.020 · TradingView 3.017"
+   "note": "Seite 3.012 · TradingView 3.016"
   },
   {
    "page": "DEU",
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.136 · TradingView 3.132"
+   "note": "Seite 3.129 · TradingView 3.134"
   },
   {
    "page": "DEU",
@@ -491,7 +491,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.410 · TradingView 3.410"
+   "note": "Seite 3.401 · TradingView 3.403"
   },
   {
    "page": "FRA",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.445 · TradingView 4.443"
+   "note": "Seite 4.441 · TradingView 4.443"
   },
   {
    "page": "FRA",
@@ -527,7 +527,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.819 · TradingView 1.819"
+   "note": "Seite 1.804 · TradingView 1.804"
   },
   {
    "page": "JPN",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.575 · TradingView 2.575"
+   "note": "Seite 2.561 · TradingView 2.561"
   },
   {
    "page": "JPN",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-11",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.699 · TradingView 4.699"
+   "note": "Seite 4.694 · TradingView 4.694"
   },
   {
    "page": "AUS",
