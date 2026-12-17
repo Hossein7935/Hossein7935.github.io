@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T09:38:52.731Z",
+ "checkedAt": "2026-12-17T10:17:59.117Z",
  "today": "2026-12-17",
  "summary": {
   "ok": 52,
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.747 · TradingView 4.745"
+   "note": "Seite 4.747 · TradingView 4.747"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.941 · TradingView 4.943"
+   "note": "Seite 4.943 · TradingView 4.939"
   },
   {
    "page": "USA · Seite 1",
@@ -455,7 +455,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.014 · TradingView 3.024"
+   "note": "Seite 3.022 · TradingView 3.022"
   },
   {
    "page": "DEU",
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.142 · TradingView 3.148"
+   "note": "Seite 3.148 · TradingView 3.143"
   },
   {
    "page": "DEU",
@@ -491,7 +491,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.391 · TradingView 3.392"
+   "note": "Seite 3.383 · TradingView 3.382"
   },
   {
    "page": "FRA",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.493 · TradingView 4.488"
+   "note": "Seite 4.475 · TradingView 4.477"
   },
   {
    "page": "FRA",
@@ -527,7 +527,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.880 · TradingView 1.880"
+   "note": "Seite 1.875 · TradingView 1.875"
   },
   {
    "page": "JPN",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.672 · TradingView 2.672"
+   "note": "Seite 2.676 · TradingView 2.673"
   },
   {
    "page": "JPN",
