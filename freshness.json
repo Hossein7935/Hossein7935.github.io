@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T16:16:54.660Z",
+ "checkedAt": "2026-12-17T16:57:47.984Z",
  "today": "2026-12-17",
  "summary": {
   "ok": 52,
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.789 · TradingView 4.791"
+   "note": "Seite 4.802 · TradingView 4.804"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.967 · TradingView 4.969"
+   "note": "Seite 4.979 · TradingView 4.977"
   },
   {
    "page": "USA · Seite 1",
@@ -415,8 +415,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "Ausfallprämie Baa − Aaa",
-   "pageDate": "2026-12-15",
-   "srcDate": "2026-12-15",
+   "pageDate": "2026-12-16",
+   "srcDate": "2026-12-16",
    "source": "FRED DBAA",
    "status": "ok",
    "note": ""
@@ -455,7 +455,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.065 · TradingView 3.069"
+   "note": "Seite 3.088 · TradingView 3.089"
   },
   {
    "page": "DEU",
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.179 · TradingView 3.183"
+   "note": "Seite 3.183 · TradingView 3.197"
   },
   {
    "page": "DEU",
@@ -491,7 +491,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.434 · TradingView 3.434"
+   "note": "Seite 3.453 · TradingView 3.453"
   },
   {
    "page": "FRA",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.526 · TradingView 4.529"
+   "note": "Seite 4.540 · TradingView 4.540"
   },
   {
    "page": "FRA",
@@ -527,7 +527,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.884 · TradingView 1.884"
+   "note": "Seite 1.887 · TradingView 1.887"
   },
   {
    "page": "JPN",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-17",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.690 · TradingView 2.692"
+   "note": "Seite 2.697 · TradingView 2.691"
   },
   {
    "page": "JPN",
