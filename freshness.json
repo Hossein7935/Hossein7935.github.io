@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T20:24:15.349Z",
+ "checkedAt": "2026-12-18T21:03:43.179Z",
  "today": "2026-12-18",
  "summary": {
   "ok": 52,
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.813 · TradingView 4.813"
+   "note": "Seite 4.817 · TradingView 4.820"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.975 · TradingView 4.975"
+   "note": "Seite 4.981 · TradingView 4.979"
   },
   {
    "page": "USA · Seite 1",
@@ -56,7 +56,7 @@
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 5 Jahre",
    "pageDate": "2026-12-16",
-   "srcDate": "2026-12-17",
+   "srcDate": "2026-12-18",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -65,7 +65,7 @@
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 10 Jahre",
    "pageDate": "2026-12-16",
-   "srcDate": "2026-12-17",
+   "srcDate": "2026-12-18",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -200,7 +200,7 @@
    "page": "USA · Seite 4",
    "label": "Zinsstruktur TIPS 10Y",
    "pageDate": "2026-12-16",
-   "srcDate": "2026-12-17",
+   "srcDate": "2026-12-18",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -271,8 +271,8 @@
   {
    "page": "USA · Seite 7",
    "label": "TIPS 5Y / 10Y",
-   "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "U.S. Treasury Real Yield",
    "status": "ok",
    "note": ""
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.177 · TradingView 3.176"
+   "note": "Seite 3.177 · TradingView 3.175"
   },
   {
    "page": "DEU",
@@ -491,7 +491,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.422 · TradingView 3.422"
+   "note": "Seite 3.422 · TradingView 3.420"
   },
   {
    "page": "FRA",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.523 · TradingView 4.523"
+   "note": "Seite 4.525 · TradingView 4.518"
   },
   {
    "page": "FRA",
