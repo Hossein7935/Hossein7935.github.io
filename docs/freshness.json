@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-18T15:56:12.393Z",
+ "checkedAt": "2026-12-18T16:35:49.019Z",
  "today": "2026-12-18",
  "summary": {
-  "ok": 52,
-  "alt": 5,
+  "ok": 51,
+  "alt": 6,
   "info": 12
  },
  "items": [
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.820 · TradingView 4.822"
+   "note": "Seite 4.817 · TradingView 4.815"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.987 · TradingView 4.987"
+   "note": "Seite 4.979 · TradingView 4.983"
   },
   {
    "page": "USA · Seite 1",
@@ -128,9 +128,9 @@
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
    "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "srcDate": "2026-12-17",
    "source": "FRED BAMLH0A3HYCEY",
-   "status": "ok",
+   "status": "alt",
    "note": ""
   },
   {
@@ -397,8 +397,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "High-Yield-OAS",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "pageDate": "2026-12-17",
+   "srcDate": "2026-12-17",
    "source": "FRED BAMLH0A0HYM2",
    "status": "ok",
    "note": ""
@@ -406,8 +406,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "Investment-Grade-OAS",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "pageDate": "2026-12-17",
+   "srcDate": "2026-12-17",
    "source": "FRED BAMLC0A0CM",
    "status": "ok",
    "note": ""
@@ -455,7 +455,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.063 · TradingView 3.060"
+   "note": "Seite 3.056 · TradingView 3.053"
   },
   {
    "page": "DEU",
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.189 · TradingView 3.185"
+   "note": "Seite 3.181 · TradingView 3.178"
   },
   {
    "page": "DEU",
@@ -491,7 +491,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.435 · TradingView 3.432"
+   "note": "Seite 3.426 · TradingView 3.426"
   },
   {
    "page": "FRA",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.539 · TradingView 4.535"
+   "note": "Seite 4.526 · TradingView 4.524"
   },
   {
    "page": "FRA",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.702 · TradingView 2.702"
+   "note": "Seite 2.696 · TradingView 2.696"
   },
   {
    "page": "JPN",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.791 · TradingView 4.791"
+   "note": "Seite 4.782 · TradingView 4.786"
   },
   {
    "page": "AUS",
