@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T09:49:09.739Z",
+ "checkedAt": "2026-12-18T15:56:12.393Z",
  "today": "2026-12-18",
  "summary": {
   "ok": 52,
@@ -19,8 +19,8 @@
   {
    "page": "USA · Seite 1",
    "label": "Leitzins (Fed-Zielspanne)",
-   "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "FRED DFEDTARU",
    "status": "ok",
    "note": ""
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.798 · TradingView 4.796"
+   "note": "Seite 4.820 · TradingView 4.822"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.977 · TradingView 4.975"
+   "note": "Seite 4.987 · TradingView 4.987"
   },
   {
    "page": "USA · Seite 1",
@@ -154,8 +154,8 @@
   {
    "page": "USA · Seite 3",
    "label": "EFFR",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "pageDate": "2026-12-17",
+   "srcDate": "2026-12-17",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -163,8 +163,8 @@
   {
    "page": "USA · Seite 3",
    "label": "SOFR",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "pageDate": "2026-12-17",
+   "srcDate": "2026-12-17",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -217,8 +217,8 @@
   {
    "page": "USA · Seite 4",
    "label": "SOFR 30-Tage-Ø",
-   "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "NY Fed SOFRAI",
    "status": "ok",
    "note": ""
@@ -235,8 +235,8 @@
   {
    "page": "USA · Seite 5",
    "label": "Fed Funds Volumen",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "pageDate": "2026-12-17",
+   "srcDate": "2026-12-17",
    "source": "NY Fed",
    "status": "ok",
    "note": ""
@@ -253,8 +253,8 @@
   {
    "page": "USA · Seite 6",
    "label": "MOVE Index",
-   "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "Yahoo ^MOVE",
    "status": "ok",
    "note": ""
@@ -455,7 +455,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.041 · TradingView 3.040"
+   "note": "Seite 3.063 · TradingView 3.060"
   },
   {
    "page": "DEU",
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.176 · TradingView 3.174"
+   "note": "Seite 3.189 · TradingView 3.185"
   },
   {
    "page": "DEU",
@@ -491,7 +491,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.409 · TradingView 3.412"
+   "note": "Seite 3.435 · TradingView 3.432"
   },
   {
    "page": "FRA",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.500 · TradingView 4.501"
+   "note": "Seite 4.539 · TradingView 4.535"
   },
   {
    "page": "FRA",
@@ -527,7 +527,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.861 · TradingView 1.861"
+   "note": "Seite 1.869 · TradingView 1.869"
   },
   {
    "page": "JPN",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.693 · TradingView 2.693"
+   "note": "Seite 2.702 · TradingView 2.702"
   },
   {
    "page": "JPN",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.776 · TradingView 4.777"
+   "note": "Seite 4.791 · TradingView 4.791"
   },
   {
    "page": "AUS",
