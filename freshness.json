@@ -1,9 +1,10 @@
 {
- "checkedAt": "2026-12-18T21:03:43.179Z",
- "today": "2026-12-18",
+ "checkedAt": "2026-12-19T02:24:30.079Z",
+ "today": "2026-12-19",
  "summary": {
-  "ok": 52,
-  "alt": 5,
+  "fehler": 23,
+  "ok": 30,
+  "alt": 4,
   "info": 12
  },
  "items": [
@@ -11,45 +12,45 @@
    "page": "USA · Seite 1",
    "label": "Inflation (CPI J/J)",
    "pageDate": "2026-12",
-   "srcDate": "2026-11-01",
+   "srcDate": "—",
    "source": "FRED CPIAUCSL",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 1",
    "label": "Leitzins (Fed-Zielspanne)",
    "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "srcDate": "—",
    "source": "FRED DFEDTARU",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 1",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.817 · TradingView 4.820"
+   "note": "Seite 4.822 · TradingView 4.822"
   },
   {
    "page": "USA · Seite 1",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.981 · TradingView 4.979"
+   "note": "Seite 4.985 · TradingView 4.985"
   },
   {
    "page": "USA · Seite 1",
    "label": "Zinskurve 10Y − 2Y",
-   "pageDate": "2026-12-17",
+   "pageDate": "2026-12-18",
    "srcDate": "2026-12-18",
    "source": "Treasury + TradingView",
-   "status": "alt",
+   "status": "ok",
    "note": "laufend (TradingView)"
   },
   {
@@ -74,28 +75,28 @@
    "page": "USA · Seite 1",
    "label": "Bankreserven / BIP",
    "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "srcDate": "—",
    "source": "FRED WRESBAL",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 1",
    "label": "Haushaltsdefizit (MTS)",
    "pageDate": "2026-11",
-   "srcDate": "2026-11-01",
+   "srcDate": "—",
    "source": "FRED MTSDS133FMS",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 1",
    "label": "Reales BIP (Chart)",
    "pageDate": "2026-07",
-   "srcDate": "2026-07-01",
+   "srcDate": "—",
    "source": "FRED A191RL1Q225SBEA",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 1",
@@ -119,19 +120,19 @@
    "page": "USA · Seite 2",
    "label": "Bankreserven WRESBAL",
    "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "srcDate": "—",
    "source": "FRED WRESBAL",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
    "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "srcDate": "—",
    "source": "FRED BAMLH0A3HYCEY",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 2",
@@ -173,10 +174,10 @@
    "page": "USA · Seite 3",
    "label": "IORB",
    "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "srcDate": "—",
    "source": "FRED IORB",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 3",
@@ -208,7 +209,7 @@
   {
    "page": "USA · Seite 4",
    "label": "SOFR-Futures",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "Yahoo SR3=F",
    "status": "ok",
@@ -308,127 +309,127 @@
    "page": "USA · Credit Vergabe",
    "label": "Kreditstandards C&I · große/mittlere Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED DRTSCILM",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditstandards C&I · kleine Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED DRTSCIS",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditstandards Kreditkarten",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED DRTSCLCC",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditlinien · max. Größe gekürzt (große Firmen)",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED SUBLPDCILTMNQ",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditlinien · max. Größe gekürzt (kleine Firmen)",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED SUBLPDCISTMNQ",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditnachfrage C&I · große/mittlere Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED DRSDCILM",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditnachfrage C&I · kleine Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED DRSDCIS",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditanfragen",
    "pageDate": "2026-10-01",
-   "srcDate": "2026-10-01",
+   "srcDate": "—",
    "source": "FRED SUBLPDCIAINQ",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Bankkredite (H.8)",
    "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "srcDate": "—",
    "source": "FRED TOTBKCR",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Unternehmenskredite (H.8)",
    "pageDate": "2026-12-02",
-   "srcDate": "2026-12-02",
+   "srcDate": "—",
    "source": "FRED TOTCI",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "High-Yield-OAS",
    "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "srcDate": "—",
    "source": "FRED BAMLH0A0HYM2",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Investment-Grade-OAS",
    "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "srcDate": "—",
    "source": "FRED BAMLC0A0CM",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Ausfallprämie Baa − Aaa",
    "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "srcDate": "—",
    "source": "FRED DBAA",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "2026-12-11",
+   "srcDate": "—",
    "source": "FRED NFCI",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
@@ -443,15 +444,15 @@
    "page": "USA · Credit Vergabe",
    "label": "SKSI vs. neuester NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "2026-12-11",
+   "srcDate": "—",
    "source": "FRED NFCI (Rechenbasis des SKSI)",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "DEU",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
@@ -460,11 +461,11 @@
   {
    "page": "DEU",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.177 · TradingView 3.175"
+   "note": "Seite 3.175 · TradingView 3.175"
   },
   {
    "page": "DEU",
@@ -487,20 +488,20 @@
   {
    "page": "FRA",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.422 · TradingView 3.420"
+   "note": "Seite 3.420 · TradingView 3.420"
   },
   {
    "page": "FRA",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.525 · TradingView 4.518"
+   "note": "Seite 4.518 · TradingView 4.518"
   },
   {
    "page": "FRA",
@@ -523,7 +524,7 @@
   {
    "page": "JPN",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
@@ -532,7 +533,7 @@
   {
    "page": "JPN",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
@@ -559,7 +560,7 @@
   {
    "page": "CHN",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:CN02Y",
    "status": "ok",
@@ -568,7 +569,7 @@
   {
    "page": "CHN",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:CN10Y",
    "status": "ok",
@@ -595,7 +596,7 @@
   {
    "page": "AUS",
    "label": "Staatsanleihen 2 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
@@ -604,7 +605,7 @@
   {
    "page": "AUS",
    "label": "Staatsanleihen 10 Jahre",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
