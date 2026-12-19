@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-19T17:22:32.703Z",
+ "checkedAt": "2026-12-19T21:32:19.141Z",
  "today": "2026-12-19",
  "summary": {
-  "fehler": 21,
-  "ok": 32,
+  "fehler": 23,
+  "ok": 30,
   "alt": 4,
   "info": 12
  },
@@ -93,10 +93,10 @@
    "page": "USA · Seite 1",
    "label": "Reales BIP (Chart)",
    "pageDate": "2026-07",
-   "srcDate": "2026-07-01",
+   "srcDate": "—",
    "source": "FRED A191RL1Q225SBEA",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 1",
@@ -129,10 +129,10 @@
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
    "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "srcDate": "—",
    "source": "FRED BAMLH0A3HYCEY",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 2",

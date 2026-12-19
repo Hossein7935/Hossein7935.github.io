@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-19T19:11:44.956Z",
+ "checkedAt": "2026-12-19T21:32:19.141Z",
  "today": "2026-12-19",
  "summary": {
-  "fehler": 22,
-  "ok": 31,
+  "fehler": 23,
+  "ok": 30,
   "alt": 4,
   "info": 12
  },
@@ -93,10 +93,10 @@
    "page": "USA · Seite 1",
    "label": "Reales BIP (Chart)",
    "pageDate": "2026-07",
-   "srcDate": "2026-07-01",
+   "srcDate": "—",
    "source": "FRED A191RL1Q225SBEA",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 1",
