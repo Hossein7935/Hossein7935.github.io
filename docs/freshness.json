@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-19T02:24:30.079Z",
+ "checkedAt": "2026-12-19T03:02:29.175Z",
  "today": "2026-12-19",
  "summary": {
   "fehler": 23,
@@ -182,7 +182,7 @@
   {
    "page": "USA · Seite 3",
    "label": "US 2Y (Dual-Chart)",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-19",
    "srcDate": "2026-12-18",
    "source": "Treasury + TradingView",
    "status": "ok",
