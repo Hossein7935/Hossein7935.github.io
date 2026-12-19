@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-19T17:22:32.703Z",
+ "checkedAt": "2026-12-19T19:11:44.956Z",
  "today": "2026-12-19",
  "summary": {
-  "fehler": 21,
-  "ok": 32,
+  "fehler": 22,
+  "ok": 31,
   "alt": 4,
   "info": 12
  },
@@ -129,10 +129,10 @@
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
    "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "srcDate": "—",
    "source": "FRED BAMLH0A3HYCEY",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Seite 2",
