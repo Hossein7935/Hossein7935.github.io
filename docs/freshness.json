@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-19T15:01:32.523Z",
+ "checkedAt": "2026-12-19T17:22:32.703Z",
  "today": "2026-12-19",
  "summary": {
-  "fehler": 23,
-  "ok": 30,
+  "fehler": 21,
+  "ok": 32,
   "alt": 4,
   "info": 12
  },
@@ -11,7 +11,7 @@
   {
    "page": "USA · Seite 1",
    "label": "Inflation (CPI J/J)",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "FRED CPIAUCSL",
    "status": "fehler",
@@ -93,10 +93,10 @@
    "page": "USA · Seite 1",
    "label": "Reales BIP (Chart)",
    "pageDate": "2026-07",
-   "srcDate": "—",
+   "srcDate": "2026-07-01",
    "source": "FRED A191RL1Q225SBEA",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
@@ -129,10 +129,10 @@
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
    "pageDate": "2026-12-17",
-   "srcDate": "—",
+   "srcDate": "2026-12-17",
    "source": "FRED BAMLH0A3HYCEY",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 2",
@@ -479,7 +479,7 @@
   {
    "page": "DEU",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -515,7 +515,7 @@
   {
    "page": "FRA",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -551,7 +551,7 @@
   {
    "page": "JPN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -587,7 +587,7 @@
   {
    "page": "CHN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -623,7 +623,7 @@
   {
    "page": "AUS",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
