@@ -2,8 +2,8 @@
  "checkedAt": "2026-12-20T00:56:38.900Z",
  "today": "2026-12-20",
  "summary": {
-  "fehler": 23,
-  "ok": 30,
+  "fehler": 21,
+  "ok": 32,
   "alt": 4,
   "info": 12
  },
@@ -426,10 +426,10 @@
    "page": "USA · Credit Vergabe",
    "label": "NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "—",
+   "srcDate": "2026-12-11",
    "source": "FRED NFCI",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
@@ -444,10 +444,10 @@
    "page": "USA · Credit Vergabe",
    "label": "SKSI vs. neuester NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "—",
+   "srcDate": "2026-12-11",
    "source": "FRED NFCI (Rechenbasis des SKSI)",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "DEU",
