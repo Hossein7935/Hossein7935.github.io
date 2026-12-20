@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T22:36:38.821Z",
+ "checkedAt": "2026-12-20T23:26:56.820Z",
  "today": "2026-12-20",
  "summary": {
   "fehler": 23,
@@ -11,7 +11,7 @@
   {
    "page": "USA · Seite 1",
    "label": "Inflation (CPI J/J)",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "FRED CPIAUCSL",
    "status": "fehler",
@@ -137,8 +137,8 @@
   {
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
-   "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-20",
+   "srcDate": "2026-12-20",
    "source": "Yahoo HG=F",
    "status": "ok",
    "note": ""
@@ -210,7 +210,7 @@
    "page": "USA · Seite 4",
    "label": "SOFR-Futures",
    "pageDate": "2026-12-20",
-   "srcDate": "2026-12-18",
+   "srcDate": "2026-12-20",
    "source": "Yahoo SR3=F",
    "status": "ok",
    "note": ""
@@ -479,7 +479,7 @@
   {
    "page": "DEU",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -515,7 +515,7 @@
   {
    "page": "FRA",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -551,7 +551,7 @@
   {
    "page": "JPN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -587,7 +587,7 @@
   {
    "page": "CHN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -600,7 +600,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.559 · TradingView 4.559"
+   "note": "Seite 4.563 · TradingView 4.564"
   },
   {
    "page": "AUS",
@@ -609,7 +609,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.789 · TradingView 4.790"
+   "note": "Seite 4.793 · TradingView 4.793"
   },
   {
    "page": "AUS",
@@ -623,7 +623,7 @@
   {
    "page": "AUS",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "2026-12",
+   "pageDate": "IMF WEO · 2026",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
