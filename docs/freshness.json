@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-20T20:15:58.907Z",
+ "checkedAt": "2026-12-20T22:36:38.821Z",
  "today": "2026-12-20",
  "summary": {
   "fehler": 23,
@@ -110,8 +110,8 @@
   {
    "page": "USA · Seite 1",
    "label": "DXY",
-   "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-20",
+   "srcDate": "2026-12-20",
    "source": "Yahoo DX-Y.NYB",
    "status": "ok",
    "note": ""
@@ -600,7 +600,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.552 · TradingView 4.552"
+   "note": "Seite 4.559 · TradingView 4.559"
   },
   {
    "page": "AUS",
@@ -609,7 +609,7 @@
    "srcDate": "2026-12-18",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.795 · TradingView 4.795"
+   "note": "Seite 4.789 · TradingView 4.790"
   },
   {
    "page": "AUS",
