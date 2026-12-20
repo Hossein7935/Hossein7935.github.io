@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-20T00:56:38.900Z",
+ "checkedAt": "2026-12-20T03:18:14.612Z",
  "today": "2026-12-20",
  "summary": {
-  "fehler": 21,
-  "ok": 32,
+  "fehler": 23,
+  "ok": 30,
   "alt": 4,
   "info": 12
  },
@@ -11,7 +11,7 @@
   {
    "page": "USA · Seite 1",
    "label": "Inflation (CPI J/J)",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "FRED CPIAUCSL",
    "status": "fehler",
@@ -263,7 +263,7 @@
   {
    "page": "USA · Seite 7",
    "label": "US 3M … 30Y",
-   "pageDate": "2026-12-19",
+   "pageDate": "2026-12-20",
    "srcDate": "2026-12-18",
    "source": "Treasury + TradingView",
    "status": "ok",
@@ -426,10 +426,10 @@
    "page": "USA · Credit Vergabe",
    "label": "NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "2026-12-11",
+   "srcDate": "—",
    "source": "FRED NFCI",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "USA · Credit Vergabe",
@@ -444,10 +444,10 @@
    "page": "USA · Credit Vergabe",
    "label": "SKSI vs. neuester NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "2026-12-11",
+   "srcDate": "—",
    "source": "FRED NFCI (Rechenbasis des SKSI)",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 403"
   },
   {
    "page": "DEU",
@@ -479,7 +479,7 @@
   {
    "page": "DEU",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -515,7 +515,7 @@
   {
    "page": "FRA",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -551,7 +551,7 @@
   {
    "page": "JPN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -587,7 +587,7 @@
   {
    "page": "CHN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -623,7 +623,7 @@
   {
    "page": "AUS",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
