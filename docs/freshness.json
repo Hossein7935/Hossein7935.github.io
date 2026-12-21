@@ -1,10 +1,10 @@
 {
- "checkedAt": "2026-12-21T12:37:09.458Z",
+ "checkedAt": "2026-12-21T13:20:20.649Z",
  "today": "2026-12-21",
  "summary": {
   "fehler": 23,
-  "ok": 28,
-  "alt": 6,
+  "ok": 27,
+  "alt": 7,
   "info": 12
  },
  "items": [
@@ -33,7 +33,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.824 · TradingView 4.815"
+   "note": "Seite 4.830 · TradingView 4.830"
   },
   {
    "page": "USA · Seite 1",
@@ -42,7 +42,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.999 · TradingView 4.995"
+   "note": "Seite 5.003 · TradingView 5.007"
   },
   {
    "page": "USA · Seite 1",
@@ -165,9 +165,9 @@
    "page": "USA · Seite 3",
    "label": "SOFR",
    "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "srcDate": "2026-12-18",
    "source": "NY Fed",
-   "status": "ok",
+   "status": "alt",
    "note": ""
   },
   {
@@ -218,8 +218,8 @@
   {
    "page": "USA · Seite 4",
    "label": "SOFR 30-Tage-Ø",
-   "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-21",
+   "srcDate": "2026-12-21",
    "source": "NY Fed SOFRAI",
    "status": "ok",
    "note": ""
@@ -456,7 +456,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.067 · TradingView 3.061"
+   "note": "Seite 3.064 · TradingView 3.073"
   },
   {
    "page": "DEU",
@@ -465,7 +465,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.200 · TradingView 3.196"
+   "note": "Seite 3.201 · TradingView 3.205"
   },
   {
    "page": "DEU",
@@ -492,7 +492,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.437 · TradingView 3.435"
+   "note": "Seite 3.444 · TradingView 3.443"
   },
   {
    "page": "FRA",
@@ -501,7 +501,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.552 · TradingView 4.549"
+   "note": "Seite 4.570 · TradingView 4.568"
   },
   {
    "page": "FRA",
@@ -528,7 +528,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.875 · TradingView 1.875"
+   "note": "Seite 1.877 · TradingView 1.877"
   },
   {
    "page": "JPN",
@@ -537,7 +537,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.723 · TradingView 2.723"
+   "note": "Seite 2.727 · TradingView 2.727"
   },
   {
    "page": "JPN",
