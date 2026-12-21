@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 
-/** Last-step fix: USA page 9 + curve data merge + no wipe */
+/** Last-step fix: USA page 9 + curve data merge + page paint wiring */
 let html = fs.readFileSync('index.html', 'utf8');
 
 function replaceFunction(html, name, newSrc) {
@@ -30,6 +30,10 @@ const setUsaPageFn = `function setUsaPage(page){
   page=Math.max(0,Math.min(9,Number(page)||0));
   try{localStorage.setItem('macrowatch-usa-page',String(page))}catch(e){}
   try{
+    if(page===0){typeof paintDxy==='function'&&paintDxy();}
+    if(page===1){typeof paintCuAu==='function'&&paintCuAu();}
+    if(page===2){typeof paintRateDiff==='function'&&paintRateDiff();typeof paintRateOverlay==='function'&&paintRateOverlay();typeof paintUs2ySofr==='function'&&paintUs2ySofr();}
+    if(page===3){typeof paintSofRFwd==='function'&&paintSofRFwd();typeof paintUstCurve==='function'&&paintUstCurve();typeof paintSofRTenor==='function'&&paintSofRTenor();}
     if(page===4){typeof paintFhlb==='function'&&paintFhlb();typeof paintEffrVol==='function'&&paintEffrVol();}
     if(page===5){typeof paintIorbUs1y==='function'&&paintIorbUs1y();typeof paintMove==='function'&&paintMove();}
     if(page===6){typeof paintYieldPage7==='function'&&paintYieldPage7();}
@@ -108,6 +112,7 @@ const paintXeurbiFn = `function paintXeurbi(){
 
 let r = replaceFunction(html, 'setUsaPage', setUsaPageFn);
 html = r.html;
+console.log('setUsaPage', r.ok);
 r = replaceFunction(html, 'ensureUsaFaceJ', ensureUsaFaceJFn);
 html = r.html;
 r = replaceFunction(html, 'paintXeurbi', paintXeurbiFn);
@@ -135,4 +140,4 @@ if (!html.includes('eur-dollar.js')) {
 }
 
 fs.writeFileSync('index.html', html);
-console.log('fix-usa-page9-nav done', html.includes('usDeCurveDaily'), html.includes('eur-dollar.js?v=7'));
+console.log('fix-usa-page9-nav done', html.includes('page===3'), html.includes('paintSofRFwd'));
