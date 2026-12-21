@@ -30,7 +30,7 @@ const NEW_FN = `function setUsaPage(page){
       if(page===3){
         typeof paintSofRFwd==='function'&&paintSofRFwd();
         typeof paintUstCurve==='function'&&paintUstCurve();
-        typeof        typeof paintSofRTenor==='function'&&paintSofRTenor();
+        typeof paintSofRTenor==='function'&&paintSofRTenor();
       }
       if(page===4){typeof paintFhlb==='function'&&paintFhlb();typeof paintEffrVol==='function'&&paintEffrVol();}
       if(page===5){typeof paintIorbUs1y==='function'&&paintIorbUs1y();typeof paintMove==='function'&&paintMove();}
@@ -48,7 +48,6 @@ if (!html.includes('function setUsaPage')) {
 }
 
 const start = html.indexOf('function setUsaPage');
-// end at next top-level function or const REPO
 let end = html.indexOf('\nfunction ', start + 10);
 const end2 = html.indexOf('\nconst REPO_PAGE_', start + 10);
 if (end2 > start && (end < 0 || end2 < end)) end = end2;
@@ -66,8 +65,6 @@ if (html.includes('id="sofrFwdHistMeta"') && html.includes('id="ustCurvePanel"')
     /(<div class="sofr-fwd-meta" id="sofrFwdHistMeta">[^<]*<\/div>')\+\s*\n\s*'(<div class="metric has-chart sofr-fwd-panel" id="ustCurvePanel">)/,
     "$1+\n      '</div>'+\n      '$2"
   );
-  // If an extra closing div was left after ust panel, normalize to single close for hist was added above
-  // Remove double close pattern if we now have one too many
   html = html.replace(
     /(id="ustCurveMeta">[^<]*<\/div><\/div>')\+\s*\n\s*'</div>';/,
     "$1;"
@@ -77,6 +74,6 @@ if (html.includes('id="sofrFwdHistMeta"') && html.includes('id="ustCurvePanel"')
 fs.writeFileSync('index.html', html);
 console.log(
   'fixed setUsaPage page===3 paint',
-  'has page===3', html.includes('page===3'),
-  'paintSofRFwd call', html.includes("page===3") && html.includes('paintSofRFwd')
+  'has page===3', html.includes('if(page===3)'),
+  'paintSofRTenor', html.includes('paintSofRTenor')
 );
