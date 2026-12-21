@@ -1,10 +1,9 @@
 {
- "checkedAt": "2026-12-21T19:43:21.689Z",
+ "checkedAt": "2026-12-21T22:53:44.618Z",
  "today": "2026-12-21",
  "summary": {
-  "fehler": 23,
-  "ok": 27,
-  "alt": 7,
+  "ok": 53,
+  "alt": 4,
   "info": 12
  },
  "items": [
@@ -12,19 +11,19 @@
    "page": "USA · Seite 1",
    "label": "Inflation (CPI J/J)",
    "pageDate": "2026-12",
-   "srcDate": "—",
+   "srcDate": "2026-11-01",
    "source": "FRED CPIAUCSL",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
    "label": "Leitzins (Fed-Zielspanne)",
    "pageDate": "2026-12-21",
-   "srcDate": "—",
+   "srcDate": "2026-12-21",
    "source": "FRED DFEDTARU",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
@@ -33,7 +32,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.858 · TradingView 4.854"
+   "note": "Seite 4.860 · TradingView 4.860"
   },
   {
    "page": "USA · Seite 1",
@@ -42,22 +41,22 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.014 · TradingView 5.007"
+   "note": "Seite 5.016 · TradingView 5.016"
   },
   {
    "page": "USA · Seite 1",
    "label": "Zinskurve 10Y − 2Y",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-21",
    "srcDate": "2026-12-21",
    "source": "Treasury + TradingView",
-   "status": "alt",
+   "status": "ok",
    "note": "laufend (TradingView)"
   },
   {
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 5 Jahre",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-21",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -65,8 +64,8 @@
   {
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 10 Jahre",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-21",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -75,28 +74,28 @@
    "page": "USA · Seite 1",
    "label": "Bankreserven / BIP",
    "pageDate": "2026-12-16",
-   "srcDate": "—",
+   "srcDate": "2026-12-16",
    "source": "FRED WRESBAL",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
    "label": "Haushaltsdefizit (MTS)",
    "pageDate": "2026-11",
-   "srcDate": "—",
+   "srcDate": "2026-11-01",
    "source": "FRED MTSDS133FMS",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
    "label": "Reales BIP (Chart)",
    "pageDate": "2026-07",
-   "srcDate": "—",
+   "srcDate": "2026-07-01",
    "source": "FRED A191RL1Q225SBEA",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 1",
@@ -120,19 +119,19 @@
    "page": "USA · Seite 2",
    "label": "Bankreserven WRESBAL",
    "pageDate": "2026-12-16",
-   "srcDate": "—",
+   "srcDate": "2026-12-16",
    "source": "FRED WRESBAL",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
-   "pageDate": "2026-12-17",
-   "srcDate": "—",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "FRED BAMLH0A3HYCEY",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 2",
@@ -155,29 +154,29 @@
   {
    "page": "USA · Seite 3",
    "label": "EFFR",
-   "pageDate": "2026-12-17",
+   "pageDate": "2026-12-18",
    "srcDate": "2026-12-18",
    "source": "NY Fed",
-   "status": "alt",
+   "status": "ok",
    "note": ""
   },
   {
    "page": "USA · Seite 3",
    "label": "SOFR",
-   "pageDate": "2026-12-17",
+   "pageDate": "2026-12-18",
    "srcDate": "2026-12-18",
    "source": "NY Fed",
-   "status": "alt",
+   "status": "ok",
    "note": ""
   },
   {
    "page": "USA · Seite 3",
    "label": "IORB",
-   "pageDate": "2026-12-18",
-   "srcDate": "—",
+   "pageDate": "2026-12-22",
+   "srcDate": "2026-12-22",
    "source": "FRED IORB",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 3",
@@ -191,7 +190,7 @@
   {
    "page": "USA · Seite 4",
    "label": "Zinsstruktur nominal",
-   "pageDate": "2026-12-16",
+   "pageDate": "2026-12-18",
    "srcDate": "2026-12-21",
    "source": "Treasury + TradingView",
    "status": "alt",
@@ -200,8 +199,8 @@
   {
    "page": "USA · Seite 4",
    "label": "Zinsstruktur TIPS 10Y",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-21",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -272,8 +271,8 @@
   {
    "page": "USA · Seite 7",
    "label": "TIPS 5Y / 10Y",
-   "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-21",
+   "srcDate": "2026-12-21",
    "source": "U.S. Treasury Real Yield",
    "status": "ok",
    "note": ""
@@ -290,8 +289,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo TRI Volumen / Satz",
-   "pageDate": "2026-12-16",
-   "srcDate": "2026-12-16",
+   "pageDate": "2026-12-17",
+   "srcDate": "2026-12-17",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -299,8 +298,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo DVP Volumen / Satz",
-   "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -309,127 +308,127 @@
    "page": "USA · Credit Vergabe",
    "label": "Kreditstandards C&I · große/mittlere Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED DRTSCILM",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditstandards C&I · kleine Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED DRTSCIS",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditstandards Kreditkarten",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED DRTSCLCC",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditlinien · max. Größe gekürzt (große Firmen)",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED SUBLPDCILTMNQ",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditlinien · max. Größe gekürzt (kleine Firmen)",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED SUBLPDCISTMNQ",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditnachfrage C&I · große/mittlere Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED DRSDCILM",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditnachfrage C&I · kleine Firmen",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED DRSDCIS",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Kreditanfragen",
    "pageDate": "2026-10-01",
-   "srcDate": "—",
+   "srcDate": "2026-10-01",
    "source": "FRED SUBLPDCIAINQ",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Bankkredite (H.8)",
-   "pageDate": "2026-12-02",
-   "srcDate": "—",
+   "pageDate": "2026-12-09",
+   "srcDate": "2026-12-09",
    "source": "FRED TOTBKCR",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Unternehmenskredite (H.8)",
-   "pageDate": "2026-12-02",
-   "srcDate": "—",
+   "pageDate": "2026-12-09",
+   "srcDate": "2026-12-09",
    "source": "FRED TOTCI",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "High-Yield-OAS",
-   "pageDate": "2026-12-17",
-   "srcDate": "—",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "FRED BAMLH0A0HYM2",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Investment-Grade-OAS",
-   "pageDate": "2026-12-17",
-   "srcDate": "—",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "FRED BAMLC0A0CM",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "Ausfallprämie Baa − Aaa",
-   "pageDate": "2026-12-17",
-   "srcDate": "—",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "FRED DBAA",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
    "label": "NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "—",
+   "srcDate": "2026-12-11",
    "source": "FRED NFCI",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Credit Vergabe",
@@ -444,10 +443,10 @@
    "page": "USA · Credit Vergabe",
    "label": "SKSI vs. neuester NFCI",
    "pageDate": "2026-12-11",
-   "srcDate": "—",
+   "srcDate": "2026-12-11",
    "source": "FRED NFCI (Rechenbasis des SKSI)",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 403"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "DEU",
@@ -465,12 +464,12 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.201 · TradingView 3.200"
+   "note": "Seite 3.205 · TradingView 3.205"
   },
   {
    "page": "DEU",
    "label": "Leitzins",
-   "pageDate": "2026-12-10",
+   "pageDate": "2026-12-21",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -492,7 +491,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.442 · TradingView 3.442"
+   "note": "Seite 3.446 · TradingView 3.446"
   },
   {
    "page": "FRA",
@@ -501,12 +500,12 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.563 · TradingView 4.563"
+   "note": "Seite 4.569 · TradingView 4.569"
   },
   {
    "page": "FRA",
    "label": "Leitzins",
-   "pageDate": "2026-12-10",
+   "pageDate": "2026-12-21",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -542,7 +541,7 @@
   {
    "page": "JPN",
    "label": "Leitzins",
-   "pageDate": "2026-12-01",
+   "pageDate": "2026-12-15",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -578,7 +577,7 @@
   {
    "page": "CHN",
    "label": "Leitzins",
-   "pageDate": "2026-12-01",
+   "pageDate": "2026-12-15",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
@@ -600,7 +599,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.574 · TradingView 4.574"
+   "note": "Seite 4.561 · TradingView 4.561"
   },
   {
    "page": "AUS",
@@ -609,12 +608,12 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.800 · TradingView 4.800"
+   "note": "Seite 4.785 · TradingView 4.785"
   },
   {
    "page": "AUS",
    "label": "Leitzins",
-   "pageDate": "2026-11-26",
+   "pageDate": "2026-12-10",
    "srcDate": "—",
    "source": "BIS / EZB (Änderungen nur bei Notenbanksitzungen)",
    "status": "info",
