@@ -147,3 +147,57 @@ tr.evaluated{grid-template-columns:repeat(3,minmax(0,1fr))}
 .evaluated td:first-child{grid-column:1/-1}
 .evaluated td:nth-child(2){text-align:left}
 }
+
+/* Kursfenster */
+body:has(#chart[open]){overflow:hidden}
+#chart{color:inherit;background:var(--panel);width:min(980px,96vw);max-width:96vw;max-height:94dvh;padding:24px 28px 18px;border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px #02071166;overflow:auto;overscroll-behavior:contain}
+#chart::backdrop{background:rgba(2,7,17,.72);backdrop-filter:blur(4px)}
+.chartHead,.chartTools,#chartPlan,#planLegend{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.chartHead{align-items:flex-start}
+#chartTitle{font-size:23px}
+#chartName{font-size:14px;overflow-wrap:anywhere}
+#chartClose{background:var(--control);flex-shrink:0}
+#chartState:not(:empty){padding:36px 0;color:var(--muted)}
+.chartTools{margin:19px 0 3px;flex-wrap:wrap}
+#lastPrice{font-size:29px;letter-spacing:-.7px;line-height:1.2}
+#periodReturn{margin-left:8px;font-size:17px}
+#ranges{display:flex;padding:4px;background:var(--metric);border-radius:12px;gap:2px}
+#ranges button{flex:1;padding:8px 14px;color:var(--muted);font-size:14px;font-weight:650}
+#ranges button:hover{background:var(--control)}
+#ranges button[aria-pressed=true]{background:var(--accent);color:var(--ink)}
+#period,.chartFoot{font-size:13px}
+#plot{position:relative;margin:12px 0 14px;height:clamp(240px,43vh,423px);touch-action:pan-y;cursor:crosshair;outline-offset:1px}
+#priceLine{width:100%;height:100%;overflow:visible;stroke:none;font-family:inherit;font-size:12px}
+#priceLine text{fill:var(--muted)}
+#quote,#crosshair{pointer-events:none;position:absolute;top:0}
+#crosshair{border-left:1px dashed var(--muted);bottom:33px;top:10px}
+#crosshair i{width:12px;height:12px;background:var(--accent);border:2px solid var(--metric);border-radius:50%;position:absolute;transform:translate(-55%,-50%)}
+#quote{background:var(--text);color:var(--bg);padding:8px 12px;border-radius:9px;font-size:13px;box-shadow:0 2px 14px #0002;white-space:nowrap}
+#chartPlan{padding:15px 0;border-top:1px solid var(--line);flex-wrap:wrap;font-size:14px}
+#planLegend{flex-wrap:wrap;justify-content:start;gap:8px 20px}
+#planLegend span{display:inline-flex;align-items:center;gap:7px}
+#planLegend span:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.zone{color:#92baff}
+[data-theme=light] .zone{color:#2358b1}
+.chartFoot{border-top:1px solid var(--line);padding-top:12px}
+#history tbody tr{cursor:pointer}
+#history tbody tr:hover{background:var(--control)}
+.chartLink{color:var(--accent);font-weight:700;padding:0;display:inline-flex;align-items:center;gap:6px}
+.chartLink svg{width:16px;height:16px}
+#detail .chartLink{margin-top:11px;font-size:14px}
+@media(max-width:680px){
+ #chart{padding:16px 14px;border-radius:15px}
+ #chartTitle{font-size:20px}
+ #lastPrice{font-size:25px}
+ #periodReturn{font-size:15px}
+ #ranges{width:100%}
+ #ranges button{padding:8px 0}
+ .chartTools{gap:12px;margin:12px 0 8px}
+ #plot{height:clamp(215px,36vh,340px)}
+ #priceLine{font-size:11px}
+ #period,.chartFoot{font-size:12px}
+ #chartPlan{font-size:13px;gap:10px}
+ #planLegend{gap:7px 14px}
+ #planLegend .zone{flex-basis:100%}
+}
+@media(max-height:520px){#plot{height:205px}#chart{padding:12px 18px}.chartTools{margin-top:5px}}

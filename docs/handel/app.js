@@ -6,7 +6,7 @@ const day = d => new Date(d+'T12:00:00Z').toLocaleDateString('de-DE',{day:'2-dig
 const signed = n => !Number.isFinite(n) ? '–' : '<span class="'+(n<0?'bad':n>0?'good':'')+'">'+(n>0?'+':'')+num(n)+' %</span>';
 const bar = n => '<span class="bar"><i style="width:'+Math.min(100,Math.max(0,Number(n)))+'%"></i></span>';
 const has = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
-let data, symbols, selected, suggestions=[], cursor=-1, loading=false;
+let feedRoot="", data, symbols, selected, suggestions=[], cursor=-1, loading=false;
 const latest = () => data.days[data.asof];
 
 $('theme').onclick = () => {
@@ -27,7 +27,7 @@ function spark(values,i) {
 
 function picks(){
   $('picks').innerHTML=Object.entries(latest().ideas).map(([t,a],i)=>`
-    <button class="cols pick" data-t="${esc(t)}" aria-pressed="false">
+    <button class="cols pick" aria-haspopup="dialog" data-t="${esc(t)}" aria-pressed="false">
       <span class="stock"><small>${i+1}</small><span><b>${esc(t)}</b><small class="truncate">${esc(a.name)}</small></span></span>
       ${spark(data.charts[t],i)}
       <span class="score">${num(a.score)}${bar(a.score)}</span>
@@ -50,6 +50,7 @@ function detail(t,focus=false) {
   $('detail').innerHTML=`
     <div class="pair"><div><h2>${esc(t)}</h2><div class="muted">${esc(name)}</div></div>
       <span class="big">${num(score)} <small>/ 100</small></span></div>
+    ${a?chartButton(t,"Kurschart öffnen"):""}
     ${a?`<p class="explain">In 6 Monaten ${signed(a.six)} · Positiver Gewinn und Cashflow. Der Kurs liegt über der 200-Tage-Linie.</p>`:''}
     ${plan?`<div class="plan"><b>Plan zur Eröffnung am ${day(latest().next)} · USD</b>
       <div class="levels"><div><small>Einstiegszone</small><strong>${num(plan[0])} – ${num(plan[1])}</strong></div>
@@ -71,7 +72,7 @@ function selectStock(t) {
 }
 $('picks').onclick=e=>{
   const b=e.target.closest('button');
-  if(b){$('q').value='';$('hint').textContent='';detail(b.dataset.t,true)}
+  if(b){$('q').value='';$('hint').textContent='';detail(b.dataset.t);openChart(b.dataset.t,data.asof)}
 };
 
 function closeMenu(){
@@ -130,7 +131,7 @@ function historyView(){
     const p=a.plan;
     const values=evaluation?[...[1,5,20].map(n=>signed(a.returns[n])),trade(a)]:
       [num(a.score),p?num(p[0])+'–'+num(p[1]):'Beobachten',num(p?.[2]),num(p?.[3])];
-    return `<tr class="${evaluation?'evaluated':''}"><td><b>${esc(t)}</b><small class="truncate">${esc(a.name)}</small>${option(a.option)}</td>`+
+    return `<tr data-t="${esc(t)}" class="${evaluation?'evaluated':''}"><td>${chartButton(t,t)}<small class="truncate">${esc(a.name)}</small>${option(a.option)}</td>`+
       values.map((v,i)=>`<td class="${evaluation&&i===3?'wide':''}" data-label="${headers[i+1]}">${v}</td>`).join('')+'</tr>';
   }).join('');
   const note=evaluation?'Kursänderung ab dem bereinigten Schlusskurs des Signaltags nach 1, 5 und 20 US-Handelstagen. „–“ bedeutet noch offen oder keine Daten. Handelsergebnis nach Gebühren, nur bei tatsächlichem Einstieg in der Simulation.':
@@ -161,7 +162,7 @@ async function refresh(){
         const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(18000)});
         if(!r.ok)continue;
         const obj=await r.json();
-        if(obj.schema===1&&obj.days?.[obj.asof]?.ideas&&obj.stocks&&obj.charts&&(!data||obj.asof>=data.asof)){next=obj;break}
+        if(obj.schema===1&&obj.days?.[obj.asof]?.ideas&&obj.stocks&&obj.charts&&(!data||obj.asof>=data.asof)){feedRoot=url.slice(0,-"data.json".length);next=obj;break}
       }catch{}
     }
     if(!next)throw new Error();
@@ -177,3 +178,170 @@ async function refresh(){
 refresh();
 setInterval(()=>{if(!document.hidden)refresh()},300000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+
+// Historische Tagesideen behalten die Kursreihe vom jeweiligen Signaltag.
+function chartButton(t,label) {
+  return `<button class="chartLink" data-t="${esc(t)}" aria-label="Kurschart für ${esc(t)} öffnen" aria-haspopup="dialog">${esc(label)}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3v14h16M5 12l4-5 3 3 6-7"/></svg></button>`;
+}
+$('history').onclick=e=>{
+  const row=e.target.closest('tr[data-t]');
+  if(row)openChart(row.dataset.t,$('date').value);
+};
+$('detail').onclick=e=>{
+  const button=e.target.closest('.chartLink');
+  if(button)openChart(button.dataset.t,data.asof);
+};
+const dialog=$('chart'), plot=$('plot');
+let activeChart, cachedDay, coords, pointerIndex;
+$('chartClose').onclick=()=>dialog.close();
+dialog.onclick=e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+};
+dialog.onclose=()=>{activeChart=null;coords=null};
+async function loadDay(date){
+  if(cachedDay?.asof===date)return cachedDay;
+  for(const base of new Set([feedRoot,'','../docs/handel/'])){
+    try{
+      const response=await fetch(base+'kurse/'+date+'.json',{signal:AbortSignal.timeout(12000)});
+      if(!response.ok)continue;
+      const d=await response.json();
+      if(d.asof!==date||!Array.isArray(d.dates)||d.dates.length>1400||d.dates.at(-1)!==date||!d.cents)continue;
+      if(!d.dates.every((v,i)=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&(!i||v>d.dates[i-1])))continue;
+      cachedDay=d;
+      return d;
+    }catch{}
+  }
+}
+async function openChart(t,date){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!data.days[date]||!has(data.days[date].ideas,t))return;
+  const idea=data.days[date].ideas[t];
+  const state={date,t,idea,months:12};
+  activeChart=state;coords=null;
+  $('chartBody').hidden=true;
+  $('chartState').textContent='Kursverlauf wird geladen …';
+  $('chartTitle').textContent=t+' · Kursverlauf';
+  $('chartName').textContent=idea.name;
+  if(!dialog.open)dialog.showModal();
+  const d=await loadDay(date);
+  if(activeChart!==state||!dialog.open)return;
+  const prices=d?.cents[t];
+  if(!Array.isArray(prices)||prices.length!==d.dates.length||!prices.at(-1)||
+      !prices.every(p=>p===null||Number.isSafeInteger(p)&&p>0)||prices.filter(Boolean).length<2){
+    $('chartState').textContent='Für diese Idee liegen am '+day(date)+' keine verifizierten historischen Kurse vor.';
+    return;
+  }
+  state.dates=d.dates;
+  state.prices=prices.map(p=>p===null?null:p/100);
+  $('chartState').textContent='';
+  $('chartBody').hidden=false;
+  $('chartPlan').hidden=!idea.plan;
+  $('showPlan').checked=true;
+  if(idea.plan){
+    const [lo,hi,stop,target]=idea.plan;
+    $('planLegend').innerHTML=`<span class="zone">Einstieg ${num(lo)} – ${num(hi)}</span>
+      <span class="bad">Stopp ${num(stop)}</span><span class="good">Ziel ${num(target)}</span>`;
+  }
+  $('chartFoot').textContent='Schlusskurse in USD bis zum Signal vom '+day(date)+' · Ohne Dividenden · Yahoo Finance';
+  dialog.scrollTop=0;
+  drawChart();
+}
+$('ranges').onclick=e=>{
+  const b=e.target.closest('button');
+  if(b&&activeChart){activeChart.months=Number(b.dataset.m);drawChart()}
+};
+$('showPlan').onchange=drawChart;
+new ResizeObserver(()=>{if(dialog.open&&activeChart?.prices)drawChart()}).observe(plot);
+
+function drawChart(){
+  const {dates,prices,months,idea,date,t}=activeChart;
+  const w=plot.clientWidth,h=plot.clientHeight;
+  if(w<100||h<100)return;
+  clearQuote();
+  $('ranges').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===months)));
+  // Begrenze den Monatswechsel auf den letzten Kalendertag des Zielmonats.
+  const start=new Date(date+'T00:00:00Z'), dom=start.getUTCDate();
+  start.setUTCMonth(start.getUTCMonth()-months+1,0);
+  start.setUTCDate(Math.min(dom,start.getUTCDate()));
+  const cutoff=start.toISOString().slice(0,10);
+  const from=dates.findIndex((d,i)=>d>=cutoff&&prices[i]!==null);
+  const values=prices.slice(from), labels=dates.slice(from), valid=values.filter(p=>p!==null);
+  const last=values.at(-1), change=100*(last/values[0]-1);
+  $('lastPrice').textContent=num(last)+' USD';
+  $('periodReturn').innerHTML=valid.length>1?signed(change):'';
+  $('period').textContent=day(labels[0])+' – '+day(date)+' · '+num(valid.length,0)+' Kurse'+
+    (valid.length<values.length?' · mit Lücken':'');
+  const plan=$('showPlan').checked?idea.plan:null;
+  const all=valid.concat(plan||[]), low=Math.min(...all),high=Math.max(...all);
+  const margin=Math.max((high-low)*.085,.02);
+  const bottom=Math.max(0,low-margin),top=high+margin;
+  const left=5,right=w-12-num(top).length*(w<480?6.6:7.6),base=h-33;
+  const x=i=>left+(right-left)*i/Math.max(1,values.length-1);
+  const y=p=>base-(base-10)*(p-bottom)/(top-bottom);
+  const color=change<0?'var(--bad)':'var(--accent)';
+  const path=[];
+  let line='',first=0;
+  for(let i=0;i<values.length;i++){
+    if(values[i]===null)continue;
+    if(!line)first=i;
+    line+=(line?'L':'M')+x(i).toFixed(2)+' '+y(values[i]).toFixed(2);
+    if(values[i+1]==null){
+      path.push(`<path fill="url(#chartShade)" d="${line}L${x(i)} ${base}H${x(first)}Z"/><path stroke="${color}" stroke-width="1.85" d="${line}"/>`);
+      line='';
+    }
+  }
+  let svg=`<defs><linearGradient id="chartShade" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".24"/><stop offset="1" stop-color="${color}" stop-opacity=".01"/></linearGradient></defs>`;
+  const ticks=h<280?4:5;
+  for(let i=0;i<=ticks;i++){
+    const price=bottom+(top-bottom)*i/ticks;
+    svg+=`<path stroke="var(--line)" stroke-width="1" d="M${left} ${y(price)}H${right}"/><text x="${w-1}" text-anchor="end" y="${y(price)+4}">${num(price)}</text>`;
+  }
+  const format=new Intl.DateTimeFormat('de-DE',months<=3?{day:'2-digit',month:'2-digit',timeZone:'UTC'}:{month:'short',year:'2-digit',timeZone:'UTC'});
+  const count=Math.min(values.length,Math.max(2,Math.floor((right-left)/86)+1),7);
+  for(let n=0;n<count;n++){
+    const i=Math.round(n*(values.length-1)/Math.max(count-1,1));
+    svg+=`<text x="${x(i)}" y="${h-7}" text-anchor="${n===0?'start':n===count-1?'end':'middle'}">${esc(format.format(new Date(labels[i])))}</text>`;
+  }
+  if(plan){
+    const [lo,hi,stop,target]=plan;
+    const guide=(value,c)=>`<path class="${c}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" d="M${left} ${y(value)}H${right}"/>`;
+    svg+=`<rect class="zone" fill="currentColor" opacity=".13" x="${left}" y="${y(hi)}" width="${right-left}" height="${Math.max(1,y(lo)-y(hi))}"/>`;
+    svg+=guide(stop,'bad')+guide(target,'good')+guide((hi+lo)/2,'zone');
+  }
+  svg+=path.join('')+`<circle cx="${x(values.length-1)}" cy="${y(last)}" r="4.3" stroke="var(--panel)" stroke-width="1.5" fill="${color}"/>`;
+  $('priceLine').innerHTML=svg;
+  $('priceLine').setAttribute('aria-label',t+', '+$('period').textContent+', zuletzt '+num(last)+' USD');
+  coords={values,labels,x,y,left,right};
+}
+function clearQuote(){
+  pointerIndex=null;
+  $('quote').hidden=$('crosshair').hidden=true;
+}
+function quote(i){
+  if(!coords)return;
+  const {values,labels,x,y}=coords;
+  i=Math.max(0,Math.min(i,values.length-1));
+  pointerIndex=i;
+  const tip=$('quote'),hair=$('crosshair'),price=values[i];
+  tip.textContent=day(labels[i])+' · '+(price===null?'Keine Daten':num(price)+' USD');
+  tip.hidden=hair.hidden=false;
+  hair.style.left=x(i)+'px';
+  hair.firstElementChild.hidden=price===null;
+  hair.firstElementChild.style.top=(y(price)-10)+'px';
+  tip.style.left=Math.min(plot.clientWidth-tip.offsetWidth,Math.max(0,x(i)-tip.offsetWidth/2))+'px';
+  tip.style.top=(price!==null&&y(price)<58?y(price)+18:0)+'px';
+}
+plot.onpointerdown=plot.onpointermove=e=>{
+  if(!coords)return;
+  const {values,left,right}=coords;
+  quote(Math.round((e.clientX-plot.getBoundingClientRect().left-left)/(right-left)*(values.length-1)));
+};
+plot.onpointerleave=e=>{if(e.pointerType==='mouse')clearQuote()};
+plot.onblur=clearQuote;
+plot.onkeydown=e=>{
+  if(!coords)return;
+  const end=coords.values.length-1;
+  const keys={ArrowLeft:(pointerIndex??end)-1,ArrowRight:(pointerIndex??-1)+1,Home:0,End:end};
+  if(has(keys,e.key)){e.preventDefault();quote(keys[e.key])}
+};

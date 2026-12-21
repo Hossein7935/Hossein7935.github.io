@@ -6,8 +6,8 @@
   <title>Handelsideen · MacroWatch</title>
   <meta name="theme-color" content="#101827">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('macrowatch-theme')||'dark'}catch{}</script>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=kurs1">
+  <script src="app.js?v=kurs1" defer></script>
 </head>
 <body>
 <header><div class="wrap mw-top">
@@ -34,9 +34,9 @@
     <div class="grid">
       <section class="card picks">
         <div class="title"><h2>Auswahl des Tages</h2><span id="asof"></span></div>
-        <div class="cols head"><span>Aktie</span><span>3 Monate</span><span>Punkte / 100</span></div>
+        <div class="cols head"><span>Aktie</span><span>3 Monate ↗</span><span>Punkte / 100</span></div>
         <div id="picks"></div>
-        <div class="note">Bis zu fünf Titel aus unterschiedlichen Branchen. Punkte sind keine Gewinnwahrscheinlichkeit.</div>
+        <div class="note">Aktie antippen, um den Kurschart zu öffnen. Punkte sind keine Gewinnwahrscheinlichkeit.</div>
       </section>
       <section class="card detail" id="detail" tabindex="-1" aria-live="polite" aria-label="Aktienanalyse"></section>
     </div>
@@ -54,4 +54,30 @@
       Quellen: Nasdaq, State Street (SPY), TradingView und Yahoo Finance. Die Suche nutzt die letzte Tagesauswertung.</footer>
   </div>
 </main>
+<dialog id="chart" aria-labelledby="chartTitle">
+  <div class="chartHead">
+    <div><h2 id="chartTitle"></h2><div id="chartName" class="muted"></div></div>
+    <button class="icon" id="chartClose" aria-label="Chart schließen" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div id="chartState" role="status"></div>
+  <div id="chartBody" hidden>
+    <div class="chartTools">
+      <div><strong id="lastPrice"></strong> <b id="periodReturn"></b></div>
+      <div id="ranges" role="group" aria-label="Zeitraum">
+        <button data-m="1">1M</button><button data-m="3">3M</button><button data-m="6">6M</button><button data-m="12">1J</button><button data-m="36">3J</button><button data-m="60">5J</button>
+      </div>
+    </div>
+    <div id="period" class="muted"></div>
+    <div id="plot" tabindex="0" role="group" aria-label="Tageskurse, mit den Pfeiltasten durch die Handelstage blättern">
+      <svg id="priceLine" role="img"></svg>
+      <div id="crosshair" hidden><i></i></div>
+      <div id="quote" role="status" hidden></div>
+    </div>
+    <div id="chartPlan">
+      <label class="switch"><input id="showPlan" type="checkbox" role="switch" checked>Plan einblenden</label>
+      <div id="planLegend"></div>
+    </div>
+    <div class="chartFoot muted" id="chartFoot"></div>
+  </div>
+</dialog>
 </body></html>
