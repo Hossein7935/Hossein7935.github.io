@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T09:56:07.293Z",
+ "checkedAt": "2026-12-21T12:37:09.458Z",
  "today": "2026-12-21",
  "summary": {
   "fehler": 23,
@@ -11,7 +11,7 @@
   {
    "page": "USA · Seite 1",
    "label": "Inflation (CPI J/J)",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "FRED CPIAUCSL",
    "status": "fehler",
@@ -33,7 +33,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.818 · TradingView 4.815"
+   "note": "Seite 4.824 · TradingView 4.815"
   },
   {
    "page": "USA · Seite 1",
@@ -42,7 +42,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 4.991 · TradingView 4.989"
+   "note": "Seite 4.999 · TradingView 4.995"
   },
   {
    "page": "USA · Seite 1",
@@ -456,7 +456,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.068 · TradingView 3.067"
+   "note": "Seite 3.067 · TradingView 3.061"
   },
   {
    "page": "DEU",
@@ -465,7 +465,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.203 · TradingView 3.199"
+   "note": "Seite 3.200 · TradingView 3.196"
   },
   {
    "page": "DEU",
@@ -479,7 +479,7 @@
   {
    "page": "DEU",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -492,7 +492,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.449 · TradingView 3.446"
+   "note": "Seite 3.437 · TradingView 3.435"
   },
   {
    "page": "FRA",
@@ -501,7 +501,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.558 · TradingView 4.557"
+   "note": "Seite 4.552 · TradingView 4.549"
   },
   {
    "page": "FRA",
@@ -515,7 +515,7 @@
   {
    "page": "FRA",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -528,7 +528,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.891 · TradingView 1.883"
+   "note": "Seite 1.875 · TradingView 1.875"
   },
   {
    "page": "JPN",
@@ -537,7 +537,7 @@
    "srcDate": "2026-12-21",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.729 · TradingView 2.723"
+   "note": "Seite 2.723 · TradingView 2.723"
   },
   {
    "page": "JPN",
@@ -551,7 +551,7 @@
   {
    "page": "JPN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -587,7 +587,7 @@
   {
    "page": "CHN",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
@@ -623,7 +623,7 @@
   {
    "page": "AUS",
    "label": "Inflation / Defizit / BIP",
-   "pageDate": "IMF WEO · 2026",
+   "pageDate": "2026-12",
    "srcDate": "—",
    "source": "IMF-Jahreswerte",
    "status": "info",
