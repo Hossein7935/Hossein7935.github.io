@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handelsideen · MacroWatch</title>
+  <meta name="theme-color" content="#101827">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('macrowatch-theme')||'dark'}catch{}</script>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap mw-top">
+  <a class="brand" href="../">Macro<span>Watch</span></a>
+  <nav class="mw-nav" aria-label="Hauptmenü"><a href="../"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Übersicht</a><a href="./" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l5.5-6 4 3L18 5m-6 0h6v6"/></svg>Handel</a></nav>
+  <button type="button" class="icon" id="theme" aria-label="Farbschema wechseln" title="Farbschema wechseln"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1>Handelsideen</h1><div id="stats" class="muted" role="status">Lade den letzten US-Handelstag …</div></div>
+    <form role="search" autocomplete="off">
+      <label for="q">Aktie prüfen</label>
+      <div class="query"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="q" type="search" placeholder="Ticker oder Firma, z. B. AAPL" maxlength="100" autocapitalize="characters" spellcheck="false" aria-controls="matches" aria-expanded="false" role="combobox" aria-autocomplete="list" aria-describedby="hint">
+        <button type="submit">Prüfen</button>
+      </div>
+      <div id="matches" role="listbox" aria-label="Suchergebnisse" hidden></div>
+      <div id="hint" role="status"></div>
+    </form>
+  </div>
+  <noscript>Bitte JavaScript aktivieren, um die Ideen zu sehen.</noscript>
+  <p id="warning" role="alert" hidden></p>
+  <div id="content" hidden>
+    <div class="grid">
+      <section class="card picks">
+        <div class="title"><h2>Auswahl des Tages</h2><span id="asof"></span></div>
+        <div class="cols head"><span>Aktie</span><span>3 Monate</span><span>Punkte / 100</span></div>
+        <div id="picks"></div>
+        <div class="note">Bis zu fünf Titel aus unterschiedlichen Branchen. Punkte sind keine Gewinnwahrscheinlichkeit.</div>
+      </section>
+      <section class="card detail" id="detail" tabindex="-1" aria-live="polite" aria-label="Aktienanalyse"></section>
+    </div>
+    <section class="card history">
+      <div class="title">
+        <h2>Verlauf</h2>
+        <div class="tools">
+          <select id="date" aria-label="Handelstag im Verlauf"></select>
+          <label class="switch"><input id="toggle" type="checkbox" role="switch">Bewertung anzeigen</label>
+        </div>
+      </div>
+      <div id="history" aria-live="polite"></div>
+    </section>
+    <footer>Reine Simulation in USD · Aktualisierung nach US-Börsenschluss · Keine Anlageberatung<br>
+      Quellen: Nasdaq, State Street (SPY), TradingView und Yahoo Finance. Die Suche nutzt die letzte Tagesauswertung.</footer>
+  </div>
+</main>
+</body></html>
