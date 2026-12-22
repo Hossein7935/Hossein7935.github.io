@@ -61,7 +61,7 @@ function detail(t,focus=false) {
     ${factors.length?`<h3>Modellbewertung</h3>
       ${factors.map((n,i)=>`<div class="factor"><span>${labels[i]}<small>${weights[i]} %</small></span>${bar(n)}<b>${num(n,0)}</b></div>`).join('')}
       <p class="bottom">Die Prozentangaben zeigen das Gewicht. Die Balken zeigen den Vergleich mit allen bewerteten Aktien auf einer Skala von 0 bis 100.</p>`:''}
-    ${plan&&!a.option?'<p class="bottom">Kein bestätigter Optionsplan für diesen Titel.</p>':''}`;
+    ${plan?'<p class="bottom"><a class="optJump" href="#optionen">'+(a.derivatives?.analysis||a.option?'Optionsidee ansehen →':'Optionsprüfung ansehen →')+'</a></p>':''}`;
   if(focus && matchMedia('(max-width: 800px)').matches) {
     $('detail').focus({preventScroll:true});$('detail').scrollIntoView({block:'start'});
   }
@@ -140,7 +140,82 @@ function historyView(){
 }
 $('date').onchange=historyView;$('toggle').onchange=historyView;
 
+// Die Tagesansicht enthält ausschließlich die Ergebnisse des datierten Vergleichs.
+function instrumentView(){
+  const show=location.hash==='#optionen';
+  $('equityPanel').hidden=show;
+  $('optionPanel').hidden=!show;
+  $('q').form.hidden=show;
+  $(show?'optionsTab':'stocksTab').setAttribute('aria-current','page');
+  $(show?'stocksTab':'optionsTab').removeAttribute('aria-current');
+  document.title=show?'Optionsideen · MacroWatch':'Handelsideen · MacroWatch';
+}
+window.addEventListener('hashchange',instrumentView);
+
+function strategyCard(info,purchase,session){
+  const short=info.legs.some(b=>b[2]<0);
+  const legs=info.legs.map(([type,k,n])=>`${n>0?'Kauf':'Verkauf'} von ${num(Math.abs(n),0)} × ${type==='C'?'Call':'Put'} · Strike ${num(k,Number.isInteger(k*100)?2:3)} USD`);
+  if(info.stock)legs.push('Kauf von 100 Aktien');
+  const label=purchase?'Simulierter Kaufplan für den '+day(session):'Prüfidee · keine Order';
+  const fact=(name,value)=>`<div><small>${name}</small><b>${value}</b></div>`;
+  const compare=(label,m)=>`<div class="optCompare"><b>${label}</b><span>Ø ${num(m[0])} USD</span><span>${num(m[1],1)} % positiv</span><span>Randverlust ${num(m[2])} USD</span></div>`;
+  return `<article class="optIdea">
+    <small>${label}</small>
+    <h3>${esc(info.name)} · Verfall ${day(info.expiry)}</h3>
+    <p>${legs.join('<br>')}</p>
+    <div class="optFacts">
+      ${fact(purchase?'Paketlimit':info.net<0?'Nettogutschrift':'Nettoaufwand',num(Math.abs(info.net))+' USD')}
+      ${fact('Modellkosten',num(info.fees)+' USD')}
+      ${fact('Max. Verlust bei Verfall','<span class="bad">'+num(info.loss)+' USD</span>')}
+    </div>
+    <details><summary>Vergleich mit der Aktie · ${num(info.windows,0)} Testzeiträume</summary>
+      ${compare('Strategie',info.strategy)}${compare('Aktienplan',info.equity)}
+      <p class="optNote">Durchschnitt und Anteil positiver Ergebnisse zeigen jeweils die schwächere der beiden Testhälften. Der Randverlust ist der mittlere Verlust der schlechtesten 5 % aller Fälle. Die Strategie enthält einen zusätzlichen Abschlag von 1 USD je Kontrakt im Test.</p>
+    </details>
+    <p class="optRisk">Kleine Stichprobe. Der Verlust bei Verfall setzt die vollständige Abwicklung aller Beine voraus und enthält die Modellkosten.${short?' Bei verkauften Optionen kann eine vorzeitige Zuteilung den Verlust erhöhen.':''}${purchase?' Das Limit ist kein Ausführungskurs. Das Papierdepot simuliert keine Ausübung.':''}</p>
+  </article>`;
+}
+function optionView(){
+  const date=$('optionDate').value, session=data.days[date];
+  const items=Object.entries(session.ideas).filter(([,a])=>a.plan);
+  const signal=a=>Boolean(a.derivatives?.analysis||a.option);
+  items.sort(([,a],[,b])=>Number(signal(b))-Number(signal(a)));
+  const found=items.filter(([,a])=>signal(a)).length;
+  const states={missing:'Optionskurse fehlen',filtered:'Kurs- oder Liquiditätsfilter nicht erfüllt',
+    error:'Vergleich ausgefallen',risk:'Risikoprüfung nicht bestanden',none:'Kein Vorteil gegenüber der Aktie'};
+  const rows=items.map(([t,a])=>{
+    const d=a.derivatives||{};
+    const same=d.purchase&&d.analysis&&JSON.stringify(d.purchase)===JSON.stringify(d.analysis);
+    const status=a.option?'Simulierter Kaufplan':d.analysis?'Prüfidee':states[d.state]||'Keine verifizierte Auswertung';
+    return `<div class="optRow">
+      <div class="optName">${chartButton(t,t)}<span class="truncate">${esc(a.name)}</span></div>
+      <span class="optStatus ${signal(a)?'good':''}">${esc(status)}</span>
+      <button class="optExternal" data-t="${esc(t)}" aria-haspopup="dialog" aria-label="Aktienchart für ${esc(t)}">Aktienchart ↗</button>
+      ${d.purchase?strategyCard(d.purchase,true,session.next):a.option?'<article class="optIdea">'+option(a.option)+'<p class="optNote">Kein bestätigter Szenarienvergleich verfügbar.</p></article>':''}
+      ${d.analysis&&!same?strategyCard(d.analysis,false,session.next):''}
+    </div>`;
+  }).join('');
+  let message='Keine neue Aktienposition für eine Optionsprüfung.';
+  if(items.length){
+    const missing=items.filter(([,a])=>a.derivatives?.state==='missing').length;
+    message=missing===items.length?'Für alle '+items.length+' Aktienpläne fehlen überprüfbare Geld- und Briefkurse.':
+      items.length+' Aktienpläne · '+found+' mit Prüfidee oder simuliertem Kaufplan'+(missing?' · '+missing+' ohne Optionskurse':'');
+  }
+  $('optionResults').innerHTML=`<div class="optSummary">
+    <b class="${found?'good':''}">${date!==data.asof?'Archiv · ':''}${found?'Optionsideen für '+found+(found===1?' Aktie':' Aktien'):'Abwarten'} · ${day(date)}</b>
+    <p>${message}</p></div>${rows}`;
+}
+$('detail').addEventListener('click',e=>{
+  if(e.target.closest('.optJump')){$('optionDate').value=data.asof;optionView();$('instruments').scrollIntoView()}
+});
+$('optionDate').onchange=optionView;
+$('optionResults').onclick=e=>{
+  const b=e.target.closest('button[data-t]');
+  if(b)openChart(b.dataset.t,$('optionDate').value);
+};
+
 function render(next) {
+  const prior=$('optionDate').value, wasLatest=!data||prior===data.asof;
   const previousDate=$('date').value, follow=!data||(previousDate===data.asof&&!$('toggle').checked);
   data=next;symbols=Object.keys(data.stocks);closeMenu();
   const total=symbols.filter(t=>Number.isFinite(data.stocks[t][1])).length;
@@ -149,7 +224,9 @@ function render(next) {
   picks();detail($('q').value===selected&&selected&&has(data.stocks,selected)?selected:Object.keys(latest().ideas)[0]);
   $('date').replaceChildren(...Object.keys(data.days).sort().reverse().map(d=>new Option(day(d),d)));
   if(!follow&&has(data.days,previousDate))$('date').value=previousDate;
-  historyView();$('content').hidden=false;
+  $('optionDate').replaceChildren(...Object.keys(data.days).sort().reverse().map(d=>new Option(day(d),d)));
+  if(!wasLatest&&has(data.days,prior))$('optionDate').value=prior;
+  historyView();optionView();instrumentView();$('content').hidden=false;
 }
 async function refresh(){
   if(loading)return;

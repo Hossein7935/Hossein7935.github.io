@@ -201,3 +201,49 @@ body:has(#chart[open]){overflow:hidden}
  #planLegend .zone{flex-basis:100%}
 }
 @media(max-height:520px){#plot{height:205px}#chart{padding:12px 18px}.chartTools{margin-top:5px}}
+
+#instruments{display:flex;gap:4px;padding:4px;width:fit-content;background:var(--metric);border:1px solid var(--line);border-radius:13px;margin:0 0 18px}
+#instruments a{padding:9px 22px;flex:1;text-align:center;border-radius:9px;color:var(--muted);font-size:15px;text-decoration:none;font-weight:650}
+#instruments a:hover{color:var(--text)}
+#instruments a[aria-current]{background:var(--control);color:var(--accent)}
+#optionPanel .title{flex-wrap:wrap}
+.optSummary{margin:0 24px 18px;padding:15px 18px;background:var(--metric);border:1px solid var(--line);border-radius:12px}
+.optSummary b{font-size:17px}
+.optSummary p,.optionRules p,.optNote{color:var(--muted);font-size:14px;line-height:1.55;margin-top:5px}
+.optRow{border-top:1px solid var(--line);padding:17px 24px;display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) max-content;gap:10px 24px;align-items:center}
+.optRow .optName{display:flex;align-items:center;gap:20px;min-width:0}
+.optName .chartLink{min-width:82px}
+.optStatus{color:var(--muted);font-size:14px}
+.optStatus.good{color:var(--accent);font-weight:600}
+.optExternal{color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.optExternal:hover{color:var(--accent)}
+.optIdea{grid-column:1/-1;background:var(--metric);padding:16px 18px;border:1px solid var(--line);border-radius:12px;margin:6px 0}
+.optIdea h3{font-size:18px;margin:0 0 5px}
+.optIdea .optFacts{display:flex;flex-wrap:wrap;gap:15px 32px;margin:14px 0}
+.optFacts small{display:block;font-size:13px;margin-bottom:2px}
+.optFacts b{font-size:17px}
+.optRisk{color:var(--warn);font-size:13px;margin-top:10px}
+.optIdea summary,.optionRules summary{cursor:pointer;font-size:14px;font-weight:600}
+.optIdea summary{color:var(--accent)}
+.optIdea details{border-top:1px solid var(--line);padding-top:12px}
+.optionRules{border-top:1px solid var(--line);padding:16px 24px}
+.optionRules p{max-width:90ch;margin:12px 0 0}
+@media(max-width:760px){
+ #instruments{width:100%}
+ #instruments a{padding:9px}
+ .optSummary{margin:0 14px 16px;padding:13px 14px}
+ .optRow{grid-template-columns:minmax(0,1fr) max-content;padding:14px 15px;gap:7px 10px}
+ .optRow .optName{display:block}
+ .optRow .optName .truncate{font-size:13px}
+ .optRow .optStatus{grid-column:1/-1;grid-row:2}
+ .optExternal{grid-column:2;grid-row:1}
+ .optionRules{padding:15px}
+ .optIdea{padding:14px;font-size:14px}
+ .optIdea .optFacts{gap:12px 18px}
+ .optIdea h3{font-size:16px}
+ .optFacts b{font-size:15px}
+}
+.optJump{font-size:14px;color:var(--accent);text-decoration:none;font-weight:600}
+.optExternal{padding:7px;white-space:nowrap}
+.optCompare{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:6px 12px;font-size:14px;padding-block:10px;border-bottom:1px solid var(--line)}
+@media(max-width:720px){.optCompare{grid-template-columns:1fr 1fr}.optCompare b,.optCompare span:last-child{grid-column:1/-1}}

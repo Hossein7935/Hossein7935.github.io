@@ -6,8 +6,8 @@
   <title>Handelsideen · MacroWatch</title>
   <meta name="theme-color" content="#101827">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('macrowatch-theme')||'dark'}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=kurs1">
-  <script src="app.js?v=kurs1" defer></script>
+  <link rel="stylesheet" href="style.css?v=option1">
+  <script src="app.js?v=option1" defer></script>
 </head>
 <body>
 <header><div class="wrap mw-top">
@@ -31,6 +31,22 @@
   <noscript>Bitte JavaScript aktivieren, um die Ideen zu sehen.</noscript>
   <p id="warning" role="alert" hidden></p>
   <div id="content" hidden>
+    <nav id="instruments" aria-label="Handelsideen">
+      <a href="#aktien" id="stocksTab" aria-current="page">Aktien</a>
+      <a href="#optionen" id="optionsTab">Optionsideen</a>
+    </nav>
+    <section class="card" id="optionPanel" aria-label="Optionsideen" hidden>
+      <div class="title">
+        <h2>Optionsideen</h2>
+        <select id="optionDate" aria-label="Signaltag der Optionsideen"></select>
+      </div>
+      <div id="optionResults" aria-live="polite"></div>
+      <details class="optionRules"><summary>Wie prüft das Modell Optionen?</summary>
+        <p>Für neue Aktienpläne vergleicht das Modell bis zu 29 Strategien mit 12 bis 20 US-Handelstagen Restlaufzeit. Es berücksichtigt nur Standardkontrakte mit 100 Aktien, mindestens 100 offenen Kontrakten und höchstens 10 % Geld-Brief-Spanne relativ zum Mittelwert. Beide Kursseiten müssen aus den letzten fünf Minuten vor Börsenschluss stammen.</p>
+        <p>Der Vergleich berücksichtigt Gebühren, Liquidität, Verlustrisiko und die Entwicklung gegenüber dem Aktienplan in getrennten Zeiträumen. Nur sieben reine Kaufstrategien sind für das virtuelle Optionsdepot zugelassen. Eine Prüfidee löst keinen Kauf aus.</p>
+      </details>
+    </section>
+    <div id="equityPanel">
     <div class="grid">
       <section class="card picks">
         <div class="title"><h2>Auswahl des Tages</h2><span id="asof"></span></div>
@@ -50,6 +66,7 @@
       </div>
       <div id="history" aria-live="polite"></div>
     </section>
+    </div>
     <footer>Reine Simulation in USD · Aktualisierung nach US-Börsenschluss · Keine Anlageberatung<br>
       Quellen: Nasdaq, State Street (SPY), TradingView und Yahoo Finance. Die Suche nutzt die letzte Tagesauswertung.</footer>
   </div>
