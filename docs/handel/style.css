@@ -257,3 +257,15 @@ body:has(#chart[open]){overflow:hidden}
 #directionPanel .title{flex-wrap:wrap}
 @media(max-width:850px){.dirGrid{grid-template-columns:1fr;margin:0 14px 16px}.dirIdea{padding:14px}}
 @media(max-width:540px){#instruments{display:grid;grid-template-columns:1fr 1fr}}
+.summaryHeading{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.summaryHeading .muted{font-size:14px}
+#instruments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;padding:0;border:none;background:none}
+#instruments a{white-space:normal;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;overflow-wrap:anywhere;color:var(--text)}
+#instruments a span{display:flex;justify-content:space-between;align-items:center}
+#instruments a span:after{content:"›";font-size:20px;line-height:1;color:var(--muted)}
+#instruments a small{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:5px;font-weight:500}
+#instruments a:hover{border-color:var(--accent)}
+#instruments a[aria-current]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+#instruments a[aria-current] span:after{color:inherit}
+@media(max-width:900px){#instruments{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(max-width:520px){#instruments a{padding:10px 11px;font-size:14px}#instruments a small{font-size:12px}}

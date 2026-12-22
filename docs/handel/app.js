@@ -141,6 +141,55 @@ function historyView(){
 $('date').onchange=historyView;$('toggle').onchange=historyView;
 
 // Die Tagesansicht enthält ausschließlich die Ergebnisse des datierten Vergleichs.
+// Die vier Vorschlagsgruppen beziehen sich immer auf denselben letzten Signaltag.
+function overview(){
+  const session=latest(), ideas=Object.entries(session.ideas), setups=Object.entries(session.setups||{});
+  $('summaryDate').textContent=day(data.asof);
+  function show(id,lines,empty,warning=''){
+    const link=$(id), label=link.dataset.label;
+    const heading=document.createElement('span');
+    heading.textContent=label;
+    const list=document.createElement('small');
+    list.textContent=lines.length?lines.join(' · '):empty;
+    link.replaceChildren(heading,list);
+    if(warning&&lines.length){
+      const note=document.createElement('small');note.textContent=warning;link.append(note);
+    }
+  }
+  show('stocksTab',ideas.map(([t,a])=>t+(a.plan?'':' (Beobachten)')),'Abwarten');
+  for(const [id,kind] of [['shortTab','short'],['rangeTab','range']]){
+    const lines=setups.filter(([,a])=>a.kind===kind).map(([t,a])=>kind==='range'?t+(a.side===1?' Long':' Short'):t);
+    const warning=!session.setups?'Prüfung fehlt':session.setupErrors?'Daten unvollständig':'';
+    show(id,lines,warning||'Abwarten',warning);
+  }
+  const lines=[], issues=new Set();
+  for(const [t,a] of ideas){
+    if(!a.plan)continue;
+    const d=a.derivatives;
+    if(a.option)lines.push(t+' · '+a.option[0]+' (simuliert)');
+    if(d?.analysis&&(!d.purchase||JSON.stringify(d.analysis)!==JSON.stringify(d.purchase))){
+      lines.push(t+' · '+d.analysis.name+' (Prüfidee)');
+    }
+    if(d?.state==='missing')issues.add('Kurse fehlen');
+    else if(d?.state==='filtered')issues.add('Kursfilter nicht erfüllt');
+    else if(d?.state==='error'||(!d&&!a.option))issues.add('Prüfung unvollständig');
+  }
+  const warning=[...issues].join(' · ');
+  show('optionsTab',lines,warning?'Abwarten · '+warning:'Abwarten',warning);
+}
+$('instruments').addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link||!data||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  if(link.id==='optionsTab'){$('optionDate').value=data.asof;optionView()}
+  if(link.id==='shortTab'||link.id==='rangeTab'){
+    $('dirDate').value=data.asof;
+    if(link.hash===location.hash)directionView();
+  }
+  if(link.id==='stocksTab'){
+    $('date').value=data.asof;historyView();
+    $('q').value='';$('hint').textContent='';detail(Object.keys(latest().ideas)[0]);
+  }
+});
 function instrumentView(){
   const tab=({'#short':'shortTab','#seitwaerts':'rangeTab','#optionen':'optionsTab'})[location.hash]||'stocksTab';
   $('equityPanel').hidden=tab!=='stocksTab';
@@ -149,7 +198,7 @@ function instrumentView(){
   $('q').form.hidden=tab!=='stocksTab';
   document.querySelectorAll('#instruments a').forEach(el=>el.removeAttribute('aria-current'));
   $(tab).setAttribute('aria-current','page');
-  document.title=$(tab).textContent+' · MacroWatch';
+  document.title=$(tab).dataset.label+' · MacroWatch';
   if(data&&!$('directionPanel').hidden)directionView();
 }
 function directionView(){
@@ -265,7 +314,7 @@ function render(next) {
   if(!follow&&has(data.days,previousDate))$('date').value=previousDate;
   $('optionDate').replaceChildren(...Object.keys(data.days).sort().reverse().map(d=>new Option(day(d),d)));
   if(!wasLatest&&has(data.days,prior))$('optionDate').value=prior;
-  historyView();optionView();instrumentView();$('content').hidden=false;
+  historyView();optionView();overview();instrumentView();$('content').hidden=false;
 }
 async function refresh(){
   if(loading)return;

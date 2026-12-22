@@ -6,8 +6,8 @@
   <title>Handelsideen · MacroWatch</title>
   <meta name="theme-color" content="#101827">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('macrowatch-theme')||'dark'}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=richtungen1">
-  <script src="app.js?v=richtungen1" defer></script>
+  <link rel="stylesheet" href="style.css?v=gruppen1">
+  <script src="app.js?v=gruppen1" defer></script>
 </head>
 <body>
 <header><div class="wrap mw-top">
@@ -31,11 +31,12 @@
   <noscript>Bitte JavaScript aktivieren, um die Ideen zu sehen.</noscript>
   <p id="warning" role="alert" hidden></p>
   <div id="content" hidden>
+    <div class="summaryHeading"><h2>Vorschläge</h2><span class="muted" id="summaryDate"></span></div>
     <nav id="instruments" aria-label="Handelsideen">
-      <a href="#aktien" id="stocksTab" aria-current="page">Long</a>
-      <a href="#short" id="shortTab">Short</a>
-      <a href="#seitwaerts" id="rangeTab">Seitwärts</a>
-      <a href="#optionen" id="optionsTab">Optionsideen</a>
+      <a href="#aktien" id="stocksTab" aria-current="page" data-label="Long">Long</a>
+      <a href="#short" id="shortTab" data-label="Short">Short</a>
+      <a href="#seitwaerts" id="rangeTab" data-label="Seitwärts">Seitwärts</a>
+      <a href="#optionen" id="optionsTab" data-label="Optionsideen">Optionsideen</a>
     </nav>
     <section class="card" id="directionPanel" hidden>
       <div class="title"><h2 id="dirTitle"></h2><select id="dirDate" aria-label="Signaltag der Strategie"></select></div>
