@@ -1,9 +1,9 @@
 {
- "checkedAt": "2026-12-22T15:44:52.411Z",
+ "checkedAt": "2026-12-22T20:56:55.336Z",
  "today": "2026-12-22",
  "summary": {
-  "ok": 51,
-  "alt": 6,
+  "ok": 52,
+  "alt": 5,
   "info": 12
  },
  "items": [
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.846 · TradingView 4.848"
+   "note": "Seite 4.850 · TradingView 4.852"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.020 · TradingView 5.018"
+   "note": "Seite 5.016 · TradingView 5.016"
   },
   {
    "page": "USA · Seite 1",
@@ -56,7 +56,7 @@
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 5 Jahre",
    "pageDate": "2026-12-18",
-   "srcDate": "2026-12-21",
+   "srcDate": "2026-12-22",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -65,7 +65,7 @@
    "page": "USA · Seite 1",
    "label": "TIPS Realzins 10 Jahre",
    "pageDate": "2026-12-18",
-   "srcDate": "2026-12-21",
+   "srcDate": "2026-12-22",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -127,10 +127,10 @@
   {
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
-   "pageDate": "2026-12-18",
+   "pageDate": "2026-12-21",
    "srcDate": "2026-12-21",
    "source": "FRED BAMLH0A3HYCEY",
-   "status": "alt",
+   "status": "ok",
    "note": ""
   },
   {
@@ -200,7 +200,7 @@
    "page": "USA · Seite 4",
    "label": "Zinsstruktur TIPS 10Y",
    "pageDate": "2026-12-18",
-   "srcDate": "2026-12-21",
+   "srcDate": "2026-12-22",
    "source": "U.S. Treasury Real Yield",
    "status": "alt",
    "note": ""
@@ -271,8 +271,8 @@
   {
    "page": "USA · Seite 7",
    "label": "TIPS 5Y / 10Y",
-   "pageDate": "2026-12-21",
-   "srcDate": "2026-12-21",
+   "pageDate": "2026-12-22",
+   "srcDate": "2026-12-22",
    "source": "U.S. Treasury Real Yield",
    "status": "ok",
    "note": ""
@@ -289,8 +289,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo TRI Volumen / Satz",
-   "pageDate": "2026-12-17",
-   "srcDate": "2026-12-17",
+   "pageDate": "2026-12-18",
+   "srcDate": "2026-12-18",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -298,8 +298,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo DVP Volumen / Satz",
-   "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-21",
+   "srcDate": "2026-12-21",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -415,8 +415,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "Ausfallprämie Baa − Aaa",
-   "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-21",
+   "srcDate": "2026-12-21",
    "source": "FRED DBAA",
    "status": "ok",
    "note": ""
@@ -455,7 +455,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.080 · TradingView 3.080"
+   "note": "Seite 3.069 · TradingView 3.069"
   },
   {
    "page": "DEU",
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.234 · TradingView 3.234"
+   "note": "Seite 3.239 · TradingView 3.240"
   },
   {
    "page": "DEU",
@@ -491,7 +491,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:FR02Y",
    "status": "ok",
-   "note": "Seite 3.479 · TradingView 3.481"
+   "note": "Seite 3.486 · TradingView 3.486"
   },
   {
    "page": "FRA",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.650 · TradingView 4.650"
+   "note": "Seite 4.656 · TradingView 4.656"
   },
   {
    "page": "FRA",
@@ -527,7 +527,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.876 · TradingView 1.876"
+   "note": "Seite 1.873 · TradingView 1.873"
   },
   {
    "page": "JPN",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.725 · TradingView 2.725"
+   "note": "Seite 2.710 · TradingView 2.710"
   },
   {
    "page": "JPN",
@@ -599,7 +599,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.577 · TradingView 4.577"
+   "note": "Seite 4.587 · TradingView 4.587"
   },
   {
    "page": "AUS",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-22",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.795 · TradingView 4.795"
+   "note": "Seite 4.820 · TradingView 4.820"
   },
   {
    "page": "AUS",
