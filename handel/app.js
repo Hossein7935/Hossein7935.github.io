@@ -142,14 +142,50 @@ $('date').onchange=historyView;$('toggle').onchange=historyView;
 
 // Die Tagesansicht enthält ausschließlich die Ergebnisse des datierten Vergleichs.
 function instrumentView(){
-  const show=location.hash==='#optionen';
-  $('equityPanel').hidden=show;
-  $('optionPanel').hidden=!show;
-  $('q').form.hidden=show;
-  $(show?'optionsTab':'stocksTab').setAttribute('aria-current','page');
-  $(show?'stocksTab':'optionsTab').removeAttribute('aria-current');
-  document.title=show?'Optionsideen · MacroWatch':'Handelsideen · MacroWatch';
+  const tab=({'#short':'shortTab','#seitwaerts':'rangeTab','#optionen':'optionsTab'})[location.hash]||'stocksTab';
+  $('equityPanel').hidden=tab!=='stocksTab';
+  $('optionPanel').hidden=tab!=='optionsTab';
+  $('directionPanel').hidden=tab!=='shortTab'&&tab!=='rangeTab';
+  $('q').form.hidden=tab!=='stocksTab';
+  document.querySelectorAll('#instruments a').forEach(el=>el.removeAttribute('aria-current'));
+  $(tab).setAttribute('aria-current','page');
+  document.title=$(tab).textContent+' · MacroWatch';
+  if(data&&!$('directionPanel').hidden)directionView();
 }
+function directionView(){
+  const date=$('dirDate').value, d=data.days[date], range=location.hash==='#seitwaerts';
+  const entries=Object.entries(d.setups||{}).filter(([,a])=>a.kind===(range?'range':'short'));
+  $('dirTitle').textContent=range?'Seitwärts':'Short';
+  const explanation=range?'Am unteren Rand der Spanne auf steigende Kurse setzen, am oberen auf fallende. Ziel ist die Mitte der Spanne.':'Auf fallende Kurse setzen. Der Trend über sechs und zwölf Monate ist negativ und der Kurs liegt unter der 200-Tage-Linie.';
+  const rows=entries.map(([t,a])=>{
+    const [lo,hi,stop,target]=a.plan, r=a.result;
+    let result='Eröffnung abwarten';
+    if(r){
+      result=esc(r.status);
+      if(r.open)result+=' · Eröffnung außerhalb der Zone bei '+num(r.open)+' USD';
+      if(r.entry)result+=' · Einstieg '+num(r.entry)+' USD';
+      if(r.exit)result+=' · Ausstieg '+num(r.exit)+' USD am '+day(r.end)+' · '+signed(r.net);
+    }else if(date!==data.asof)result='Noch kein Ergebnis';
+    const reason=range?'Spanne der letzten 60 Sitzungen von '+num(a.band[0])+' bis '+num(a.band[1])+' USD. Die Mitte wurde '+num(a.crossings,0)+' Mal gekreuzt.':'Kursveränderung in sechs Monaten '+signed(a.six)+' · Schluss unter der 20-Tage-Linie.';
+    return `<article class="dirIdea">
+      <div class="pair">${chartButton(t,t)}<b class="${a.side===1?'good':'bad'}">${a.side===1?'Long ↗':'Short ↘'}</b></div>
+      <div class="muted">${esc(a.name)} · ${num(a.close)} USD</div>
+      <p class="explain">${reason}</p>
+      <div class="plan"><b>Eröffnung am ${day(d.next)} · USD</b>
+      <div class="levels"><div><small>Einstiegszone</small><strong>${num(lo)} – ${num(hi)}</strong></div>
+      <div><small>Stopp</small><strong class="bad">${num(stop)}</strong></div>
+      <div><small>Ziel</small><strong class="good">${num(target)}</strong></div></div></div>
+      <p class="dirStatus">${result}</p></article>`;
+  }).join('');
+  $('dirResults').innerHTML=`<div class="optSummary"><b>${date!==data.asof?'Archiv · ':''}${day(date)} · ${entries.length?entries.length+(entries.length===1?' Idee':' Ideen'):'Abwarten'}</b>
+    <p>${!d.setups?'Keine Auswertung für diesen Tag verfügbar.':explanation}</p>${d.setupErrors?'<p class="optRisk">Einzelne Kursreihen fehlen. Die Prüfung ist unvollständig.</p>':''}</div>
+    <div class="dirGrid">${rows}</div>`;
+}
+$('dirDate').onchange=directionView;
+$('dirResults').onclick=e=>{
+  const b=e.target.closest('button[data-t]');
+  if(b)openChart(b.dataset.t,$('dirDate').value);
+};
 window.addEventListener('hashchange',instrumentView);
 
 function strategyCard(info,purchase,session){
@@ -215,6 +251,9 @@ $('optionResults').onclick=e=>{
 };
 
 function render(next) {
+  const priorDir=$('dirDate').value;
+  $('dirDate').replaceChildren(...Object.keys(next.days).sort().reverse().map(d=>new Option(day(d),d)));
+  if(data&&priorDir!==data.asof&&has(next.days,priorDir))$('dirDate').value=priorDir;
   const prior=$('optionDate').value, wasLatest=!data||prior===data.asof;
   const previousDate=$('date').value, follow=!data||(previousDate===data.asof&&!$('toggle').checked);
   data=next;symbols=Object.keys(data.stocks);closeMenu();
@@ -277,23 +316,26 @@ dialog.onclick=e=>{
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
 };
 dialog.onclose=()=>{activeChart=null;coords=null};
-async function loadDay(date){
-  if(cachedDay?.asof===date)return cachedDay;
+async function loadDay(date,supplement){
+  const suffix=supplement?'-extra':'';
+  if(cachedDay?.asof===date&&cachedDay.suffix===suffix)return cachedDay;
   for(const base of new Set([feedRoot,'','../docs/handel/'])){
     try{
-      const response=await fetch(base+'kurse/'+date+'.json',{signal:AbortSignal.timeout(12000)});
+      const response=await fetch(base+'kurse/'+date+suffix+'.json',{signal:AbortSignal.timeout(12000)});
       if(!response.ok)continue;
       const d=await response.json();
       if(d.asof!==date||!Array.isArray(d.dates)||d.dates.length>1400||d.dates.at(-1)!==date||!d.cents)continue;
       if(!d.dates.every((v,i)=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&(!i||v>d.dates[i-1])))continue;
-      cachedDay=d;
+      d.suffix=suffix;cachedDay=d;
       return d;
     }catch{}
   }
 }
 async function openChart(t,date){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!data.days[date]||!has(data.days[date].ideas,t))return;
-  const idea=data.days[date].ideas[t];
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!data.days[date])return;
+  const session=data.days[date], extra=has(session.setups||{},t);
+  if(!extra&&!has(session.ideas,t))return;
+  const idea=extra?session.setups[t]:session.ideas[t];
   const state={date,t,idea,months:12};
   activeChart=state;coords=null;
   $('chartBody').hidden=true;
@@ -301,7 +343,7 @@ async function openChart(t,date){
   $('chartTitle').textContent=t+' · Kursverlauf';
   $('chartName').textContent=idea.name;
   if(!dialog.open)dialog.showModal();
-  const d=await loadDay(date);
+  const d=await loadDay(date,extra&&session.extraArchive);
   if(activeChart!==state||!dialog.open)return;
   const prices=d?.cents[t];
   if(!Array.isArray(prices)||prices.length!==d.dates.length||!prices.at(-1)||

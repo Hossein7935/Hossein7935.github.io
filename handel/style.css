@@ -247,3 +247,13 @@ body:has(#chart[open]){overflow:hidden}
 .optExternal{padding:7px;white-space:nowrap}
 .optCompare{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:6px 12px;font-size:14px;padding-block:10px;border-bottom:1px solid var(--line)}
 @media(max-width:720px){.optCompare{grid-template-columns:1fr 1fr}.optCompare b,.optCompare span:last-child{grid-column:1/-1}}
+#instruments a{white-space:nowrap;flex:auto}
+.dirGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 24px 20px}
+.dirIdea{border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:7px}
+.dirIdea .chartLink{font-size:21px}
+.dirIdea .explain{margin:4px 0 10px;flex:1}
+.dirIdea .plan{margin:0}
+.dirStatus{font-size:14px;margin-top:6px;color:var(--muted)}
+#directionPanel .title{flex-wrap:wrap}
+@media(max-width:850px){.dirGrid{grid-template-columns:1fr;margin:0 14px 16px}.dirIdea{padding:14px}}
+@media(max-width:540px){#instruments{display:grid;grid-template-columns:1fr 1fr}}

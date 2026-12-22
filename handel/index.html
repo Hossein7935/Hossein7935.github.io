@@ -6,8 +6,8 @@
   <title>Handelsideen · MacroWatch</title>
   <meta name="theme-color" content="#101827">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('macrowatch-theme')||'dark'}catch{}</script>
-  <link rel="stylesheet" href="style.css?v=option1">
-  <script src="app.js?v=option1" defer></script>
+  <link rel="stylesheet" href="style.css?v=richtungen1">
+  <script src="app.js?v=richtungen1" defer></script>
 </head>
 <body>
 <header><div class="wrap mw-top">
@@ -32,9 +32,16 @@
   <p id="warning" role="alert" hidden></p>
   <div id="content" hidden>
     <nav id="instruments" aria-label="Handelsideen">
-      <a href="#aktien" id="stocksTab" aria-current="page">Aktien</a>
+      <a href="#aktien" id="stocksTab" aria-current="page">Long</a>
+      <a href="#short" id="shortTab">Short</a>
+      <a href="#seitwaerts" id="rangeTab">Seitwärts</a>
       <a href="#optionen" id="optionsTab">Optionsideen</a>
     </nav>
+    <section class="card" id="directionPanel" hidden>
+      <div class="title"><h2 id="dirTitle"></h2><select id="dirDate" aria-label="Signaltag der Strategie"></select></div>
+      <div id="dirResults" aria-live="polite"></div>
+      <div class="note">Experimentelle Simulation ohne Depotbuchung. Nur der Eröffnungskurs innerhalb der Zone löst einen Einstieg aus. Nach spätestens 20 Handelstagen endet der Test. Gebühren je Seite 0,02 %, ohne Dividenden und Leihkosten. Bei Short sind die Verfügbarkeit der Aktien und die Leihkosten ungeprüft. Verluste können den Einsatz übersteigen.</div>
+    </section>
     <section class="card" id="optionPanel" aria-label="Optionsideen" hidden>
       <div class="title">
         <h2>Optionsideen</h2>
@@ -49,7 +56,7 @@
     <div id="equityPanel">
     <div class="grid">
       <section class="card picks">
-        <div class="title"><h2>Auswahl des Tages</h2><span id="asof"></span></div>
+        <div class="title"><h2>Long · Tagesauswahl</h2><span id="asof"></span></div>
         <div class="cols head"><span>Aktie</span><span>3 Monate ↗</span><span>Punkte / 100</span></div>
         <div id="picks"></div>
         <div class="note">Aktie antippen, um den Kurschart zu öffnen. Punkte sind keine Gewinnwahrscheinlichkeit.</div>
