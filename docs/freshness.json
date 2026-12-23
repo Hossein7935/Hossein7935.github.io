@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T15:23:46.684Z",
+ "checkedAt": "2026-12-23T20:31:08.693Z",
  "today": "2026-12-23",
  "summary": {
   "ok": 51,
@@ -32,7 +32,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:US02Y",
    "status": "ok",
-   "note": "Seite 4.861 · TradingView 4.863"
+   "note": "Seite 4.867 · TradingView 4.861"
   },
   {
    "page": "USA · Seite 1",
@@ -41,7 +41,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:US10Y",
    "status": "ok",
-   "note": "Seite 5.024 · TradingView 5.024"
+   "note": "Seite 5.028 · TradingView 5.026"
   },
   {
    "page": "USA · Seite 1",
@@ -127,8 +127,8 @@
   {
    "page": "USA · Seite 2",
    "label": "BofA CCC High Yield",
-   "pageDate": "2026-12-21",
-   "srcDate": "2026-12-21",
+   "pageDate": "2026-12-22",
+   "srcDate": "2026-12-22",
    "source": "FRED BAMLH0A3HYCEY",
    "status": "ok",
    "note": ""
@@ -289,8 +289,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo TRI Volumen / Satz",
-   "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "pageDate": "2026-12-21",
+   "srcDate": "2026-12-21",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -298,8 +298,8 @@
   {
    "page": "USA · Repo-Markt",
    "label": "Repo DVP Volumen / Satz",
-   "pageDate": "2026-12-21",
-   "srcDate": "2026-12-21",
+   "pageDate": "2026-12-22",
+   "srcDate": "2026-12-22",
    "source": "OFR",
    "status": "ok",
    "note": ""
@@ -397,8 +397,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "High-Yield-OAS",
-   "pageDate": "2026-12-21",
-   "srcDate": "2026-12-21",
+   "pageDate": "2026-12-22",
+   "srcDate": "2026-12-22",
    "source": "FRED BAMLH0A0HYM2",
    "status": "ok",
    "note": ""
@@ -406,8 +406,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "Investment-Grade-OAS",
-   "pageDate": "2026-12-21",
-   "srcDate": "2026-12-21",
+   "pageDate": "2026-12-22",
+   "srcDate": "2026-12-22",
    "source": "FRED BAMLC0A0CM",
    "status": "ok",
    "note": ""
@@ -415,8 +415,8 @@
   {
    "page": "USA · Credit Vergabe",
    "label": "Ausfallprämie Baa − Aaa",
-   "pageDate": "2026-12-21",
-   "srcDate": "2026-12-21",
+   "pageDate": "2026-12-22",
+   "srcDate": "2026-12-22",
    "source": "FRED DBAA",
    "status": "ok",
    "note": ""
@@ -455,7 +455,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:DE02Y",
    "status": "ok",
-   "note": "Seite 3.088 · TradingView 3.091"
+   "note": "Seite 3.086 · TradingView 3.086"
   },
   {
    "page": "DEU",
@@ -464,7 +464,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:DE10Y",
    "status": "ok",
-   "note": "Seite 3.243 · TradingView 3.242"
+   "note": "Seite 3.253 · TradingView 3.251"
   },
   {
    "page": "DEU",
@@ -500,7 +500,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:FR10Y",
    "status": "ok",
-   "note": "Seite 4.676 · TradingView 4.676"
+   "note": "Seite 4.691 · TradingView 4.691"
   },
   {
    "page": "FRA",
@@ -527,7 +527,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.893 · TradingView 1.893"
+   "note": "Seite 1.884 · TradingView 1.884"
   },
   {
    "page": "JPN",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.738 · TradingView 2.738"
+   "note": "Seite 2.730 · TradingView 2.730"
   },
   {
    "page": "JPN",
@@ -599,7 +599,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:AU02Y",
    "status": "ok",
-   "note": "Seite 4.580 · TradingView 4.580"
+   "note": "Seite 4.607 · TradingView 4.607"
   },
   {
    "page": "AUS",
@@ -608,7 +608,7 @@
    "srcDate": "2026-12-23",
    "source": "TradingView TVC:AU10Y",
    "status": "ok",
-   "note": "Seite 4.824 · TradingView 4.824"
+   "note": "Seite 4.834 · TradingView 4.834"
   },
   {
    "page": "AUS",
