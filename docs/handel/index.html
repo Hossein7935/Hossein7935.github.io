@@ -7,8 +7,14 @@
   <meta name="theme-color" content="#101827">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('macrowatch-theme')||'dark'}catch{}</script>
   <link rel="stylesheet" href="style.css?v=gruppen1">
-  <script src="app.js?v=gruppen1" defer></script>
-</head>
+  <script src="app.js?v=prognose40a" defer></script>
+<style>
+#vier{margin:1rem 0;padding:1rem}#vierListe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+#vierListe h3{margin:1rem 0 .4rem}.vierRow{padding:.75rem 0;border-top:1px solid #8394a533}
+.vierRow small{display:block;opacity:.8;margin-top:.18rem}.vierProbs{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.92em;margin-top:.4rem;font-variant-numeric:tabular-nums}
+#vier .title{flex-wrap:wrap;gap:.5rem}#vierInfo{margin:.5rem 0}#vierListe>div{min-width:0}
+@media(max-width:740px){#vierListe{grid-template-columns:1fr;gap:0}.vierProbs{gap:.5rem;font-size:.84em}}
+</style></head>
 <body>
 <header><div class="wrap mw-top">
   <a class="brand" href="../">Macro<span>Watch</span></a>
@@ -30,8 +36,19 @@
   </div>
   <noscript>Bitte JavaScript aktivieren, um die Ideen zu sehen.</noscript>
   <p id="warning" role="alert" hidden></p>
+  <section class="card" id="vier" aria-label="Prognosebaum 4.0">
+    <div class="title"><h2>Prognosebaum 4.0</h2><span id="vierTag"></span>
+      <select id="vierH" aria-label="Prognosezeitraum"><option value="5">5 Handelstage</option><option value="20" selected>20 Handelstage</option><option value="60">60 Handelstage</option></select></div>
+    <div class="muted" id="vierInfo" role="status">Berechnungen werden geladen …</div>
+    <div id="vierListe"></div>
+    <details class="optionRules"><summary>Wie werden die Werte ausgewählt?</summary>
+      <p>Der Marktscan wählt bis zu fünf Aktien aus unterschiedlichen Branchen. Danach folgen bis zu fünf weitere qualifizierte Titel nach Punkten. Die gleichen Firmen können an mehreren Tagen vorn liegen.</p>
+      <p>Modell 4.0 berechnet für diese Liste die Wahrscheinlichkeit für fallende, seitwärts laufende und steigende Kurse. Kleine Bewegungen zählen als seitwärts. Ohne Mehrheit bleibt die Richtung unklar. Eine Risikowarnung beruht auf einer separaten Schätzung.</p>
+      <p>Experimentelle Beobachtung ohne Kaufauftrag. Die Abwärtserkennung war im Rücktest schwach. Punkte sind keine Wahrscheinlichkeiten. Die Simulation unten hat einen eigenen Datenstand.</p>
+    </details>
+  </section>
   <div id="content" hidden>
-    <div class="summaryHeading"><h2>Vorschläge</h2><span class="muted" id="summaryDate"></span></div>
+    <div class="summaryHeading"><h2>Handelspläne · Simulation</h2><span class="muted" id="summaryDate"></span></div>
     <nav id="instruments" aria-label="Handelsideen">
       <a href="#aktien" id="stocksTab" aria-current="page" data-label="Long">Long</a>
       <a href="#short" id="shortTab" data-label="Short">Short</a>

@@ -332,7 +332,7 @@ async function refresh(){
     }
     if(!next)throw new Error();
     if(data?.asof!==next.asof)render(next);
-    if(Date.now()>Date.parse(data.due)+90*60000)message='Die nächste Tagesauswertung steht noch aus. Gezeigt wird der Stand vom '+day(data.asof)+'.';
+    if(Date.now()>Date.parse(data.due)+90*60000)message='Die nächste Depotsimulation steht aus. Die Handelspläne unten stammen vom '+day(data.asof)+'.';
   }catch{
     if(!data)$('stats').textContent='Daten derzeit nicht verfügbar';
     message=data?'Aktualisierung fehlgeschlagen. Letzter Stand vom '+day(data.asof)+'.':'Die Handelsideen konnten nicht geladen werden. Die Seite versucht es automatisch erneut.';
@@ -513,3 +513,45 @@ plot.onkeydown=e=>{
   const keys={ArrowLeft:(pointerIndex??end)-1,ArrowRight:(pointerIndex??-1)+1,Home:0,End:end};
   if(has(keys,e.key)){e.preventDefault();quote(keys[e.key])}
 };
+
+// Eigener Datenstand, unabhängig von den simulierten Depotbuchungen.
+let vier=null, laedtVier=false;
+function zeichneVier(){
+  if(!vier)return;
+  const h=$('vierH').value;
+  $('vierTag').textContent=day(vier.asof);
+  const alt=Date.now()>Date.parse(vier.due)+90*60000;
+  $('vierInfo').textContent=(alt?'Archivstand · neue Auswertung ausstehend · ':'')+
+    num(vier.checked,0)+' geprüft · '+num(vier.eligible,0)+' erfüllen die Filter · '+
+    vier.items.filter(x=>x.forecast).length+' Modellprognosen';
+  const liste=top=>vier.items.filter(x=>x.top===top).map(x=>{
+    const f=x.forecast?.[h],p=f?.p;
+    const ok=Array.isArray(p)&&p.length===3&&p.every(v=>Number.isFinite(v)&&v>=0&&v<=1);
+    const label=ok&&Math.max(...p)>.5?['Abwärts','Seitwärts','Aufwärts'][p.indexOf(Math.max(...p))]:'Unklar';
+    return '<div class="vierRow"><div><b>'+esc(x.ticker)+'</b> · '+num(x.score)+' Pkt.<small class="truncate">'+esc(x.name)+'</small></div>'+
+      (ok?'<div class="vierProbs">'+p.map((v,i)=>'<span>'+['Ab','Seit','Auf'][i]+' <b>'+num(v*100,1)+' %</b></span>').join('')+'</div><small>'+label+(f.warn===true?' · erhöhte Abwärtsgefahr':'')+'</small>':'<small>Kursdaten unvollständig</small>')+'</div>';
+  }).join('')||'<p class="muted">Keine weiteren Treffer</p>';
+  $('vierListe').innerHTML='<div><h3>Tagesauswahl</h3>'+liste(true)+'</div><div><h3>Weitere Beobachtungswerte</h3>'+liste(false)+'</div>';
+  $('vier').hidden=false;
+}
+$('vierH').onchange=zeichneVier;
+async function ladeVier(){
+  if(laedtVier)return;
+  laedtVier=true;
+  try{
+    for(const url of ['prognose40.json','../docs/handel/prognose40.json']){
+      try{
+        const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+        if(!r.ok)continue;
+        const obj=await r.json();
+        if(obj.version!=='4.0'||!/^\d{4}-\d{2}-\d{2}$/.test(obj.asof)||!Array.isArray(obj.items)||obj.items.length>10||!Number.isFinite(Date.parse(obj.due)))continue;
+        if(!vier||obj.asof>=vier.asof)vier=obj;
+        zeichneVier();return;
+      }catch{}
+    }
+    $('vierInfo').textContent=vier?'Aktualisierung fehlgeschlagen · letzter Stand vom '+day(vier.asof):'Prognosen momentan nicht verfügbar';
+  }finally{laedtVier=false}
+}
+ladeVier();
+setInterval(()=>{if(!document.hidden)ladeVier()},300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ladeVier()});
