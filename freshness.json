@@ -1,11 +1,10 @@
 {
- "checkedAt": "2026-12-24T20:37:28.244Z",
+ "checkedAt": "2026-12-24T22:16:52.064Z",
  "today": "2026-12-24",
  "summary": {
-  "ok": 48,
-  "alt": 5,
-  "info": 12,
-  "fehler": 4
+  "ok": 53,
+  "alt": 4,
+  "info": 12
  },
  "items": [
   {
@@ -47,10 +46,10 @@
   {
    "page": "USA · Seite 1",
    "label": "Zinskurve 10Y − 2Y",
-   "pageDate": "2026-12-23",
+   "pageDate": "2026-12-24",
    "srcDate": "2026-12-24",
    "source": "Treasury + TradingView",
-   "status": "alt",
+   "status": "ok",
    "note": "laufend (TradingView)"
   },
   {
@@ -111,10 +110,10 @@
    "page": "USA · Seite 1",
    "label": "DXY",
    "pageDate": "2026-12-24",
-   "srcDate": "—",
+   "srcDate": "2026-12-24",
    "source": "Yahoo DX-Y.NYB",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 429"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 2",
@@ -138,10 +137,10 @@
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
    "pageDate": "2026-12-24",
-   "srcDate": "—",
+   "srcDate": "2026-12-24",
    "source": "Yahoo HG=F",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 429"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 2",
@@ -210,10 +209,10 @@
    "page": "USA · Seite 4",
    "label": "SOFR-Futures",
    "pageDate": "2026-12-24",
-   "srcDate": "—",
+   "srcDate": "2026-12-24",
    "source": "Yahoo SR3=F",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 429"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 4",
@@ -255,10 +254,10 @@
    "page": "USA · Seite 6",
    "label": "MOVE Index",
    "pageDate": "2026-12-24",
-   "srcDate": "—",
+   "srcDate": "2026-12-24",
    "source": "Yahoo ^MOVE",
-   "status": "fehler",
-   "note": "Prüfung fehlgeschlagen: HTTP 429"
+   "status": "ok",
+   "note": ""
   },
   {
    "page": "USA · Seite 7",
