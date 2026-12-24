@@ -1,10 +1,11 @@
 {
- "checkedAt": "2026-12-24T20:12:19.909Z",
+ "checkedAt": "2026-12-24T20:37:28.244Z",
  "today": "2026-12-24",
  "summary": {
-  "ok": 52,
+  "ok": 48,
   "alt": 5,
-  "info": 12
+  "info": 12,
+  "fehler": 4
  },
  "items": [
   {
@@ -110,10 +111,10 @@
    "page": "USA · Seite 1",
    "label": "DXY",
    "pageDate": "2026-12-24",
-   "srcDate": "2026-12-24",
+   "srcDate": "—",
    "source": "Yahoo DX-Y.NYB",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 429"
   },
   {
    "page": "USA · Seite 2",
@@ -137,10 +138,10 @@
    "page": "USA · Seite 2",
    "label": "Kupfer / Gold",
    "pageDate": "2026-12-24",
-   "srcDate": "2026-12-24",
+   "srcDate": "—",
    "source": "Yahoo HG=F",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 429"
   },
   {
    "page": "USA · Seite 2",
@@ -209,10 +210,10 @@
    "page": "USA · Seite 4",
    "label": "SOFR-Futures",
    "pageDate": "2026-12-24",
-   "srcDate": "2026-12-24",
+   "srcDate": "—",
    "source": "Yahoo SR3=F",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 429"
   },
   {
    "page": "USA · Seite 4",
@@ -254,10 +255,10 @@
    "page": "USA · Seite 6",
    "label": "MOVE Index",
    "pageDate": "2026-12-24",
-   "srcDate": "2026-12-24",
+   "srcDate": "—",
    "source": "Yahoo ^MOVE",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 429"
   },
   {
    "page": "USA · Seite 7",
