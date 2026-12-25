@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-25T00:42:58.386Z",
+ "checkedAt": "2026-12-25T06:09:11.562Z",
  "today": "2026-12-25",
  "summary": {
   "ok": 52,
@@ -527,7 +527,7 @@
    "srcDate": "2026-12-25",
    "source": "TradingView TVC:JP02Y",
    "status": "ok",
-   "note": "Seite 1.914 · TradingView 1.914"
+   "note": "Seite 1.903 · TradingView 1.903"
   },
   {
    "page": "JPN",
@@ -536,7 +536,7 @@
    "srcDate": "2026-12-25",
    "source": "TradingView TVC:JP10Y",
    "status": "ok",
-   "note": "Seite 2.728 · TradingView 2.728"
+   "note": "Seite 2.720 · TradingView 2.720"
   },
   {
    "page": "JPN",
@@ -563,7 +563,7 @@
    "srcDate": "2026-12-25",
    "source": "TradingView TVC:CN02Y",
    "status": "ok",
-   "note": "Seite 1.134 · TradingView 1.134"
+   "note": "Seite 1.158 · TradingView 1.158"
   },
   {
    "page": "CHN",
@@ -572,7 +572,7 @@
    "srcDate": "2026-12-25",
    "source": "TradingView TVC:CN10Y",
    "status": "ok",
-   "note": "Seite 1.539 · TradingView 1.539"
+   "note": "Seite 1.542 · TradingView 1.542"
   },
   {
    "page": "CHN",
