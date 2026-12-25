@@ -2044,16 +2044,6 @@ function paintMove(){
   }
 }
 
-if(!window.__usaRenderPatched){
-  window.__usaRenderPatched=true;
-  const _render=render;
-  render=function(){
-    const r=_render.apply(this,arguments);
-    try{setUsaPage(Number(localStorage.getItem('macrowatch-usa-page')||'0'))}catch(e){}
-    return r;
-  };
-}
-
 function renderRateOverlayChart(bluePts,redPts,opts){
   try{
   opts=opts||{};
