@@ -82,8 +82,6 @@ jobs:
         run: node scripts/inject-us2y-pair-toggle.mjs
       - name: Enable range on rate-diff chart
         run: node scripts/fix-diff-range.mjs
-      - name: Enable range on US2Y+SOFR dual chart
-        run: node scripts/fix-us2y-sofr-range.mjs
       - name: Fix JS syntax (orphan branches)
         run: node scripts/fix-js-syntax.mjs || true
       - name: Restore paintChartDlg (enlarged charts)
@@ -155,6 +153,8 @@ jobs:
           node scripts/inject-japan-yields.mjs || true
           node scripts/strip-usa-page1-bonds.mjs || true
 
+      - name: CB Bilanz-Heatmap (Übersicht unten)
+        run: node scripts/inject-cb-heatmap.mjs || true
       - name: FINAL JS dedupe + parse check (must pass)
         run: node scripts/fix-js-syntax.mjs
 
