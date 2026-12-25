@@ -3247,6 +3247,117 @@ refresh();
 })();
 </script>
 
+<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap">
+  <h2>Zentralbank-Bilanzen · Heatmap</h2>
+  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung — je stärker die Änderung, desto intensiver die Farbe. Daten werden automatisch aktualisiert.</p>
+  <div class="hm-legend">
+    <span>Schrumpfung</span>
+    <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
+    <span>Ausweitung</span>
+  </div>
+  <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
+  <div class="hm-meta" id="cbHeatmapMeta"></div>
+</section>
+<script>
+(function(){
+  function colorFor(pct){
+    if(pct==null||!Number.isFinite(pct)) return 'rgba(127,140,160,.12)';
+    // map -3% .. +3% onto green→yellow→red (stronger = stronger color)
+    var x = Math.max(-4, Math.min(4, pct)) / 4; // -1..1
+    if(x < 0){
+      // green intensity
+      var g = Math.round(40 + (-x) * 100);
+      return 'rgb(' + Math.round(20+(-x)*30) + ',' + g + ',' + Math.round(50+(-x)*20) + ')';
+    }
+    if(Math.abs(x) < 0.08) return 'rgb(180,160,60)';
+    var r = Math.round(160 + x * 80);
+    var gg = Math.round(140 - x * 100);
+    return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
+  }
+  function paint(){
+    var root = document.getElementById('cbHeatmapTable');
+    var meta = document.getElementById('cbHeatmapMeta');
+    if(!root) return;
+    var hm = (typeof data !== 'undefined' && data && data.heatmap && data.heatmap.cb) || (window.__MW_DATA && window.__MW_DATA.heatmap && window.__MW_DATA.heatmap.cb);
+    // Also accept payload shape where heatmap is top-level after load from data.json
+    if(!hm && typeof histories !== 'undefined' && window.heatmapCb) hm = window.heatmapCb;
+    if(!hm || !hm.rows || !hm.rows.length){
+      // try reading from embedded last fetch via data.json fields on data object
+      try{
+        if(window.__cbHeat){ hm = window.__cbHeat; }
+      }catch(e){}
+    }
+    if(!hm || !hm.rows || !hm.rows.length){
+      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
+      return;
+    }
+    // union of months
+    var monthSet = {};
+    hm.rows.forEach(function(r){ (r.months||[]).forEach(function(m){ monthSet[m.month]=1; }); });
+    var months = Object.keys(monthSet).sort();
+    // show last ~72 months for readability
+    if(months.length > 72) months = months.slice(-72);
+    var html = '<table><thead><tr><th></th>';
+    months.forEach(function(m){
+      var lab = m.slice(2,7); // YY-MM shorter
+      html += '<th title="'+m+'">'+lab.replace('-','/')+'</th>';
+    });
+    html += '</tr></thead><tbody>';
+    hm.rows.forEach(function(r){
+      var map = {};
+      (r.months||[]).forEach(function(m){ map[m.month]=m; });
+      html += '<tr><td class="hm-lab">'+r.name+'</td>';
+      months.forEach(function(m){
+        var cell = map[m];
+        var pct = cell && cell.pct;
+        var title = r.name+' · '+m+(pct!=null ? (' · '+pct.toFixed(2)+' %') : ' · k.A.');
+        if(cell && cell.value!=null) title += ' · Stand '+Number(cell.value).toLocaleString('de-DE');
+        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+title.replace(/"/g,'')+'"></td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    root.innerHTML = html;
+    if(meta){
+      meta.textContent = (hm.note||'') + (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '');
+    }
+  }
+  function boot(){
+    // Prefer data.heatmap from in-page data object after MacroWatch loads data.json
+    function pull(){
+      try{
+        if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb){
+          paint();
+          return true;
+        }
+      }catch(e){}
+      return false;
+    }
+    if(pull()) return;
+    // fetch data.json directly so heatmap works even if main data shape differs
+    fetch('data.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(j && j.heatmap && j.heatmap.cb){
+        try{ if(typeof data === 'object' && data) data.heatmap = j.heatmap; }catch(e){}
+        window.__cbHeat = j.heatmap.cb;
+        paint();
+      } else paint();
+    }).catch(function(){ paint(); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); });
+  else setTimeout(boot, 200);
+  setTimeout(boot, 1500);
+  setTimeout(boot, 4000);
+  // re-paint after main render
+  try{
+    if(typeof render === 'function' && !render.__cbHm){
+      var o = render;
+      render = function(){ var r=o.apply(this,arguments); setTimeout(boot, 50); return r; };
+      render.__cbHm = true;
+    }
+  }catch(e){}
+})();
+</script>
+
 <script>
 /* Japan yields — line charts like y2/y10 cards + page3 diff */
 (function () {
@@ -3771,114 +3882,4 @@ refresh();
 })();
 </script>
 
-<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap">
-  <h2>Zentralbank-Bilanzen · Heatmap</h2>
-  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung — je stärker die Änderung, desto intensiver die Farbe. Daten werden automatisch aktualisiert.</p>
-  <div class="hm-legend">
-    <span>Schrumpfung</span>
-    <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
-    <span>Ausweitung</span>
-  </div>
-  <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
-  <div class="hm-meta" id="cbHeatmapMeta"></div>
-</section>
-<script>
-(function(){
-  function colorFor(pct){
-    if(pct==null||!Number.isFinite(pct)) return 'rgba(127,140,160,.12)';
-    // map -3% .. +3% onto green→yellow→red (stronger = stronger color)
-    var x = Math.max(-4, Math.min(4, pct)) / 4; // -1..1
-    if(x < 0){
-      // green intensity
-      var g = Math.round(40 + (-x) * 100);
-      return 'rgb(' + Math.round(20+(-x)*30) + ',' + g + ',' + Math.round(50+(-x)*20) + ')';
-    }
-    if(Math.abs(x) < 0.08) return 'rgb(180,160,60)';
-    var r = Math.round(160 + x * 80);
-    var gg = Math.round(140 - x * 100);
-    return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
-  }
-  function paint(){
-    var root = document.getElementById('cbHeatmapTable');
-    var meta = document.getElementById('cbHeatmapMeta');
-    if(!root) return;
-    var hm = (typeof data !== 'undefined' && data && data.heatmap && data.heatmap.cb) || (window.__MW_DATA && window.__MW_DATA.heatmap && window.__MW_DATA.heatmap.cb);
-    // Also accept payload shape where heatmap is top-level after load from data.json
-    if(!hm && typeof histories !== 'undefined' && window.heatmapCb) hm = window.heatmapCb;
-    if(!hm || !hm.rows || !hm.rows.length){
-      // try reading from embedded last fetch via data.json fields on data object
-      try{
-        if(window.__cbHeat){ hm = window.__cbHeat; }
-      }catch(e){}
-    }
-    if(!hm || !hm.rows || !hm.rows.length){
-      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
-      return;
-    }
-    // union of months
-    var monthSet = {};
-    hm.rows.forEach(function(r){ (r.months||[]).forEach(function(m){ monthSet[m.month]=1; }); });
-    var months = Object.keys(monthSet).sort();
-    // show last ~72 months for readability
-    if(months.length > 72) months = months.slice(-72);
-    var html = '<table><thead><tr><th></th>';
-    months.forEach(function(m){
-      var lab = m.slice(2,7); // YY-MM shorter
-      html += '<th title="'+m+'">'+lab.replace('-','/')+'</th>';
-    });
-    html += '</tr></thead><tbody>';
-    hm.rows.forEach(function(r){
-      var map = {};
-      (r.months||[]).forEach(function(m){ map[m.month]=m; });
-      html += '<tr><td class="hm-lab">'+r.name+'</td>';
-      months.forEach(function(m){
-        var cell = map[m];
-        var pct = cell && cell.pct;
-        var title = r.name+' · '+m+(pct!=null ? (' · '+pct.toFixed(2)+' %') : ' · k.A.');
-        if(cell && cell.value!=null) title += ' · Stand '+Number(cell.value).toLocaleString('de-DE');
-        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+title.replace(/"/g,'')+'"></td>';
-      });
-      html += '</tr>';
-    });
-    html += '</tbody></table>';
-    root.innerHTML = html;
-    if(meta){
-      meta.textContent = (hm.note||'') + (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '');
-    }
-  }
-  function boot(){
-    // Prefer data.heatmap from in-page data object after MacroWatch loads data.json
-    function pull(){
-      try{
-        if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb){
-          paint();
-          return true;
-        }
-      }catch(e){}
-      return false;
-    }
-    if(pull()) return;
-    // fetch data.json directly so heatmap works even if main data shape differs
-    fetch('data.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      if(j && j.heatmap && j.heatmap.cb){
-        try{ if(typeof data === 'object' && data) data.heatmap = j.heatmap; }catch(e){}
-        window.__cbHeat = j.heatmap.cb;
-        paint();
-      } else paint();
-    }).catch(function(){ paint(); });
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); });
-  else setTimeout(boot, 200);
-  setTimeout(boot, 1500);
-  setTimeout(boot, 4000);
-  // re-paint after main render
-  try{
-    if(typeof render === 'function' && !render.__cbHm){
-      var o = render;
-      render = function(){ var r=o.apply(this,arguments); setTimeout(boot, 50); return r; };
-      render.__cbHm = true;
-    }
-  }catch(e){}
-})();
-</script>
 </body></html>
