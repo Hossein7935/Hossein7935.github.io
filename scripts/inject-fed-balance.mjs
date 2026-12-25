@@ -5,19 +5,17 @@ let html = fs.readFileSync('index.html', 'utf8');
 
 // Remove any previously broken paintWalcl insertion (truncated at T$ / missing function body)
 if (html.includes('function paintWalcl')) {
-  // If the function body is truncated (no closing pattern with walclMeta), strip the broken stub
   const start = html.indexOf('function paintWalcl');
   if (start >= 0) {
     const nextFn = html.indexOf('\nfunction ', start + 10);
     const slice = nextFn > start ? html.slice(start, nextFn) : html.slice(start, start + 800);
     const broken =
       !slice.includes('walclMeta') ||
-      !slice.includes('paintWalcl()') === false && slice.length < 400 ||
+      slice.length < 500 ||
       /\+' T\(\{/.test(slice) ||
       /\+' T\(\)\{/.test(slice) ||
       (slice.includes("+' T") && !slice.includes('walclCards'));
-    if (broken || !slice.includes('getElementById(\'walclPanel\')') || slice.length < 500) {
-      // Try to find end of broken insert: up to next real function that is not mid-body
+    if (broken || !slice.includes("getElementById('walclPanel')")) {
       let end = start;
       const markers = ['\nfunction bindUsaPages', '\nfunction paintDxy', '\nfunction renderRate', '\nfunction setUsaPage'];
       for (const m of markers) {
@@ -33,7 +31,6 @@ if (html.includes('function paintWalcl')) {
 }
 
 if (!html.includes('function paintWalcl')) {
-  // Build with string concat only — never use `...${}...` so "$" cannot interpolate
   const fn = [
     'function paintWalcl(){',
     "  const faceA=document.querySelector('.usa-face-a');",
@@ -130,7 +127,7 @@ if (!html.includes("typeof paintWalcl==='function'&&paintWalcl()")) {
   }
 }
 
-if (html.includes('faceB.after(faceC)') && !html.includes("typeof paintWalcl==='function'&&paintWalcl()")) {
+if (html.includes('faceB.after(faceC)') && html.indexOf("typeof paintWalcl==='function'&&paintWalcl()") < 0) {
   html = html.replace(
     'faceB.after(faceC);',
     "faceB.after(faceC);try{typeof paintWalcl==='function'&&paintWalcl()}catch(e){}"
@@ -148,6 +145,20 @@ if (!html.includes('walcl:')) {
     if (inner.includes('walcl:')) return m;
     return 'extraLabels={' + inner + ",walcl:'Fed-Bilanz'}";
   });
+}
+
+// Ensure setUsaPage page 0 also paints Fed-Bilanz
+{
+  const a = html.replace(
+    /if\(page===0\)\{typeof paintDxy==='function'&&paintDxy\(\);\}/g,
+    "if(page===0){typeof paintDxy==='function'&&paintDxy();typeof paintWalcl==='function'&&paintWalcl();}"
+  );
+  const b = a.replace(
+    /if\(page===0\)setTimeout\(\(\)=>\{try\{typeof paintDxy==='function'&&paintDxy\(\)\}catch\(e\)\{\}\},50\);/g,
+    "if(page===0)setTimeout(()=>{try{typeof paintDxy==='function'&&paintDxy();typeof paintWalcl==='function'&&paintWalcl()}catch(e){}},50);"
+  );
+  if (b !== html) console.log('setUsaPage page0 +paintWalcl');
+  html = b;
 }
 
 fs.writeFileSync('index.html', html);
