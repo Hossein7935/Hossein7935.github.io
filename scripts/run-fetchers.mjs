@@ -20,6 +20,7 @@ const STEPS = [
   ['scripts/fetch-us10y5y.mjs', 'US10Y − US5Y'],
   ['scripts/fetch-sofr-iorb.mjs', 'SOFR − IORB'],
   ['scripts/fetch-wresbal.mjs', 'WRESBAL'],
+  ['scripts/fetch-fed-balance.mjs', 'Fed-Bilanz (WALCL)'],
   ['scripts/fetch-effr-sofr-iorb.mjs', 'EFFR + SOFR + IORB'],
   ['scripts/fetch-sofr-futures.mjs', 'SOFR Forward-Kurve', 150],
   ['scripts/fetch-ust-curve.mjs', 'UST + TIPS Kurve'],
