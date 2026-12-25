@@ -48,6 +48,8 @@ jobs:
         run: node scripts/inject-cuau.mjs
       - name: Inject DXY (USA page 1)
         run: node scripts/inject-dxy.mjs
+      - name: Inject Fed-Bilanz WALCL (USA page 1)
+        run: node scripts/inject-fed-balance.mjs || true
       - name: Inject USA page 3 (EFFR/SOFR/IORB + diff)
         run: node scripts/inject-faceC.mjs
       - name: Inject rate overlay (EFFR/SOFR/IORB dual)
@@ -100,6 +102,8 @@ jobs:
         run: node scripts/inject-rate-overlay.mjs
       - name: Re-apply DXY panel
         run: node scripts/inject-dxy.mjs
+      - name: Re-apply Fed-Bilanz WALCL
+        run: node scripts/inject-fed-balance.mjs || true
       - name: Re-apply SOFR tenor panel
         run: node scripts/inject-sofr-tenor.mjs || true
       - name: Fix SOFR dual enlarge (keep red overlay)
@@ -122,6 +126,7 @@ jobs:
           node scripts/inject-repo-enlarge-fix.mjs || true
           node scripts/strip-page2-dupes.mjs || true
           node scripts/fix-usa-page9-nav.mjs || true
+          node scripts/inject-fed-balance.mjs || true
       - name: Restore + patch EUR/Dollar (curve, keys, spread, hover)
         run: |
           node scripts/restore-eur-dollar.mjs || true
