@@ -44,6 +44,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Restore index.html + debt UI
         run: node scripts/restore-index.mjs
+      - name: USA Seite 1 – Anleihen/TIPS/Kurve ausblenden
+        run: node scripts/strip-usa-page1-bonds.mjs || true
       - name: Inject Copper/Gold native chart (USA page 2)
         run: node scripts/inject-cuau.mjs
       - name: Inject DXY (USA page 1)
@@ -127,6 +129,7 @@ jobs:
           node scripts/strip-page2-dupes.mjs || true
           node scripts/fix-usa-page9-nav.mjs || true
           node scripts/inject-fed-balance.mjs || true
+          node scripts/strip-usa-page1-bonds.mjs || true
       - name: Restore + patch EUR/Dollar (curve, keys, spread, hover)
         run: |
           node scripts/restore-eur-dollar.mjs || true
@@ -150,6 +153,7 @@ jobs:
           node scripts/patch-eur-dollar-spread-ui.mjs || true
           node scripts/restore-eur-dollar.mjs || true
           node scripts/inject-japan-yields.mjs || true
+          node scripts/strip-usa-page1-bonds.mjs || true
 
       - name: FINAL JS dedupe + parse check (must pass)
         run: node scripts/fix-js-syntax.mjs
