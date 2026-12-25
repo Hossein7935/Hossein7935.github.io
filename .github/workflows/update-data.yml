@@ -83,7 +83,7 @@ jobs:
       - name: Enable range on US2Y+SOFR dual chart
         run: node scripts/fix-us2y-sofr-range.mjs
       - name: Fix JS syntax (orphan branches)
-        run: node scripts/fix-js-syntax.mjs
+        run: node scripts/fix-js-syntax.mjs || true
       - name: Restore paintChartDlg (enlarged charts)
         run: node scripts/fix-paint-chart-dlg.mjs
       - name: Inject USA page 7 yields + diff
@@ -94,8 +94,8 @@ jobs:
         run: node scripts/fix-usa-template.mjs || true
       - name: Fix USA page navigation (sticky)
         run: node scripts/inject-fix-usa-nav.mjs
-      - name: Final JS dedupe (after all injects)
-        run: node scripts/fix-js-syntax.mjs
+      - name: JS dedupe mid
+        run: node scripts/fix-js-syntax.mjs || true
       - name: Restore paintChartDlg after final dedupe
         run: node scripts/fix-paint-chart-dlg.mjs
       - name: Re-apply rate overlay after other injects
@@ -150,6 +150,9 @@ jobs:
           node scripts/patch-eur-dollar-spread-ui.mjs || true
           node scripts/restore-eur-dollar.mjs || true
           node scripts/inject-japan-yields.mjs || true
+
+      - name: FINAL JS dedupe + parse check (must pass)
+        run: node scripts/fix-js-syntax.mjs
 
       - name: Pages-URL ermitteln
         id: pages
