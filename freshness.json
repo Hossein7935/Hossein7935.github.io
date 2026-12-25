@@ -1,10 +1,11 @@
 {
- "checkedAt": "2026-12-25T13:02:17.274Z",
+ "checkedAt": "2026-12-25T13:09:21.193Z",
  "today": "2026-12-25",
  "summary": {
-  "ok": 52,
+  "ok": 51,
   "alt": 5,
-  "info": 12
+  "info": 12,
+  "fehler": 1
  },
  "items": [
   {
@@ -19,7 +20,7 @@
   {
    "page": "USA · Seite 1",
    "label": "Leitzins (Fed-Zielspanne)",
-   "pageDate": "2026-12-24",
+   "pageDate": "2026-12-25",
    "srcDate": "2026-12-24",
    "source": "FRED DFEDTARU",
    "status": "ok",
@@ -434,10 +435,10 @@
    "page": "USA · Credit Vergabe",
    "label": "SKSI",
    "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "srcDate": "—",
    "source": "Repository sksi-credit-stress-index",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 503"
   },
   {
    "page": "USA · Credit Vergabe",
