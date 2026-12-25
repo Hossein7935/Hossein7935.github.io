@@ -2,9 +2,10 @@
  "checkedAt": "2026-12-25T13:40:27.132Z",
  "today": "2026-12-25",
  "summary": {
-  "ok": 52,
+  "ok": 51,
   "alt": 5,
-  "info": 12
+  "info": 12,
+  "fehler": 1
  },
  "items": [
   {
@@ -434,10 +435,10 @@
    "page": "USA · Credit Vergabe",
    "label": "SKSI",
    "pageDate": "2026-12-18",
-   "srcDate": "2026-12-18",
+   "srcDate": "—",
    "source": "Repository sksi-credit-stress-index",
-   "status": "ok",
-   "note": ""
+   "status": "fehler",
+   "note": "Prüfung fehlgeschlagen: HTTP 503"
   },
   {
    "page": "USA · Credit Vergabe",
