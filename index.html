@@ -3278,6 +3278,219 @@ refresh();
 })();
 </script>
 
+<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern">
+  <h2>Zentralbank-Bilanzen · Heatmap <span class="hm-open">Klick = Vollansicht</span></h2>
+  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung. Klick öffnet die <b>volle Historie</b>.</p>
+  <div class="hm-legend">
+    <span>Schrumpfung</span>
+    <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
+    <span>Ausweitung</span>
+  </div>
+  <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
+  <div class="hm-meta" id="cbHeatmapMeta"></div>
+</section>
+<dialog id="cbHmDlg" aria-label="Heatmap Vollansicht">
+  <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie <span class="hm-count" id="cbHmCount"></span></h3><button type="button" id="cbHmClose">Schließen</button></div>
+  <div class="bd">
+    <div class="hm-legend">
+      <span>Schrumpfung</span>
+      <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
+      <span>Ausweitung</span>
+    </div>
+    <div id="cbHmDlgBody" class="hm-empty">Lade …</div>
+  </div>
+</dialog>
+<script>
+(function(){
+  function colorFor(pct){
+    if(pct==null||!Number.isFinite(pct)) return '#2a3548';
+    var x = Math.max(-4, Math.min(4, pct)) / 4;
+    if(x < 0){
+      var g = Math.round(40 + (-x) * 100);
+      return 'rgb(' + Math.round(20+(-x)*30) + ',' + g + ',' + Math.round(50+(-x)*20) + ')';
+    }
+    if(Math.abs(x) < 0.08) return 'rgb(180,160,60)';
+    var r = Math.round(160 + x * 80);
+    var gg = Math.round(140 - x * 100);
+    return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
+  }
+  function getHm(){
+    if(window.__cbHeat && window.__cbHeat.rows && window.__cbHeat.rows.length) return window.__cbHeat;
+    try{
+      if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb) return data.heatmap.cb;
+    }catch(e){}
+    return window.__cbHeat || null;
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  }
+  function allMonths(hm){
+    var monthSet = {};
+    (hm.rows||[]).forEach(function(r){
+      (r.months||[]).forEach(function(m){
+        if(m && m.month) monthSet[m.month]=1;
+      });
+    });
+    return Object.keys(monthSet).sort();
+  }
+  /** Div-grid heatmap – reliable on iPad Safari */
+  function buildGrid(hm, months, compact){
+    if(!hm || !hm.rows || !months || !months.length){
+      return '<p class="hm-empty">Keine Heatmap-Daten geladen.</p>';
+    }
+    var labW = compact ? 72 : 96;
+    var cellW = compact ? 12 : 16;
+    var cols = 'minmax('+labW+'px,'+labW+'px) repeat('+months.length+', '+cellW+'px)';
+    var html = '<div class="hm-wrap"><div class="hm-grid" style="grid-template-columns:'+cols+'">';
+    html += '<div class="hm-corner"></div>';
+    months.forEach(function(m){
+      var lab = compact ? m.slice(2,7).replace('-','/') : m.slice(2);
+      html += '<div class="hm-mh" title="'+esc(m)+'">'+esc(lab)+'</div>';
+    });
+    hm.rows.forEach(function(r){
+      var map = {};
+      (r.months||[]).forEach(function(m){ map[m.month]=m; });
+      html += '<div class="hm-lab">'+esc(r.name)+'</div>';
+      months.forEach(function(m){
+        var cell = map[m];
+        var pct = cell && cell.pct;
+        var title = r.name+' · '+m+(pct!=null && Number.isFinite(pct) ? (' · '+Number(pct).toFixed(2)+' %') : ' · k.A.');
+        if(cell && cell.value!=null) title += ' · '+Math.round(Number(cell.value)).toLocaleString('de-DE');
+        var bg = colorFor(pct);
+        html += '<div class="hm-cell" style="background-color:'+bg+'" title="'+esc(title)+'"></div>';
+      });
+    });
+    html += '</div></div>';
+    return html;
+  }
+  function paint(){
+    var root = document.getElementById('cbHeatmapTable');
+    var meta = document.getElementById('cbHeatmapMeta');
+    if(!root) return;
+    var hm = getHm();
+    if(!hm || !hm.rows || !hm.rows.length){
+      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
+      return;
+    }
+    var months = allMonths(hm);
+    var preview = months.length > 96 ? months.slice(-96) : months;
+    root.innerHTML = buildGrid(hm, preview, true);
+    if(meta){
+      meta.textContent = (hm.note||'') + ' · ' + months.length + ' Monate · ' +
+        hm.rows.map(function(r){return r.id;}).join(', ') +
+        (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '') +
+        ' · Klick = Vollansicht';
+    }
+  }
+  function fillDlg(){
+    var body = document.getElementById('cbHmDlgBody');
+    var cnt = document.getElementById('cbHmCount');
+    if(!body) return false;
+    var hm = getHm();
+    if(!hm || !hm.rows || !hm.rows.length){
+      body.innerHTML = '<p class="hm-empty">Keine Daten verfügbar.</p>';
+      if(cnt) cnt.textContent = '';
+      return false;
+    }
+    var months = allMonths(hm);
+    body.innerHTML = buildGrid(hm, months, false);
+    if(cnt) cnt.textContent = '('+months.length+' Monate · '+hm.rows.length+' Banken)';
+    return months.length > 0;
+  }
+  function openDlg(){
+    var dlg = document.getElementById('cbHmDlg');
+    if(!dlg) return;
+    function show(){
+      fillDlg();
+      try{
+        if(typeof dlg.showModal === 'function'){
+          if(!dlg.open) dlg.showModal();
+        } else {
+          dlg.setAttribute('open','');
+        }
+      }catch(e){
+        try{ dlg.setAttribute('open',''); }catch(e2){}
+      }
+      // iOS: reflow after open so grid paints
+      setTimeout(function(){ fillDlg(); }, 50);
+      setTimeout(function(){ fillDlg(); }, 200);
+    }
+    if(getHm() && getHm().rows && getHm().rows.length){
+      show();
+      return;
+    }
+    var body = document.getElementById('cbHmDlgBody');
+    if(body) body.innerHTML = '<p class="hm-empty">Daten werden geladen …</p>';
+    try{
+      if(typeof dlg.showModal === 'function'){ if(!dlg.open) dlg.showModal(); }
+      else dlg.setAttribute('open','');
+    }catch(e){}
+    loadHm(function(){ show(); });
+  }
+  function closeDlg(){
+    var dlg = document.getElementById('cbHmDlg');
+    if(!dlg) return;
+    try{
+      if(typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    }catch(e){
+      try{ dlg.removeAttribute('open'); }catch(e2){}
+    }
+  }
+  function loadHm(cb){
+    fetch('./data.json?hm='+Date.now(), {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(j && j.heatmap && j.heatmap.cb){
+        window.__cbHeat = j.heatmap.cb;
+        paint();
+      }
+      if(cb) cb();
+    }).catch(function(){ if(cb) cb(); });
+  }
+  function boot(){
+    if(getHm()){ paint(); return; }
+    loadHm();
+  }
+  function bind(){
+    var sec = document.getElementById('cbHeatmap');
+    if(sec && !sec.__hmBound){
+      sec.__hmBound = true;
+      sec.addEventListener('click', function(e){
+        if(e.target && e.target.closest && e.target.closest('a,button')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openDlg();
+      });
+    }
+    var clo = document.getElementById('cbHmClose');
+    if(clo && !clo.__hmBound){
+      clo.__hmBound = true;
+      clo.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        closeDlg();
+      });
+    }
+    var dlg = document.getElementById('cbHmDlg');
+    if(dlg && !dlg.__hmBound){
+      dlg.__hmBound = true;
+      dlg.addEventListener('click', function(e){ if(e.target === dlg) closeDlg(); });
+    }
+  }
+  function start(){ boot(); bind(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 100); });
+  else setTimeout(start, 100);
+  setTimeout(start, 800);
+  setTimeout(start, 2500);
+  try{
+    if(typeof render === 'function' && !render.__cbHm){
+      var o = render;
+      render = function(){ var r=o.apply(this,arguments); setTimeout(start, 40); return r; };
+      render.__cbHm = true;
+    }
+  }catch(e){}
+})();
+</script>
+
 <script>
 /* Japan yields — line charts like y2/y10 cards + page3 diff */
 (function () {
@@ -3802,216 +4015,4 @@ refresh();
 })();
 </script>
 
-<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern">
-  <h2>Zentralbank-Bilanzen · Heatmap <span class="hm-open">Klick = Vollansicht</span></h2>
-  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung. Klick öffnet die <b>volle Historie</b>.</p>
-  <div class="hm-legend">
-    <span>Schrumpfung</span>
-    <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
-    <span>Ausweitung</span>
-  </div>
-  <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
-  <div class="hm-meta" id="cbHeatmapMeta"></div>
-</section>
-<dialog id="cbHmDlg" aria-label="Heatmap Vollansicht">
-  <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie <span class="hm-count" id="cbHmCount"></span></h3><button type="button" id="cbHmClose">Schließen</button></div>
-  <div class="bd">
-    <div class="hm-legend">
-      <span>Schrumpfung</span>
-      <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
-      <span>Ausweitung</span>
-    </div>
-    <div id="cbHmDlgBody" class="hm-empty">Lade …</div>
-  </div>
-</dialog>
-<script>
-(function(){
-  function colorFor(pct){
-    if(pct==null||!Number.isFinite(pct)) return '#2a3548';
-    var x = Math.max(-4, Math.min(4, pct)) / 4;
-    if(x < 0){
-      var g = Math.round(40 + (-x) * 100);
-      return 'rgb(' + Math.round(20+(-x)*30) + ',' + g + ',' + Math.round(50+(-x)*20) + ')';
-    }
-    if(Math.abs(x) < 0.08) return 'rgb(180,160,60)';
-    var r = Math.round(160 + x * 80);
-    var gg = Math.round(140 - x * 100);
-    return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
-  }
-  function getHm(){
-    if(window.__cbHeat && window.__cbHeat.rows && window.__cbHeat.rows.length) return window.__cbHeat;
-    try{
-      if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb) return data.heatmap.cb;
-    }catch(e){}
-    return window.__cbHeat || null;
-  }
-  function esc(s){
-    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-  }
-  function allMonths(hm){
-    var monthSet = {};
-    (hm.rows||[]).forEach(function(r){
-      (r.months||[]).forEach(function(m){
-        if(m && m.month) monthSet[m.month]=1;
-      });
-    });
-    return Object.keys(monthSet).sort();
-  }
-  /** Div-grid heatmap – reliable on iPad Safari */
-  function buildGrid(hm, months, compact){
-    if(!hm || !hm.rows || !months || !months.length){
-      return '<p class="hm-empty">Keine Heatmap-Daten geladen.</p>';
-    }
-    var labW = compact ? 72 : 96;
-    var cellW = compact ? 12 : 16;
-    var cols = 'minmax('+labW+'px,'+labW+'px) repeat('+months.length+', '+cellW+'px)';
-    var html = '<div class="hm-wrap"><div class="hm-grid" style="grid-template-columns:'+cols+'">';
-    html += '<div class="hm-corner"></div>';
-    months.forEach(function(m){
-      var lab = compact ? m.slice(2,7).replace('-','/') : m.slice(2);
-      html += '<div class="hm-mh" title="'+esc(m)+'">'+esc(lab)+'</div>';
-    });
-    hm.rows.forEach(function(r){
-      var map = {};
-      (r.months||[]).forEach(function(m){ map[m.month]=m; });
-      html += '<div class="hm-lab">'+esc(r.name)+'</div>';
-      months.forEach(function(m){
-        var cell = map[m];
-        var pct = cell && cell.pct;
-        var title = r.name+' · '+m+(pct!=null && Number.isFinite(pct) ? (' · '+Number(pct).toFixed(2)+' %') : ' · k.A.');
-        if(cell && cell.value!=null) title += ' · '+Math.round(Number(cell.value)).toLocaleString('de-DE');
-        var bg = colorFor(pct);
-        html += '<div class="hm-cell" style="background-color:'+bg+'" title="'+esc(title)+'"></div>';
-      });
-    });
-    html += '</div></div>';
-    return html;
-  }
-  function paint(){
-    var root = document.getElementById('cbHeatmapTable');
-    var meta = document.getElementById('cbHeatmapMeta');
-    if(!root) return;
-    var hm = getHm();
-    if(!hm || !hm.rows || !hm.rows.length){
-      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
-      return;
-    }
-    var months = allMonths(hm);
-    var preview = months.length > 96 ? months.slice(-96) : months;
-    root.innerHTML = buildGrid(hm, preview, true);
-    if(meta){
-      meta.textContent = (hm.note||'') + ' · ' + months.length + ' Monate · ' +
-        hm.rows.map(function(r){return r.id;}).join(', ') +
-        (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '') +
-        ' · Klick = Vollansicht';
-    }
-  }
-  function fillDlg(){
-    var body = document.getElementById('cbHmDlgBody');
-    var cnt = document.getElementById('cbHmCount');
-    if(!body) return false;
-    var hm = getHm();
-    if(!hm || !hm.rows || !hm.rows.length){
-      body.innerHTML = '<p class="hm-empty">Keine Daten verfügbar.</p>';
-      if(cnt) cnt.textContent = '';
-      return false;
-    }
-    var months = allMonths(hm);
-    body.innerHTML = buildGrid(hm, months, false);
-    if(cnt) cnt.textContent = '('+months.length+' Monate · '+hm.rows.length+' Banken)';
-    return months.length > 0;
-  }
-  function openDlg(){
-    var dlg = document.getElementById('cbHmDlg');
-    if(!dlg) return;
-    function show(){
-      fillDlg();
-      try{
-        if(typeof dlg.showModal === 'function'){
-          if(!dlg.open) dlg.showModal();
-        } else {
-          dlg.setAttribute('open','');
-        }
-      }catch(e){
-        try{ dlg.setAttribute('open',''); }catch(e2){}
-      }
-      // iOS: reflow after open so grid paints
-      setTimeout(function(){ fillDlg(); }, 50);
-      setTimeout(function(){ fillDlg(); }, 200);
-    }
-    if(getHm() && getHm().rows && getHm().rows.length){
-      show();
-      return;
-    }
-    var body = document.getElementById('cbHmDlgBody');
-    if(body) body.innerHTML = '<p class="hm-empty">Daten werden geladen …</p>';
-    try{
-      if(typeof dlg.showModal === 'function'){ if(!dlg.open) dlg.showModal(); }
-      else dlg.setAttribute('open','');
-    }catch(e){}
-    loadHm(function(){ show(); });
-  }
-  function closeDlg(){
-    var dlg = document.getElementById('cbHmDlg');
-    if(!dlg) return;
-    try{
-      if(typeof dlg.close === 'function') dlg.close();
-      else dlg.removeAttribute('open');
-    }catch(e){
-      try{ dlg.removeAttribute('open'); }catch(e2){}
-    }
-  }
-  function loadHm(cb){
-    fetch('./data.json?hm='+Date.now(), {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      if(j && j.heatmap && j.heatmap.cb){
-        window.__cbHeat = j.heatmap.cb;
-        paint();
-      }
-      if(cb) cb();
-    }).catch(function(){ if(cb) cb(); });
-  }
-  function boot(){
-    if(getHm()){ paint(); return; }
-    loadHm();
-  }
-  function bind(){
-    var sec = document.getElementById('cbHeatmap');
-    if(sec && !sec.__hmBound){
-      sec.__hmBound = true;
-      sec.addEventListener('click', function(e){
-        if(e.target && e.target.closest && e.target.closest('a,button')) return;
-        e.preventDefault();
-        e.stopPropagation();
-        openDlg();
-      });
-    }
-    var clo = document.getElementById('cbHmClose');
-    if(clo && !clo.__hmBound){
-      clo.__hmBound = true;
-      clo.addEventListener('click', function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        closeDlg();
-      });
-    }
-    var dlg = document.getElementById('cbHmDlg');
-    if(dlg && !dlg.__hmBound){
-      dlg.__hmBound = true;
-      dlg.addEventListener('click', function(e){ if(e.target === dlg) closeDlg(); });
-    }
-  }
-  function start(){ boot(); bind(); }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 100); });
-  else setTimeout(start, 100);
-  setTimeout(start, 800);
-  setTimeout(start, 2500);
-  try{
-    if(typeof render === 'function' && !render.__cbHm){
-      var o = render;
-      render = function(){ var r=o.apply(this,arguments); setTimeout(start, 40); return r; };
-      render.__cbHm = true;
-    }
-  }catch(e){}
-})();
-</script>
 </body></html>
