@@ -1,17 +1,58 @@
 import fs from 'fs';
+import { execSync } from 'child_process';
 
-/** Inject CB balance-sheet heatmap at bottom of overview + enlarge on click */
+/** Inject CB balance-sheet heatmap at bottom of overview + enlarge on click.
+ *  CRITICAL: never delete the main <style> block (only own #cbHeatmapCss).
+ */
 let html = fs.readFileSync('index.html', 'utf8');
 
-// Always re-inject fresh block (remove old if present)
-if (html.includes('id="cbHeatmap"')) {
-  html = html.replace(/<style>[\s\S]*?#cbHeatmap[\s\S]*?<\/style>/, '');
-  // strip previous section + script
-  html = html.replace(/<section id="cbHeatmap"[\s\S]*?<\/section>\s*<script>\s*\(function\(\)\{[\s\S]*?__cbHm[\s\S]*?<\/script>/, '');
-  html = html.replace(/<section id="cbHeatmap"[\s\S]*?<\/section>/, '');
+// If main theme CSS was wiped by an earlier bad inject, restore from known-good base CSS
+function ensureMainCss(h) {
+  const styleMatch = h.match(/<style[^>]*>([\s\S]*?)<\/style>/);
+  const hasRoot = styleMatch && styleMatch[1].includes(':root');
+  if (hasRoot) return h;
+  console.log('main CSS missing (:root) – restoring style from good base');
+  let base = '';
+  try {
+    base = execSync('git show b9d928f1168a1077691008e344d5968c636056a6:index.html', {
+      encoding: 'utf8',
+      maxBuffer: 5e6
+    });
+  } catch {
+    try {
+      base = execSync(
+        'curl -sL https://raw.githubusercontent.com/Hossein7935/Hossein7935.github.io/b9d928f1168a1077691008e344d5968c636056a6/index.html',
+        { encoding: 'utf8', maxBuffer: 5e6 }
+      );
+    } catch (e) {
+      console.error('could not load good base', e.message);
+      return h;
+    }
+  }
+  const baseStyle = base.match(/<style[^>]*>([\s\S]*?)<\/style>/);
+  if (!baseStyle) return h;
+  if (styleMatch) {
+    // Replace broken first style content with good :root CSS, keep any later tags
+    h = h.replace(/<style[^>]*>[\s\S]*?<\/style>/, '<style>' + baseStyle[1] + '</style>');
+  } else if (h.includes('</head>')) {
+    h = h.replace('</head>', '<style>' + baseStyle[1] + '</style></head>');
+  }
+  return h;
 }
 
-const css = `
+html = ensureMainCss(html);
+
+// Remove ONLY previous heatmap inject artifacts (not the main stylesheet)
+html = html.replace(/<style id="cbHeatmapCss">[\s\S]*?<\/style>/g, '');
+html = html.replace(/<section id="cbHeatmap"[\s\S]*?<\/section>/g, '');
+html = html.replace(/<div id="cbHmDlg"[\s\S]*?<\/div>\s*(?=<script>)/g, '');
+// Remove previous heatmap IIFE script (marker __cbHm)
+html = html.replace(
+  /<script>\s*\(function\(\)\{[\s\S]*?render\.__cbHm[\s\S]*?<\/script>/g,
+  ''
+);
+
+const css = `<style id="cbHeatmapCss">
 #cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c);cursor:pointer}
 #cbHeatmap:hover{outline:1px solid rgba(96,165,250,.35)}
 #cbHeatmap h2{margin:0 0 .35rem;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
@@ -40,12 +81,12 @@ const css = `
 #cbHmDlg td.hm-cell{width:11px;min-width:8px;height:20px}
 #cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 8px;flex-wrap:wrap}
 #cbHmDlg .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
-`;
+</style>`;
 
 const block = `
 <section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern – volle Historie">
   <h2>Zentralbank-Bilanzen · Heatmap <span class="hm-open">Klick = Vollansicht</span></h2>
-  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung. Klick öffnet die <b>volle Historie</b> in einem Bild.</p>
+  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung. Klick öffnet die <b>volle Historie</b>.</p>
   <div class="hm-legend">
     <span>Schrumpfung</span>
     <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
@@ -103,7 +144,7 @@ const block = `
         var pct = cell && cell.pct;
         var title = r.name+' · '+m+(pct!=null ? (' · '+pct.toFixed(2)+' %') : ' · k.A.');
         if(cell && cell.value!=null) title += ' · Stand '+Number(cell.value).toLocaleString('de-DE');
-        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+title.replace(/"/g,'')+'"></td>';
+        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+title.replace(/\"/g,'')+'"></td>';
       });
       html += '</tr>';
     });
@@ -125,7 +166,6 @@ const block = `
       return;
     }
     var months = allMonths(hm);
-    // preview: last 96 months (~8y) on page; full in dialog
     var preview = months.length > 96 ? months.slice(-96) : months;
     root.innerHTML = buildTable(hm, preview, true);
     if(meta){
@@ -203,10 +243,11 @@ const block = `
 </script>
 `;
 
-if (html.includes('</style>')) {
-  html = html.replace('</style>', css + '</style>');
+// Insert CSS before </head> (own tag – never touch main style)
+if (html.includes('</head>')) {
+  html = html.replace('</head>', css + '</head>');
 } else {
-  html = html.replace('</head>', '<style>' + css + '</style></head>');
+  html = css + html;
 }
 
 if (html.includes('</body>')) {
@@ -216,4 +257,4 @@ if (html.includes('</body>')) {
 }
 
 fs.writeFileSync('index.html', html);
-console.log('cb heatmap injected (full history + enlarge)');
+console.log('cb heatmap injected (safe CSS + enlarge)');
