@@ -1,32 +1,51 @@
 import fs from 'fs';
 
-/** Inject CB balance-sheet heatmap at bottom of overview (before </body>) */
+/** Inject CB balance-sheet heatmap at bottom of overview + enlarge on click */
 let html = fs.readFileSync('index.html', 'utf8');
 
+// Always re-inject fresh block (remove old if present)
 if (html.includes('id="cbHeatmap"')) {
-  console.log('cb heatmap already present');
-  process.exit(0);
+  html = html.replace(/<style>[\s\S]*?#cbHeatmap[\s\S]*?<\/style>/, '');
+  // strip previous section + script
+  html = html.replace(/<section id="cbHeatmap"[\s\S]*?<\/section>\s*<script>\s*\(function\(\)\{[\s\S]*?__cbHm[\s\S]*?<\/script>/, '');
+  html = html.replace(/<section id="cbHeatmap"[\s\S]*?<\/section>/, '');
 }
 
 const css = `
-#cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c)}
-#cbHeatmap h2{margin:0 0 .35rem;font-size:1.15rem}
+#cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c);cursor:pointer}
+#cbHeatmap:hover{outline:1px solid rgba(96,165,250,.35)}
+#cbHeatmap h2{margin:0 0 .35rem;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+#cbHeatmap h2 .hm-open{font-size:12px;font-weight:500;color:var(--muted,#9aa6b2);border:1px solid var(--line,#2a3548);border-radius:8px;padding:.15rem .55rem}
 #cbHeatmap .hm-note{font-size:12px;color:var(--muted,#9aa6b2);margin:0 0 .75rem;line-height:1.4}
 #cbHeatmap .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin-bottom:.6rem;flex-wrap:wrap}
 #cbHeatmap .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
 #cbHeatmap .hm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 #cbHeatmap table{border-collapse:collapse;font-size:11px;min-width:640px;width:100%}
 #cbHeatmap th,#cbHeatmap td{padding:4px 3px;text-align:center;border:1px solid rgba(127,140,160,.15)}
-#cbHeatmap th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0}
+#cbHeatmap th{font-weight:600;color:var(--muted,#9aa6b2)}
 #cbHeatmap td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#151c2c);z-index:1}
-#cbHeatmap td.hm-cell{width:18px;min-width:14px;height:22px;cursor:default}
+#cbHeatmap td.hm-cell{width:14px;min-width:10px;height:22px}
 #cbHeatmap .hm-meta{font-size:11px;color:var(--muted,#9aa6b2);margin-top:.55rem}
+#cbHmDlg{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.72)}
+#cbHmDlg.open{display:flex}
+#cbHmDlg .box{background:var(--panel,#101827);border:1px solid var(--line,#2a3548);border-radius:14px;max-width:min(98vw,1400px);max-height:92vh;width:100%;display:flex;flex-direction:column;overflow:hidden}
+#cbHmDlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2a3548)}
+#cbHmDlg .hd h3{margin:0;font-size:1.05rem}
+#cbHmDlg .hd button{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+#cbHmDlg .bd{overflow:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
+#cbHmDlg table{border-collapse:collapse;font-size:10px;width:max-content;min-width:100%}
+#cbHmDlg th,#cbHmDlg td{padding:3px 2px;text-align:center;border:1px solid rgba(127,140,160,.12)}
+#cbHmDlg th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0;background:var(--panel,#101827);z-index:2}
+#cbHmDlg td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#101827);z-index:1}
+#cbHmDlg td.hm-cell{width:11px;min-width:8px;height:20px}
+#cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 8px;flex-wrap:wrap}
+#cbHmDlg .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
 `;
 
 const block = `
-<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap">
-  <h2>Zentralbank-Bilanzen · Heatmap</h2>
-  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung — je stärker die Änderung, desto intensiver die Farbe. Daten werden automatisch aktualisiert.</p>
+<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern – volle Historie">
+  <h2>Zentralbank-Bilanzen · Heatmap <span class="hm-open">Klick = Vollansicht</span></h2>
+  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung. Klick öffnet die <b>volle Historie</b> in einem Bild.</p>
   <div class="hm-legend">
     <span>Schrumpfung</span>
     <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
@@ -35,14 +54,25 @@ const block = `
   <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
   <div class="hm-meta" id="cbHeatmapMeta"></div>
 </section>
+<div id="cbHmDlg" role="dialog" aria-modal="true" aria-label="Heatmap Vollansicht">
+  <div class="box">
+    <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie</h3><button type="button" id="cbHmClose" aria-label="Schließen">×</button></div>
+    <div class="bd">
+      <div class="hm-legend">
+        <span>Schrumpfung</span>
+        <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
+        <span>Ausweitung</span>
+      </div>
+      <div id="cbHmDlgBody">…</div>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
   function colorFor(pct){
     if(pct==null||!Number.isFinite(pct)) return 'rgba(127,140,160,.12)';
-    // map -3% .. +3% onto green→yellow→red (stronger = stronger color)
-    var x = Math.max(-4, Math.min(4, pct)) / 4; // -1..1
+    var x = Math.max(-4, Math.min(4, pct)) / 4;
     if(x < 0){
-      // green intensity
       var g = Math.round(40 + (-x) * 100);
       return 'rgb(' + Math.round(20+(-x)*30) + ',' + g + ',' + Math.round(50+(-x)*20) + ')';
     }
@@ -51,33 +81,17 @@ const block = `
     var gg = Math.round(140 - x * 100);
     return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
   }
-  function paint(){
-    var root = document.getElementById('cbHeatmapTable');
-    var meta = document.getElementById('cbHeatmapMeta');
-    if(!root) return;
-    var hm = (typeof data !== 'undefined' && data && data.heatmap && data.heatmap.cb) || (window.__MW_DATA && window.__MW_DATA.heatmap && window.__MW_DATA.heatmap.cb);
-    // Also accept payload shape where heatmap is top-level after load from data.json
-    if(!hm && typeof histories !== 'undefined' && window.heatmapCb) hm = window.heatmapCb;
-    if(!hm || !hm.rows || !hm.rows.length){
-      // try reading from embedded last fetch via data.json fields on data object
-      try{
-        if(window.__cbHeat){ hm = window.__cbHeat; }
-      }catch(e){}
-    }
-    if(!hm || !hm.rows || !hm.rows.length){
-      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
-      return;
-    }
-    // union of months
-    var monthSet = {};
-    hm.rows.forEach(function(r){ (r.months||[]).forEach(function(m){ monthSet[m.month]=1; }); });
-    var months = Object.keys(monthSet).sort();
-    // show last ~72 months for readability
-    if(months.length > 72) months = months.slice(-72);
+  function getHm(){
+    try{
+      if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb) return data.heatmap.cb;
+    }catch(e){}
+    return window.__cbHeat || null;
+  }
+  function buildTable(hm, months, compact){
     var html = '<table><thead><tr><th></th>';
     months.forEach(function(m){
-      var lab = m.slice(2,7); // YY-MM shorter
-      html += '<th title="'+m+'">'+lab.replace('-','/')+'</th>';
+      var lab = compact ? m.slice(2,7).replace('-','/') : m.slice(0,7);
+      html += '<th title="'+m+'">'+lab+'</th>';
     });
     html += '</tr></thead><tbody>';
     hm.rows.forEach(function(r){
@@ -94,13 +108,46 @@ const block = `
       html += '</tr>';
     });
     html += '</tbody></table>';
-    root.innerHTML = html;
+    return html;
+  }
+  function allMonths(hm){
+    var monthSet = {};
+    hm.rows.forEach(function(r){ (r.months||[]).forEach(function(m){ monthSet[m.month]=1; }); });
+    return Object.keys(monthSet).sort();
+  }
+  function paint(){
+    var root = document.getElementById('cbHeatmapTable');
+    var meta = document.getElementById('cbHeatmapMeta');
+    if(!root) return;
+    var hm = getHm();
+    if(!hm || !hm.rows || !hm.rows.length){
+      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
+      return;
+    }
+    var months = allMonths(hm);
+    // preview: last 96 months (~8y) on page; full in dialog
+    var preview = months.length > 96 ? months.slice(-96) : months;
+    root.innerHTML = buildTable(hm, preview, true);
     if(meta){
-      meta.textContent = (hm.note||'') + (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '');
+      meta.textContent = (hm.note||'') + ' · ' + months.length + ' Monate gesamt' +
+        (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '') +
+        ' · Klick = Vollansicht';
     }
   }
+  function openDlg(){
+    var hm = getHm();
+    if(!hm || !hm.rows) return;
+    var months = allMonths(hm);
+    var body = document.getElementById('cbHmDlgBody');
+    if(body) body.innerHTML = buildTable(hm, months, false);
+    var dlg = document.getElementById('cbHmDlg');
+    if(dlg){ dlg.classList.add('open'); document.body.style.overflow='hidden'; }
+  }
+  function closeDlg(){
+    var dlg = document.getElementById('cbHmDlg');
+    if(dlg){ dlg.classList.remove('open'); document.body.style.overflow=''; }
+  }
   function boot(){
-    // Prefer data.heatmap from in-page data object after MacroWatch loads data.json
     function pull(){
       try{
         if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb){
@@ -111,7 +158,6 @@ const block = `
       return false;
     }
     if(pull()) return;
-    // fetch data.json directly so heatmap works even if main data shape differs
     fetch('data.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       if(j && j.heatmap && j.heatmap.cb){
         try{ if(typeof data === 'object' && data) data.heatmap = j.heatmap; }catch(e){}
@@ -120,15 +166,36 @@ const block = `
       } else paint();
     }).catch(function(){ paint(); });
   }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); });
-  else setTimeout(boot, 200);
+  function bind(){
+    var sec = document.getElementById('cbHeatmap');
+    if(sec && !sec.__hmBound){
+      sec.__hmBound = true;
+      sec.addEventListener('click', function(e){
+        if(e.target && e.target.closest && e.target.closest('a')) return;
+        openDlg();
+      });
+    }
+    var clo = document.getElementById('cbHmClose');
+    if(clo && !clo.__hmBound){
+      clo.__hmBound = true;
+      clo.addEventListener('click', function(e){ e.stopPropagation(); closeDlg(); });
+    }
+    var dlg = document.getElementById('cbHmDlg');
+    if(dlg && !dlg.__hmBound){
+      dlg.__hmBound = true;
+      dlg.addEventListener('click', function(e){ if(e.target === dlg) closeDlg(); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDlg(); });
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); setTimeout(bind, 250); });
+  else { setTimeout(boot, 200); setTimeout(bind, 250); }
   setTimeout(boot, 1500);
   setTimeout(boot, 4000);
-  // re-paint after main render
+  setTimeout(bind, 500);
   try{
     if(typeof render === 'function' && !render.__cbHm){
       var o = render;
-      render = function(){ var r=o.apply(this,arguments); setTimeout(boot, 50); return r; };
+      render = function(){ var r=o.apply(this,arguments); setTimeout(boot, 50); setTimeout(bind, 80); return r; };
       render.__cbHm = true;
     }
   }catch(e){}
@@ -149,4 +216,4 @@ if (html.includes('</body>')) {
 }
 
 fs.writeFileSync('index.html', html);
-console.log('cb heatmap injected');
+console.log('cb heatmap injected (full history + enlarge)');
