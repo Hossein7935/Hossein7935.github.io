@@ -92,8 +92,8 @@ try {
   let historicalRedemptions = [];
   let historyAsOf = recordDate;
   try {
-    const historyFields = 'record_date,security_type_desc,current_month_redeemed_amt,security_class1_desc,security_class2_desc';
-    const historyFilter = 'record_date:gte:2001-01-31,record_date:lte:' + recordDate;
+    const historyFields = 'record_date,security_type_desc,current_month_redeemed_amt';
+    const historyFilter = 'record_date:gte:2001-01-31,record_date:lte:' + recordDate + ',security_type_desc:eq:Marketable';
     const historyBase = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3' + '?fields=' + encodeURIComponent(historyFields) +
       '&filter=' + encodeURIComponent(historyFilter) + '&sort=record_date&page%5Bsize%5D=10000';
     const firstHistoryPage = await api(historyBase + '&page%5Bnumber%5D=1');
@@ -105,7 +105,6 @@ try {
       for (const row of resultPage.data) {
         if (!row.record_date || !/^\d{4}-\d{2}-\d{2}$/.test(row.record_date)) continue;
         if (!/marketable/i.test(String(row.security_type_desc || ''))) continue;
-        if (/total/i.test(String(row.security_class1_desc || '') + ' ' + String(row.security_class2_desc || ''))) continue;
         const amount = parseNum(row.current_month_redeemed_amt) / 1000;
         if (amount <= 0) continue;
         const monthKey = row.record_date.slice(0,7);
