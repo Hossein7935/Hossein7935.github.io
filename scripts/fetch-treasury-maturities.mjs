@@ -103,7 +103,7 @@ try {
     for (let page=1; page<=pageCount; page++) {
       const resultPage = page===1 ? firstHistoryPage : await api(historyBase + '&page%5Bnumber%5D=' + page);
       for (const row of resultPage.data) {
-        if (!row.record_date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.record_date)) continue;
+        if (!row.record_date || !/^\d{4}-\d{2}-\d{2}$/.test(row.record_date)) continue;
         if (/total/i.test(String(row.security_class1_desc || '') + ' ' + String(row.security_class2_desc || ''))) continue;
         const amount = parseNum(row.current_month_redeemed_amt) / 1000;
         if (amount <= 0) continue;
