@@ -22,8 +22,8 @@ const parseNum = v => {
   // Fiscal Data may serialize currency fields as strings such as "$48,923".
   // Strip currency symbols and grouping separators before numeric conversion.
   const raw = String(v).trim();
-  const negative = /^\\(.*\\)$/.test(raw);
-  const cleaned = raw.replace(/[$,\\s]/g, '').replace(/^\\((.*)\\)$/, '$1');
+  const negative = /^\(.*\)$/.test(raw);
+  const cleaned = raw.replace(/[$,\s]/g, '').replace(/^\((.*)\)$/, '$1');
   const n = Number(cleaned);
   return Number.isFinite(n) ? (negative ? -n : n) : 0;
 };
@@ -115,8 +115,8 @@ try {
     const latestBySecurity = new Map();
     for (const page of pages) for (const row of page.data) {
       if (!row.record_date || !row.maturity_date ||
-          !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.record_date) ||
-          !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.maturity_date) ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(row.record_date) ||
+          !/^\d{4}-\d{2}-\d{2}$/.test(row.maturity_date) ||
           row.record_date >= row.maturity_date ||
           row.maturity_date < '2001-01-01' || row.maturity_date > recordDate) continue;
       const desc = String(row.security_class1_desc || '') + ' ' + String(row.security_class2_desc || '');
