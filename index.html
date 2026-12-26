@@ -1649,6 +1649,9 @@ function paintSofRFwd(){
 }
 bindUsaPages();
 
+// Preserve the order in which the two yield series are selected.
+let _yieldDiffOrder = [];
+
 const YIELD7_KEYS=[
   {key:'us3m',label:'US 3M'},
   {key:'us2y',label:'US 2Y'},
@@ -1907,10 +1910,12 @@ function paintYield7Diff(){
   const [k1,k2]=_yieldDiffOrder;
   const a1=histories['USA-'+k1]||[];
   const a2=histories['USA-'+k2]||[];
-  const map2v=new Map(a2.map(p=>[String(p.period),Number(p.value)]));
+  // Match observations by calendar date, even if one source includes a time suffix.
+  const normPeriod=p=>String(p.period||'').slice(0,10);
+  const map2v=new Map(a2.map(p=>[normPeriod(p),Number(p.value)]));
   const pts=[];
   for(const p of a1){
-    const v2=map2v.get(String(p.period));
+    const v2=map2v.get(normPeriod(p));
     if(v2==null||!Number.isFinite(Number(p.value))||!Number.isFinite(v2))continue;
     pts.push({period:String(p.period),value:Math.round((Number(p.value)-v2)*10000)/10000});
   }
