@@ -5,12 +5,13 @@ const fn = "function paintTreasuryMaturities(){\n  const faceA=document.querySel
 
 if (!html.includes('function paintTreasuryMaturities')) {
   const bindAt=html.indexOf('function bindUsaPages');
-  if (bindAt < 0) throw new Error('bindUsaPages not found in index.html');
-  const scriptEnd=html.indexOf('</script>', bindAt);
-  if (scriptEnd < 0) throw new Error('inline script end not found');
+  if (bindAt === -1) { throw new Error('bindUsaPages not found in index.html'); }
+  const scriptEnd = html.indexOf('</script>', bindAt);
+  if (scriptEnd === -1) { throw new Error('inline script end not found'); }
   html=html.slice(0,scriptEnd)+'\n;'+fn+'\n'+html.slice(scriptEnd);
 }
 html=html.replace(/if\(page===0\)\{([^}]*)\}/, (m,inside)=>inside.includes('paintTreasuryMaturities')?m:"if(page===0){"+inside+"typeof paintTreasuryMaturities==='function'&&paintTreasuryMaturities();}");
+html=html.replace(/if\(page===0\)\{([^}]*)\}/, (m,inside)=>inside.includes('paintTreasuryMaturities')?m:m);
 html=html.replace(/const ALL_KEYS=\[([^\]]+)\]/, (m,inside)=>inside.includes("'treasuryMaturities'")?m:"const ALL_KEYS=["+inside+",'treasuryMaturities']");
 fs.writeFileSync('index.html',html);
 console.log('Treasury maturity wall UI injected:',html.includes('function paintTreasuryMaturities'),html.includes("'treasuryMaturities'"));
