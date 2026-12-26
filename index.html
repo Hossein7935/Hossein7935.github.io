@@ -1670,6 +1670,9 @@ function paintSofRFwd(){
 }
 bindUsaPages();
 
+// Preserve the order in which the two yield series are selected.
+let _yieldDiffOrder = [];
+
 const YIELD7_KEYS=[
   {key:'us3m',label:'US 3M'},
   {key:'us2y',label:'US 2Y'},
