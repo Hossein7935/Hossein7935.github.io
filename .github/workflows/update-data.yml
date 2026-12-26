@@ -155,6 +155,8 @@ jobs:
 
       - name: CB Bilanz-Heatmap (Übersicht unten)
         run: node scripts/inject-cb-heatmap.mjs || true
+      - name: Heatmap Farben Grün=Ausweitung Rot=Schrumpfung
+        run: node scripts/fix-heatmap-colors.mjs || true
       - name: FINAL JS dedupe + parse check (must pass)
         run: node scripts/fix-js-syntax.mjs
 
