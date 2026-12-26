@@ -9,7 +9,6 @@ if (!html.includes('function paintTreasuryMaturities')) {
   const scriptEnd=html.indexOf('</script>', bindAt);
   if (scriptEnd < 0) throw new Error('inline script end not found');
   html=html.slice(0,scriptEnd)+'\n;'+fn+'\n'+html.slice(scriptEnd);
-  else throw new Error('bindUsaPages not found in index.html');
 }
 html=html.replace(/if\(page===0\)\{([^}]*)\}/, (m,inside)=>inside.includes('paintTreasuryMaturities')?m:"if(page===0){"+inside+"typeof paintTreasuryMaturities==='function'&&paintTreasuryMaturities();}");
 html=html.replace(/const ALL_KEYS=\[([^\]]+)\]/, (m,inside)=>inside.includes("'treasuryMaturities'")?m:"const ALL_KEYS=["+inside+",'treasuryMaturities']");
