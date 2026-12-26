@@ -1,7 +1,7 @@
 import fs from 'fs';
 import { execSync } from 'child_process';
 
-/** Inject CB heatmap + fix nav icon size. Never wipe main <style>. */
+/** Inject CB heatmap. Enlarge uses native <dialog>.showModal() (same as chartDlg). */
 let html = fs.readFileSync('index.html', 'utf8');
 
 function ensureMainCss(h) {
@@ -38,18 +38,17 @@ function ensureMainCss(h) {
 
 html = ensureMainCss(html);
 
-// Remove ONLY previous heatmap inject artifacts
+// Remove previous heatmap artifacts only
 html = html.replace(/<style id="cbHeatmapCss">[\s\S]*?<\/style>/g, '');
 html = html.replace(/<section id="cbHeatmap"[\s\S]*?<\/section>/g, '');
-// dialog may contain nested divs – remove by id block until following section/script marker
-html = html.replace(/<div id="cbHmDlg"[\s\S]*?<\/div>\s*(?=<(?:script|section|\/body))/g, '');
+html = html.replace(/<div id="cbHmDlg"[\s\S]*?<\/div>\s*(?=<(?:script|section|\/body|dialog))/g, '');
+html = html.replace(/<dialog id="cbHmDlg"[\s\S]*?<\/dialog>/g, '');
 html = html.replace(
   /<script>\s*\(function\(\)\{[\s\S]*?render\.__cbHm[\s\S]*?<\/script>/g,
   ''
 );
 
 const css = `<style id="cbHeatmapCss">
-/* Nav icons + title – keep compact (were huge without size rules) */
 .mw-top h1, header h1{font-size:1.35rem!important;line-height:1.2;margin:0}
 .mw-nav svg, header .mw-nav svg, .mw-top .mw-nav svg{width:17px!important;height:17px!important;max-width:17px!important;max-height:17px!important;flex-shrink:0}
 .mw-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted,#aab7cc);font:600 14px system-ui,sans-serif}
@@ -72,21 +71,32 @@ const css = `<style id="cbHeatmapCss">
 #cbHeatmap td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#151c2c);z-index:1}
 #cbHeatmap td.hm-cell{width:14px;min-width:10px;height:22px}
 #cbHeatmap .hm-meta{font-size:11px;color:var(--muted,#9aa6b2);margin-top:.55rem}
-#cbHmDlg{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.78)}
-#cbHmDlg.open{display:flex!important}
-#cbHmDlg .box{background:var(--panel,#101827);border:1px solid var(--line,#2a3548);border-radius:14px;max-width:min(98vw,1400px);max-height:92vh;width:100%;display:flex;flex-direction:column;overflow:hidden;color:var(--text,#edf3ff)}
-#cbHmDlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2a3548);flex-shrink:0}
-#cbHmDlg .hd h3{margin:0;font-size:1.05rem}
-#cbHmDlg .hd button{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
-#cbHmDlg .bd{overflow:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch;flex:1;min-height:200px}
-#cbHmDlg table{border-collapse:collapse;font-size:10px;width:max-content;min-width:100%}
-#cbHmDlg th,#cbHmDlg td{padding:3px 2px;text-align:center;border:1px solid rgba(127,140,160,.12)}
-#cbHmDlg th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0;background:var(--panel,#101827);z-index:2}
-#cbHmDlg td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#101827);z-index:1}
-#cbHmDlg td.hm-cell{width:11px;min-width:8px;height:20px}
-#cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 8px;flex-wrap:wrap}
-#cbHmDlg .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
-#cbHmDlg .hm-empty{padding:2rem;color:var(--muted,#9aa6b2)}
+
+/* Native dialog – same approach as chartDlg */
+dialog#cbHmDlg{
+  border:1px solid var(--line,#2a3548);
+  border-radius:14px;
+  padding:0;
+  width:min(96vw,1200px);
+  max-width:96vw;
+  max-height:92vh;
+  background:var(--panel,#101827);
+  color:var(--text,#edf3ff);
+  box-shadow:0 20px 60px rgba(0,0,0,.55);
+}
+dialog#cbHmDlg::backdrop{background:rgba(0,0,0,.72)}
+dialog#cbHmDlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2a3548)}
+dialog#cbHmDlg .hd h3{margin:0;font-size:1.05rem}
+dialog#cbHmDlg .hd button,#cbHmClose{border:1px solid var(--line,#2a3548);background:var(--control,#202c40);color:inherit;font:inherit;border-radius:8px;padding:6px 12px;cursor:pointer}
+dialog#cbHmDlg .bd{overflow:auto;padding:10px 12px 16px;max-height:calc(92vh - 70px);-webkit-overflow-scrolling:touch}
+dialog#cbHmDlg table{border-collapse:collapse;font-size:10px;width:max-content;min-width:100%}
+dialog#cbHmDlg th,dialog#cbHmDlg td{padding:3px 2px;text-align:center;border:1px solid rgba(127,140,160,.12)}
+dialog#cbHmDlg th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0;background:var(--panel,#101827);z-index:2}
+dialog#cbHmDlg td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#101827);z-index:1}
+dialog#cbHmDlg td.hm-cell{width:11px;min-width:8px;height:20px}
+dialog#cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 8px;flex-wrap:wrap}
+dialog#cbHmDlg .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+dialog#cbHmDlg .hm-empty{padding:1.5rem;color:var(--muted,#9aa6b2)}
 </style>`;
 
 const block = `
@@ -101,19 +111,17 @@ const block = `
   <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
   <div class="hm-meta" id="cbHeatmapMeta"></div>
 </section>
-<div id="cbHmDlg" role="dialog" aria-modal="true" aria-label="Heatmap Vollansicht">
-  <div class="box">
-    <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie</h3><button type="button" id="cbHmClose" aria-label="Schließen">×</button></div>
-    <div class="bd">
-      <div class="hm-legend">
-        <span>Schrumpfung</span>
-        <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
-        <span>Ausweitung</span>
-      </div>
-      <div id="cbHmDlgBody" class="hm-empty">Lade …</div>
+<dialog id="cbHmDlg" aria-label="Heatmap Vollansicht">
+  <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie</h3><button type="button" id="cbHmClose">Schließen</button></div>
+  <div class="bd">
+    <div class="hm-legend">
+      <span>Schrumpfung</span>
+      <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
+      <span>Ausweitung</span>
     </div>
+    <div id="cbHmDlgBody" class="hm-empty">Lade …</div>
   </div>
-</div>
+</dialog>
 <script>
 (function(){
   function colorFor(pct){
@@ -129,11 +137,11 @@ const block = `
     return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
   }
   function getHm(){
+    if(window.__cbHeat && window.__cbHeat.rows && window.__cbHeat.rows.length) return window.__cbHeat;
     try{
       if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb) return data.heatmap.cb;
     }catch(e){}
-    if(window.__cbHeat) return window.__cbHeat;
-    return null;
+    return window.__cbHeat || null;
   }
   function esc(s){
     return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -188,36 +196,53 @@ const block = `
         ' · Klick = Vollansicht';
     }
   }
-  function openDlg(){
-    var hm = getHm();
+  function fillDlg(){
     var body = document.getElementById('cbHmDlgBody');
-    var dlg = document.getElementById('cbHmDlg');
-    if(!dlg) return;
+    if(!body) return;
+    var hm = getHm();
     if(!hm || !hm.rows || !hm.rows.length){
-      if(body) body.innerHTML = '<p class="hm-empty">Daten werden geladen …</p>';
-      dlg.classList.add('open');
-      document.body.style.overflow='hidden';
-      loadHm(function(){
-        hm = getHm();
-        if(body){
-          if(!hm || !hm.rows){ body.innerHTML = '<p class="hm-empty">Keine Daten verfügbar.</p>'; return; }
-          body.innerHTML = buildTable(hm, allMonths(hm), false);
-        }
-      });
+      body.innerHTML = '<p class="hm-empty">Keine Daten verfügbar.</p>';
       return;
     }
-    if(body) body.innerHTML = buildTable(hm, allMonths(hm), false);
-    dlg.classList.add('open');
-    document.body.style.overflow='hidden';
+    body.innerHTML = buildTable(hm, allMonths(hm), false);
+  }
+  function openDlg(){
+    var dlg = document.getElementById('cbHmDlg');
+    if(!dlg) return;
+    function show(){
+      fillDlg();
+      try{
+        if(typeof dlg.showModal === 'function') dlg.showModal();
+        else { dlg.setAttribute('open',''); }
+      }catch(e){
+        try{ dlg.setAttribute('open',''); }catch(e2){}
+      }
+    }
+    if(getHm() && getHm().rows && getHm().rows.length){
+      show();
+      return;
+    }
+    var body = document.getElementById('cbHmDlgBody');
+    if(body) body.innerHTML = '<p class="hm-empty">Daten werden geladen …</p>';
+    try{
+      if(typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open','');
+    }catch(e){}
+    loadHm(function(){ fillDlg(); });
   }
   function closeDlg(){
     var dlg = document.getElementById('cbHmDlg');
-    if(dlg){ dlg.classList.remove('open'); document.body.style.overflow=''; }
+    if(!dlg) return;
+    try{
+      if(typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    }catch(e){
+      try{ dlg.removeAttribute('open'); }catch(e2){}
+    }
   }
   function loadHm(cb){
-    fetch('data.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    fetch('./data.json?hm='+Date.now(), {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       if(j && j.heatmap && j.heatmap.cb){
-        try{ if(typeof data === 'object' && data) data.heatmap = j.heatmap; }catch(e){}
         window.__cbHeat = j.heatmap.cb;
         paint();
       }
@@ -235,26 +260,34 @@ const block = `
       sec.addEventListener('click', function(e){
         if(e.target && e.target.closest && e.target.closest('a,button')) return;
         e.preventDefault();
+        e.stopPropagation();
         openDlg();
       });
     }
     var clo = document.getElementById('cbHmClose');
     if(clo && !clo.__hmBound){
       clo.__hmBound = true;
-      clo.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); closeDlg(); });
+      clo.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        closeDlg();
+      });
     }
     var dlg = document.getElementById('cbHmDlg');
     if(dlg && !dlg.__hmBound){
       dlg.__hmBound = true;
-      dlg.addEventListener('click', function(e){ if(e.target === dlg) closeDlg(); });
-      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDlg(); });
+      dlg.addEventListener('click', function(e){
+        // click on backdrop closes native dialog in some browsers via cancel; also handle direct
+        if(e.target === dlg) closeDlg();
+      });
+      dlg.addEventListener('cancel', function(e){ /* Esc */ });
     }
   }
   function start(){ boot(); bind(); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 100); });
   else setTimeout(start, 100);
-  setTimeout(start, 1200);
-  setTimeout(start, 3000);
+  setTimeout(start, 800);
+  setTimeout(start, 2500);
   try{
     if(typeof render === 'function' && !render.__cbHm){
       var o = render;
@@ -279,4 +312,4 @@ if (html.includes('</body>')) {
 }
 
 fs.writeFileSync('index.html', html);
-console.log('cb heatmap injected (logo fix + enlarge + safe CSS)');
+console.log('cb heatmap injected (native dialog showModal)');
