@@ -2,17 +2,17 @@ import fs from 'node:fs';
 
 /**
  * Central-bank total-assets history for overview heatmap.
- * Full available FRED history (Fed from 2002, ECB 1999, BoJ 1998).
+ * Fed/ECB/BoJ: FRED full history. BoE: BoE Weekly Report (Wednesdays).
  */
 
 const payload = JSON.parse(fs.readFileSync('data.json', 'utf8'));
 const errors = [];
 
 const SERIES = [
-  { id: 'fed', fred: 'WALCL', name: 'Fed (USA)', unit: 'Mio USD', freq: 'W' },
-  { id: 'ecb', fred: 'ECBASSETSW', name: 'EZB (Euro)', unit: 'Mio EUR', freq: 'W' },
-  { id: 'boj', fred: 'JPNASSETS', name: 'BoJ (Japan)', unit: '100 Mio JPY', freq: 'M' },
-  { id: 'boe', fred: null, name: 'BoE (UK)', unit: 'Mio GBP', freq: 'W' }
+  { id: 'fed', fred: 'WALCL', name: 'Fed (USA)', unit: 'Mio USD' },
+  { id: 'ecb', fred: 'ECBASSETSW', name: 'EZB (Euro)', unit: 'Mio EUR' },
+  { id: 'boj', fred: 'JPNASSETS', name: 'BoJ (Japan)', unit: '100 Mio JPY' },
+  { id: 'boe', fred: null, name: 'BoE (UK)', unit: 'Mio GBP' }
 ];
 
 async function fredCsv(seriesId, cosd = '1998-01-01') {
@@ -60,58 +60,83 @@ function withPct(monthly) {
   return out;
 }
 
+function wednesdaysBack(years = 8) {
+  const out = [];
+  const now = new Date();
+  // start from most recent Wednesday
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  while (d.getUTCDay() !== 3) d.setUTCDate(d.getUTCDate() - 1);
+  const months = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+  const limit = years * 52;
+  for (let i = 0; i < limit; i++) {
+    const y = d.getUTCFullYear();
+    const mon = months[d.getUTCMonth()];
+    const day = d.getUTCDate();
+    const iso = d.toISOString().slice(0, 10);
+    out.push({ slug: `${day}-${mon}-${y}`, year: String(y), iso });
+    d.setUTCDate(d.getUTCDate() - 7);
+  }
+  return out;
+}
+
+function parseBoeTotal(html) {
+  // Sum of major sterling balance-sheet items (proxy for total assets size)
+  const labels = [
+    /Loan to Asset Purchase Facility/i,
+    /Reserves balances/i,
+    /Notes in circulation/i,
+    /Indexed long-term repo/i,
+    /Short-term repo/i,
+    /Term Funding Scheme/i
+  ];
+  const nums = [];
+  for (const rx of labels) {
+    const m = html.match(new RegExp(rx.source + '[\\s\\S]{0,180}?([0-9]{1,3}(?:,[0-9]{3})+)', 'i'));
+    if (m) nums.push(Number(m[1].replace(/,/g, '')));
+  }
+  if (nums.length < 2) return null;
+  return nums.reduce((a, b) => a + b, 0);
+}
+
 async function fetchBoeWeekly() {
   const prev = payload.heatmap?.cb?.rows?.find((r) => r.id === 'boe')?.months || [];
   const byMonth = new Map(prev.map((m) => [m.month, m]));
 
-  const now = new Date();
-  const attempts = [];
-  for (let back = 0; back < 80; back++) {
-    const d = new Date(now.getTime() - back * 7 * 86400000);
-    const y = d.getUTCFullYear();
-    const months = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-    const mon = months[d.getUTCMonth()];
-    const day = d.getUTCDate();
-    attempts.push(`${day}-${mon}-${y}`);
-  }
-
+  const dates = wednesdaysBack(10);
   let got = 0;
-  for (const slug of attempts.slice(0, 24)) {
+  let tries = 0;
+  for (const { slug, year, iso } of dates) {
+    if (got >= 120) break; // enough months for heatmap
+    tries++;
+    if (tries > 200) break;
+    // skip if we already have this month and value
+    const month = iso.slice(0, 7);
+    if (byMonth.has(month) && byMonth.get(month).value) {
+      // still count as coverage; don't re-fetch every week of same month
+      continue;
+    }
     try {
-      const parts = slug.split('-');
-      const year = parts[parts.length - 1];
-      const url2 = `https://www.bankofengland.co.uk/weekly-report/${year}/${slug}`;
-      const r = await fetch(url2, {
+      const url = `https://www.bankofengland.co.uk/weekly-report/${year}/${slug}`;
+      const r = await fetch(url, {
         headers: { 'User-Agent': 'MacroWatch/1.9 (+https://hossein7935.github.io/)' },
         signal: AbortSignal.timeout(12000),
         cache: 'no-store'
       });
       if (!r.ok) continue;
       const html = await r.text();
-      const nums = [];
-      const re = /Loan to Asset Purchase Facility[\s\S]{0,120}?([0-9]{1,3}(?:,[0-9]{3})+)/i;
-      const re2 = /Reserves balances[\s\S]{0,80}?([0-9]{1,3}(?:,[0-9]{3})+)/i;
-      const re3 = /Notes in circulation[\s\S]{0,80}?([0-9]{1,3}(?:,[0-9]{3})+)/i;
-      for (const rx of [re, re2, re3]) {
-        const m = html.match(rx);
-        if (m) nums.push(Number(m[1].replace(/,/g, '')));
-      }
-      if (nums.length < 2) continue;
-      const total = nums.reduce((a, b) => a + b, 0);
-      const months = { january:0,february:1,march:2,april:3,may:4,june:5,july:6,august:7,september:8,october:9,november:10,december:11 };
-      const [dd, mon, yyyy] = slug.split('-');
-      const iso = `${yyyy}-${String(months[mon] + 1).padStart(2, '0')}-${String(Number(dd)).padStart(2, '0')}`;
-      const month = iso.slice(0, 7);
+      if (!/Asset Purchase|Reserves balances/i.test(html)) continue;
+      const total = parseBoeTotal(html);
+      if (!total || total < 1000) continue;
       byMonth.set(month, { month, period: iso, value: total });
       got++;
-      if (got >= 8) break;
+      if (got % 10 === 0) console.log('boe months', got, month);
     } catch {
-      /* try next */
+      /* next */
     }
   }
 
   const monthly = [...byMonth.values()].sort((a, b) => a.month.localeCompare(b.month));
-  if (monthly.length < 3) throw new Error(`BoE only ${monthly.length} months`);
+  if (monthly.length < 3) throw new Error(`BoE only ${monthly.length} months (tries=${tries})`);
   return withPct(monthly);
 }
 
@@ -126,7 +151,6 @@ for (const s of SERIES) {
     } else {
       months = await fetchBoeWeekly();
     }
-    // Keep full available history (no 2018 cut)
     const last = months.at(-1);
     rows.push({
       id: s.id,
@@ -136,7 +160,7 @@ for (const s of SERIES) {
       last: last ? { period: last.period, value: last.value, pct: last.pct } : null,
       months
     });
-    console.log(s.id, months.length, 'months', months[0]?.month, '→', last?.month, 'last pct', last?.pct);
+    console.log(s.id, months.length, 'months', months[0]?.month, '→', last?.month);
   } catch (e) {
     errors.push(`${s.id}: ${e.message}`);
     console.error(s.id, e.message);
@@ -146,7 +170,7 @@ for (const s of SERIES) {
 payload.heatmap = payload.heatmap || {};
 payload.heatmap.cb = {
   updatedAt: new Date().toISOString(),
-  note: 'Farbe = monatl. %-Änderung der Zentralbank-Bilanz (rot = Ausweitung, grün = Schrumpfung). Vollständige verfügbare Historie.',
+  note: 'Farbe = monatl. %-Änderung der Zentralbank-Bilanz (rot = Ausweitung, grün = Schrumpfung). BoE = Summe wichtiger Wochenreport-Positionen.',
   rows
 };
 payload.updatedAt = new Date().toISOString();

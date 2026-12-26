@@ -1,12 +1,9 @@
 import fs from 'fs';
 import { execSync } from 'child_process';
 
-/** Inject CB balance-sheet heatmap at bottom of overview + enlarge on click.
- *  CRITICAL: never delete the main <style> block (only own #cbHeatmapCss).
- */
+/** Inject CB heatmap + fix nav icon size. Never wipe main <style>. */
 let html = fs.readFileSync('index.html', 'utf8');
 
-// If main theme CSS was wiped by an earlier bad inject, restore from known-good base CSS
 function ensureMainCss(h) {
   const styleMatch = h.match(/<style[^>]*>([\s\S]*?)<\/style>/);
   const hasRoot = styleMatch && styleMatch[1].includes(':root');
@@ -32,7 +29,6 @@ function ensureMainCss(h) {
   const baseStyle = base.match(/<style[^>]*>([\s\S]*?)<\/style>/);
   if (!baseStyle) return h;
   if (styleMatch) {
-    // Replace broken first style content with good :root CSS, keep any later tags
     h = h.replace(/<style[^>]*>[\s\S]*?<\/style>/, '<style>' + baseStyle[1] + '</style>');
   } else if (h.includes('</head>')) {
     h = h.replace('</head>', '<style>' + baseStyle[1] + '</style></head>');
@@ -42,17 +38,26 @@ function ensureMainCss(h) {
 
 html = ensureMainCss(html);
 
-// Remove ONLY previous heatmap inject artifacts (not the main stylesheet)
+// Remove ONLY previous heatmap inject artifacts
 html = html.replace(/<style id="cbHeatmapCss">[\s\S]*?<\/style>/g, '');
 html = html.replace(/<section id="cbHeatmap"[\s\S]*?<\/section>/g, '');
-html = html.replace(/<div id="cbHmDlg"[\s\S]*?<\/div>\s*(?=<script>)/g, '');
-// Remove previous heatmap IIFE script (marker __cbHm)
+// dialog may contain nested divs – remove by id block until following section/script marker
+html = html.replace(/<div id="cbHmDlg"[\s\S]*?<\/div>\s*(?=<(?:script|section|\/body))/g, '');
 html = html.replace(
   /<script>\s*\(function\(\)\{[\s\S]*?render\.__cbHm[\s\S]*?<\/script>/g,
   ''
 );
 
 const css = `<style id="cbHeatmapCss">
+/* Nav icons + title – keep compact (were huge without size rules) */
+.mw-top h1, header h1{font-size:1.35rem!important;line-height:1.2;margin:0}
+.mw-nav svg, header .mw-nav svg, .mw-top .mw-nav svg{width:17px!important;height:17px!important;max-width:17px!important;max-height:17px!important;flex-shrink:0}
+.mw-nav a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted,#aab7cc);font:600 14px system-ui,sans-serif}
+.mw-nav a[aria-current]{color:var(--accent,#74d4c4)}
+.mw-top{display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+.brand{font:700 1.35rem system-ui,sans-serif;text-decoration:none;color:var(--text,#edf3ff)}
+.brand span{color:var(--accent,#74d4c4)}
+
 #cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c);cursor:pointer}
 #cbHeatmap:hover{outline:1px solid rgba(96,165,250,.35)}
 #cbHeatmap h2{margin:0 0 .35rem;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
@@ -67,13 +72,13 @@ const css = `<style id="cbHeatmapCss">
 #cbHeatmap td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#151c2c);z-index:1}
 #cbHeatmap td.hm-cell{width:14px;min-width:10px;height:22px}
 #cbHeatmap .hm-meta{font-size:11px;color:var(--muted,#9aa6b2);margin-top:.55rem}
-#cbHmDlg{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.72)}
-#cbHmDlg.open{display:flex}
-#cbHmDlg .box{background:var(--panel,#101827);border:1px solid var(--line,#2a3548);border-radius:14px;max-width:min(98vw,1400px);max-height:92vh;width:100%;display:flex;flex-direction:column;overflow:hidden}
-#cbHmDlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2a3548)}
+#cbHmDlg{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.78)}
+#cbHmDlg.open{display:flex!important}
+#cbHmDlg .box{background:var(--panel,#101827);border:1px solid var(--line,#2a3548);border-radius:14px;max-width:min(98vw,1400px);max-height:92vh;width:100%;display:flex;flex-direction:column;overflow:hidden;color:var(--text,#edf3ff)}
+#cbHmDlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2a3548);flex-shrink:0}
 #cbHmDlg .hd h3{margin:0;font-size:1.05rem}
 #cbHmDlg .hd button{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
-#cbHmDlg .bd{overflow:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
+#cbHmDlg .bd{overflow:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch;flex:1;min-height:200px}
 #cbHmDlg table{border-collapse:collapse;font-size:10px;width:max-content;min-width:100%}
 #cbHmDlg th,#cbHmDlg td{padding:3px 2px;text-align:center;border:1px solid rgba(127,140,160,.12)}
 #cbHmDlg th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0;background:var(--panel,#101827);z-index:2}
@@ -81,10 +86,11 @@ const css = `<style id="cbHeatmapCss">
 #cbHmDlg td.hm-cell{width:11px;min-width:8px;height:20px}
 #cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 8px;flex-wrap:wrap}
 #cbHmDlg .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+#cbHmDlg .hm-empty{padding:2rem;color:var(--muted,#9aa6b2)}
 </style>`;
 
 const block = `
-<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern – volle Historie">
+<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern">
   <h2>Zentralbank-Bilanzen · Heatmap <span class="hm-open">Klick = Vollansicht</span></h2>
   <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung. Klick öffnet die <b>volle Historie</b>.</p>
   <div class="hm-legend">
@@ -104,7 +110,7 @@ const block = `
         <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
         <span>Ausweitung</span>
       </div>
-      <div id="cbHmDlgBody">…</div>
+      <div id="cbHmDlgBody" class="hm-empty">Lade …</div>
     </div>
   </div>
 </div>
@@ -126,25 +132,32 @@ const block = `
     try{
       if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb) return data.heatmap.cb;
     }catch(e){}
-    return window.__cbHeat || null;
+    if(window.__cbHeat) return window.__cbHeat;
+    return null;
+  }
+  function esc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   }
   function buildTable(hm, months, compact){
+    if(!hm || !hm.rows || !months || !months.length){
+      return '<p class="hm-empty">Keine Heatmap-Daten geladen.</p>';
+    }
     var html = '<table><thead><tr><th></th>';
     months.forEach(function(m){
-      var lab = compact ? m.slice(2,7).replace('-','/') : m.slice(0,7);
-      html += '<th title="'+m+'">'+lab+'</th>';
+      var lab = compact ? m.slice(2,7).replace('-','/') : m;
+      html += '<th title="'+esc(m)+'">'+esc(lab)+'</th>';
     });
     html += '</tr></thead><tbody>';
     hm.rows.forEach(function(r){
       var map = {};
       (r.months||[]).forEach(function(m){ map[m.month]=m; });
-      html += '<tr><td class="hm-lab">'+r.name+'</td>';
+      html += '<tr><td class="hm-lab">'+esc(r.name)+'</td>';
       months.forEach(function(m){
         var cell = map[m];
         var pct = cell && cell.pct;
-        var title = r.name+' · '+m+(pct!=null ? (' · '+pct.toFixed(2)+' %') : ' · k.A.');
-        if(cell && cell.value!=null) title += ' · Stand '+Number(cell.value).toLocaleString('de-DE');
-        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+title.replace(/\"/g,'')+'"></td>';
+        var title = r.name+' · '+m+(pct!=null ? (' · '+Number(pct).toFixed(2)+' %') : ' · k.A.');
+        if(cell && cell.value!=null) title += ' · '+Math.round(Number(cell.value)).toLocaleString('de-DE');
+        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+esc(title)+'"></td>';
       });
       html += '</tr>';
     });
@@ -153,7 +166,7 @@ const block = `
   }
   function allMonths(hm){
     var monthSet = {};
-    hm.rows.forEach(function(r){ (r.months||[]).forEach(function(m){ monthSet[m.month]=1; }); });
+    (hm.rows||[]).forEach(function(r){ (r.months||[]).forEach(function(m){ if(m && m.month) monthSet[m.month]=1; }); });
     return Object.keys(monthSet).sort();
   }
   function paint(){
@@ -169,56 +182,66 @@ const block = `
     var preview = months.length > 96 ? months.slice(-96) : months;
     root.innerHTML = buildTable(hm, preview, true);
     if(meta){
-      meta.textContent = (hm.note||'') + ' · ' + months.length + ' Monate gesamt' +
+      meta.textContent = (hm.note||'') + ' · ' + months.length + ' Monate · ' +
+        hm.rows.map(function(r){return r.id;}).join(', ') +
         (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '') +
         ' · Klick = Vollansicht';
     }
   }
   function openDlg(){
     var hm = getHm();
-    if(!hm || !hm.rows) return;
-    var months = allMonths(hm);
     var body = document.getElementById('cbHmDlgBody');
-    if(body) body.innerHTML = buildTable(hm, months, false);
     var dlg = document.getElementById('cbHmDlg');
-    if(dlg){ dlg.classList.add('open'); document.body.style.overflow='hidden'; }
+    if(!dlg) return;
+    if(!hm || !hm.rows || !hm.rows.length){
+      if(body) body.innerHTML = '<p class="hm-empty">Daten werden geladen …</p>';
+      dlg.classList.add('open');
+      document.body.style.overflow='hidden';
+      loadHm(function(){
+        hm = getHm();
+        if(body){
+          if(!hm || !hm.rows){ body.innerHTML = '<p class="hm-empty">Keine Daten verfügbar.</p>'; return; }
+          body.innerHTML = buildTable(hm, allMonths(hm), false);
+        }
+      });
+      return;
+    }
+    if(body) body.innerHTML = buildTable(hm, allMonths(hm), false);
+    dlg.classList.add('open');
+    document.body.style.overflow='hidden';
   }
   function closeDlg(){
     var dlg = document.getElementById('cbHmDlg');
     if(dlg){ dlg.classList.remove('open'); document.body.style.overflow=''; }
   }
-  function boot(){
-    function pull(){
-      try{
-        if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb){
-          paint();
-          return true;
-        }
-      }catch(e){}
-      return false;
-    }
-    if(pull()) return;
+  function loadHm(cb){
     fetch('data.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
       if(j && j.heatmap && j.heatmap.cb){
         try{ if(typeof data === 'object' && data) data.heatmap = j.heatmap; }catch(e){}
         window.__cbHeat = j.heatmap.cb;
         paint();
-      } else paint();
-    }).catch(function(){ paint(); });
+      }
+      if(cb) cb();
+    }).catch(function(){ if(cb) cb(); });
+  }
+  function boot(){
+    if(getHm()){ paint(); return; }
+    loadHm();
   }
   function bind(){
     var sec = document.getElementById('cbHeatmap');
     if(sec && !sec.__hmBound){
       sec.__hmBound = true;
       sec.addEventListener('click', function(e){
-        if(e.target && e.target.closest && e.target.closest('a')) return;
+        if(e.target && e.target.closest && e.target.closest('a,button')) return;
+        e.preventDefault();
         openDlg();
       });
     }
     var clo = document.getElementById('cbHmClose');
     if(clo && !clo.__hmBound){
       clo.__hmBound = true;
-      clo.addEventListener('click', function(e){ e.stopPropagation(); closeDlg(); });
+      clo.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); closeDlg(); });
     }
     var dlg = document.getElementById('cbHmDlg');
     if(dlg && !dlg.__hmBound){
@@ -227,15 +250,15 @@ const block = `
       document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDlg(); });
     }
   }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); setTimeout(bind, 250); });
-  else { setTimeout(boot, 200); setTimeout(bind, 250); }
-  setTimeout(boot, 1500);
-  setTimeout(boot, 4000);
-  setTimeout(bind, 500);
+  function start(){ boot(); bind(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 100); });
+  else setTimeout(start, 100);
+  setTimeout(start, 1200);
+  setTimeout(start, 3000);
   try{
     if(typeof render === 'function' && !render.__cbHm){
       var o = render;
-      render = function(){ var r=o.apply(this,arguments); setTimeout(boot, 50); setTimeout(bind, 80); return r; };
+      render = function(){ var r=o.apply(this,arguments); setTimeout(start, 40); return r; };
       render.__cbHm = true;
     }
   }catch(e){}
@@ -243,7 +266,6 @@ const block = `
 </script>
 `;
 
-// Insert CSS before </head> (own tag – never touch main style)
 if (html.includes('</head>')) {
   html = html.replace('</head>', css + '</head>');
 } else {
@@ -257,4 +279,4 @@ if (html.includes('</body>')) {
 }
 
 fs.writeFileSync('index.html', html);
-console.log('cb heatmap injected (safe CSS + enlarge)');
+console.log('cb heatmap injected (logo fix + enlarge + safe CSS)');
