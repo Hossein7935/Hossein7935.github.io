@@ -19,8 +19,13 @@ async function api(url) {
 const iso = d => d.toISOString().slice(0, 10);
 const parseNum = v => {
   if (v == null || v === '' || v === 'null') return 0;
-  const n = Number(String(v).replace(/,/g, ''));
-  return Number.isFinite(n) ? n : 0;
+  // Fiscal Data may serialize currency fields as strings such as "$48,923".
+  // Strip currency symbols and grouping separators before numeric conversion.
+  const raw = String(v).trim();
+  const negative = /^\\(.*\\)$/.test(raw);
+  const cleaned = raw.replace(/[,$\\s]/g, '').replace(/^\\((.*)\\)$/, '$1');
+  const n = Number(cleaned);
+  return Number.isFinite(n) ? (negative ? -n : n) : 0;
 };
 const round = (v, n=3) => Math.round(v * 10 ** n) / 10 ** n;
 const fmt = d => d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
