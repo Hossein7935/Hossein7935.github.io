@@ -153,6 +153,9 @@ jobs:
           node scripts/inject-japan-yields.mjs || true
           node scripts/strip-usa-page1-bonds.mjs || true
 
+      - name: Inject US Treasury maturity wall (USA Seite 1)
+        run: node scripts/inject-treasury-maturities.mjs
+
       - name: CB Bilanz-Heatmap (Übersicht unten)
         run: node scripts/inject-cb-heatmap.mjs || true
       - name: Heatmap Farben Grün=Ausweitung Rot=Schrumpfung

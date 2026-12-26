@@ -44,6 +44,7 @@ const STEPS = [
   ['scripts/fetch-us-de-curve.mjs', 'USA/DE Zinskurve (EUR/Dollar)'],
   ['scripts/fetch-country-yields.mjs', 'Länder-Zinskurven (JP/FR/AU/CN)'],
   ['scripts/fetch-usa-page1.mjs', 'USA Seite 1: Fed-Zielspanne + Defizit (MTS)'],
+  ['scripts/fetch-treasury-maturities.mjs', 'USA Treasury Fälligkeiten (MSPD)'],
   ['scripts/fetch-credit.mjs', 'Credit Vergabe (SLOOS, H.8, SKSI)', 180],
   ['scripts/fetch-yield-charts.mjs', 'Yield-Charts (abgeleitet)']
 ];
