@@ -87,6 +87,43 @@ try {
   }
 
   function keyMonth(d) { return d.toISOString().slice(0,7); }
+  // Long history: monthly redemptions of marketable Treasury securities since 2001.
+  // MSPD is monthly; current_month_redeemed_amt is monthly activity, not a pure maturity-only measure.
+  let historicalRedemptions = [];
+  let historyAsOf = recordDate;
+  try {
+    const historyFields = 'record_date,current_month_redeemed_amt,security_class1_desc,security_class2_desc';
+    const historyFilter = 'record_date:gte:2001-01-31,current_month_redeemed_amt:gt:0';
+    const historyBase = BASE + '?fields=' + encodeURIComponent(historyFields) +
+      '&filter=' + encodeURIComponent(historyFilter) + '&sort=record_date&page%5Bsize%5D=10000';
+    const firstHistoryPage = await api(historyBase + '&page%5Bnumber%5D=1');
+    const pageCount = Math.max(1, Number(firstHistoryPage.meta && firstHistoryPage.meta['total-pages']) || 1);
+    if (pageCount > 100) throw new Error('Historische MSPD-Daten überschreiten 100 API-Seiten');
+    const historyMap = new Map();
+    for (let page=1; page<=pageCount; page++) {
+      const resultPage = page===1 ? firstHistoryPage : await api(historyBase + '&page%5Bnumber%5D=' + page);
+      for (const row of resultPage.data) {
+        if (!row.record_date || !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.record_date)) continue;
+        if (/total/i.test(String(row.security_class1_desc || '') + ' ' + String(row.security_class2_desc || ''))) continue;
+        const amount = parseNum(row.current_month_redeemed_amt) / 1000;
+        if (amount <= 0) continue;
+        const monthKey = row.record_date.slice(0,7);
+        historyMap.set(monthKey, (historyMap.get(monthKey) || 0) + amount);
+      }
+    }
+    const first = new Date(Date.UTC(2001,0,1));
+    const last = new Date(Date.UTC(Number(recordDate.slice(0,4)), Number(recordDate.slice(5,7))-1, 1));
+    for (let d=new Date(first); d<=last; d.setUTCMonth(d.getUTCMonth()+1)) {
+      const key = d.toISOString().slice(0,7);
+      historicalRedemptions.push({ period:key, label:key, value:round(historyMap.get(key)||0,3) });
+    }
+    console.log('Treasury historical redemptions:', historicalRedemptions.length, 'months since 2001');
+  } catch (historyError) {
+    console.warn('Treasury historical redemptions unavailable:', historyError.message);
+    historicalRedemptions = Array.isArray(payload.data.USA.treasuryMaturities && payload.data.USA.treasuryMaturities.history)
+      ? payload.data.USA.treasuryMaturities.history : [];
+  }
+
   const total12m = round(months.reduce((s,p)=>s+p.value,0), 3);
   const weeklyTotal = round(weeks.reduce((s,p)=>s+p.value,0), 3);
   const updatedAt = new Date().toISOString();
@@ -96,6 +133,9 @@ try {
     currency: 'USD billions',
     weekly: weeks,
     monthly: months,
+    history: historicalRedemptions,
+    historySource: 'U.S. Treasury MSPD Table 3 Marketable · Current Month Redeemed Amount',
+    historyAsOf,
     totals: { next13Weeks: weeklyTotal, next12Months: total12m },
     count: rows.length,
     source: 'U.S. Treasury Fiscal Data · MSPD Table 3 Marketable · Outstanding Amount'
