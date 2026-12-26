@@ -555,7 +555,7 @@ if(c.id==='USA'){
 grid.append(card)}
 grid.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.edit)))}
 function setValue(country,key,value,date,source){if(!Number.isFinite(Number(value)))return;data[country]||(data[country]={});data[country][key]={value:Number(value),date:String(date||''),source};previous[country+'-'+key]=Number(value)}
-async function refresh(){const btn=document.querySelector('#refresh'),status=document.querySelector('#status');btn.disabled=true;status.textContent='Lade alle Daten …';try{const r=await fetch('./data.json?refresh='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('data.json HTTP '+r.status);const payload=await r.json();if(!payload||!payload.data)throw Error('data.json ungültig');const ALL_KEYS=['usDeCurve','usDeCurveDaily','xeurbi','rr25','eurusd','inflation','rate','y2','y10','t10y2y','t10y5y','tips5','tips10','reservesGdp','deficit','gdp','sofr3m','us3m','sofrUs3mSpread','bofaCcc','us10yTips','us5yTips','hhDebt','bizDebt','sofrIorb','wresbal','effr','sofr','iorb','cuAu','sofrFwd','ustCurve','fhlbAdv','fhlbAdvQoq','fhlbAdvYoy','effrVol','effrVolChg','effr','move','dxy','walcl','wshosho','treast','wshobl','wshomcb','wtregen'];for(const c of countries){const incoming=payload.data[c.id]||{};const next={};const prev=data[c.id]||{};for(const key of ALL_KEYS){if(incoming[key])next[key]=incoming[key];else if(prev[key]&&prev[key].source==='Manuell')next[key]=prev[key]}for(const key of Object.keys(incoming)){if(next[key])continue;const v=incoming[key];if(!v||typeof v!=='object')continue;if(v.value!=null||Array.isArray(v.dates)||Array.isArray(v.usa)||Array.isArray(v.curves)||Array.isArray(v.nominal))next[key]=v}data[c.id]=next}if(payload.histories&&typeof payload.histories==='object'){histories={...payload.histories}}const year=String(document.querySelector('#year').value);for(const c of countries){const v=payload.forecasts?.[c.id]?.[year];if(v!=null&&Number.isFinite(Number(v)))setValue(c.id,'gdp',Number(v),'IMF WEO · '+year,'IMF DataMapper · NGDP_RPCH')}persist();render();const counts={inflation:countries.filter(c=>!!data[c.id]?.inflation).length,y2:countries.filter(c=>!!data[c.id]?.y2).length,y10:countries.filter(c=>!!data[c.id]?.y10).length,t10y2y:countries.filter(c=>!!data[c.id]?.t10y2y).length,rate:countries.filter(c=>!!data[c.id]?.rate).length,tips10:countries.filter(c=>!!data[c.id]?.tips10).length};const stamp=payload.updatedAt?new Date(payload.updatedAt).toLocaleString('de-DE'):'?';const e=Array.isArray(payload.errors)?payload.errors:[];const histN=Object.keys(histories||{}).length;status.innerHTML='Datenstand: '+esc(stamp)+'. Inflation '+counts.inflation+'/6 · Leitzins '+counts.rate+'/6 · 2J '+counts.y2+'/6 · 10J '+counts.y10+'/6 · 10Y−2Y '+counts.t10y2y+'/6 · TIPS '+counts.tips10+'/6 · Charts '+histN+'.'+(e.length?'<br><span class="err">'+e.length+' Hinweise</span>':'');}catch(e){status.innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}finally{btn.disabled=false}}
+async function refresh(){const btn=document.querySelector('#refresh'),status=document.querySelector('#status');btn.disabled=true;status.textContent='Lade alle Daten …';try{const r=await fetch('./data.json?refresh='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('data.json HTTP '+r.status);const payload=await r.json();if(!payload||!payload.data)throw Error('data.json ungültig');const ALL_KEYS=['usDeCurve','usDeCurveDaily','xeurbi','rr25','eurusd','inflation','rate','y2','y10','t10y2y','t10y5y','tips5','tips10','reservesGdp','deficit','gdp','sofr3m','us3m','sofrUs3mSpread','bofaCcc','us10yTips','us5yTips','hhDebt','bizDebt','sofrIorb','wresbal','effr','sofr','iorb','cuAu','sofrFwd','ustCurve','fhlbAdv','fhlbAdvQoq','fhlbAdvYoy','effrVol','effrVolChg','effr','move','dxy','walcl','wshosho','treast','wshobl','wshomcb','wtregen','treasuryMaturities'];for(const c of countries){const incoming=payload.data[c.id]||{};const next={};const prev=data[c.id]||{};for(const key of ALL_KEYS){if(incoming[key])next[key]=incoming[key];else if(prev[key]&&prev[key].source==='Manuell')next[key]=prev[key]}for(const key of Object.keys(incoming)){if(next[key])continue;const v=incoming[key];if(!v||typeof v!=='object')continue;if(v.value!=null||Array.isArray(v.dates)||Array.isArray(v.usa)||Array.isArray(v.curves)||Array.isArray(v.nominal))next[key]=v}data[c.id]=next}if(payload.histories&&typeof payload.histories==='object'){histories={...payload.histories}}const year=String(document.querySelector('#year').value);for(const c of countries){const v=payload.forecasts?.[c.id]?.[year];if(v!=null&&Number.isFinite(Number(v)))setValue(c.id,'gdp',Number(v),'IMF WEO · '+year,'IMF DataMapper · NGDP_RPCH')}persist();render();const counts={inflation:countries.filter(c=>!!data[c.id]?.inflation).length,y2:countries.filter(c=>!!data[c.id]?.y2).length,y10:countries.filter(c=>!!data[c.id]?.y10).length,t10y2y:countries.filter(c=>!!data[c.id]?.t10y2y).length,rate:countries.filter(c=>!!data[c.id]?.rate).length,tips10:countries.filter(c=>!!data[c.id]?.tips10).length};const stamp=payload.updatedAt?new Date(payload.updatedAt).toLocaleString('de-DE'):'?';const e=Array.isArray(payload.errors)?payload.errors:[];const histN=Object.keys(histories||{}).length;status.innerHTML='Datenstand: '+esc(stamp)+'. Inflation '+counts.inflation+'/6 · Leitzins '+counts.rate+'/6 · 2J '+counts.y2+'/6 · 10J '+counts.y10+'/6 · 10Y−2Y '+counts.t10y2y+'/6 · TIPS '+counts.tips10+'/6 · Charts '+histN+'.'+(e.length?'<br><span class="err">'+e.length+' Hinweise</span>':'');}catch(e){status.innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}finally{btn.disabled=false}}
 function openEdit(token){const[country,key]=token.split('|');editTarget={country,key};const c=countries.find(x=>x.id===country),d=defs.find(x=>x[0]===key),old=valueFor(country,key);document.querySelector('#editTitle').textContent=c.name+': '+d[1];document.querySelector('#editHelp').textContent=d[2];document.querySelector('#editValue').value=old?.value??'';document.querySelector('#editDate').value=old?.date??'';document.querySelector('#edit').showModal()}
 document.querySelector('#editForm').addEventListener('submit',e=>{e.preventDefault();if(!editTarget)return;setValue(editTarget.country,editTarget.key,document.querySelector('#editValue').value,document.querySelector('#editDate').value,'Manuell');persist();render();document.querySelector('#edit').close()});document.querySelector('#cancel').addEventListener('click',()=>document.querySelector('#edit').close());document.querySelector('#refresh').addEventListener('click',refresh);document.querySelector('#themeToggle').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('macrowatch-theme',t)}catch(e){};document.querySelector('#themeToggle').textContent=t==='light'?'🌙 Dunkles Design':'☀️ Helles Design'});document.querySelector('#inflRange').addEventListener('change',()=>render());document.querySelector('#year').addEventListener('change',()=>refresh());document.querySelector('#chartClose').addEventListener('click',()=>document.querySelector('#chartDlg').close());document.querySelector('#chartRange').addEventListener('click',e=>{const b=e.target.closest('button[data-range]');if(!b||!chartCtx)return;chartCtx.range=b.dataset.range;document.querySelectorAll('#chartRange button').forEach(x=>x.classList.toggle('active',x===b));paintChartDlg()});document.addEventListener('click',e=>{const w=e.target&&e.target.closest?e.target.closest('[data-chart]'):null;if(!w)return;const parts=String(w.dataset.chart||'').split('|');if(parts.length<2)return;const country=parts[0],key=parts[1],label=parts.slice(2).join('|');openChart(country,key,label)},true);document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('[data-chart]'))e.target.click()});const tip=document.querySelector('#chartTip');document.addEventListener('mousemove',e=>{const hit=e.target.closest('.hit');if(!hit){tip.classList.remove('show');return}tip.textContent=hit.dataset.period+' · '+hit.dataset.value;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px';tip.classList.add('show')});document.addEventListener('mouseleave',()=>tip.classList.remove('show'));
 
@@ -563,7 +563,7 @@ function setUsaPage(page){
   page=Math.max(0,Math.min(9,Number(page)||0));
   try{localStorage.setItem('macrowatch-usa-page',String(page))}catch(e){}
   try{
-    if(page===0){typeof paintDxy==='function'&&paintDxy();typeof paintWalcl==='function'&&paintWalcl();}
+    if(page===0){typeof paintDxy==='function'&&paintDxy();typeof paintWalcl==='function'&&paintWalcl();typeof paintTreasuryMaturities==='function'&&paintTreasuryMaturities();}
     if(page===1){typeof paintCuAu==='function'&&paintCuAu();}
     if(page===2){typeof paintRateDiff==='function'&&paintRateDiff();typeof paintRateOverlay==='function'&&paintRateOverlay();typeof paintUs2ySofr==='function'&&paintUs2ySofr();}
     if(page===3){typeof paintSofRFwd==='function'&&paintSofRFwd();typeof paintUstCurve==='function'&&paintUstCurve();typeof paintSofRTenor==='function'&&paintSofRTenor();}
@@ -2759,6 +2759,68 @@ document.querySelector('#refresh')?.addEventListener('click',()=>setTimeout(pain
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='usaExtraToggle')setTimeout(paintCuAu,250)});
 
 refresh();
+
+;function paintTreasuryMaturities(){
+  const faceA=document.querySelector('.usa-face-a');
+  if(!faceA)return;
+  let panel=document.getElementById('treasuryMaturityPanel');
+  if(!panel){
+    panel=document.createElement('div');
+    panel.className='metric has-chart';
+    panel.id='treasuryMaturityPanel';
+    panel.style.gridColumn='1/-1';
+    panel.innerHTML=
+      '<div class="name">US Treasury · Fälligkeiten / Refinanzierungsbedarf</div>'+
+      '<div class="value" id="treasuryMaturityTotal">—</div>'+
+      '<div class="date" id="treasuryMaturityDate">Offizielle MSPD-Daten</div>'+
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">'+
+        '<button type="button" class="treasury-maturity-mode active" data-mode="weekly">Nächste 13 Wochen</button>'+
+        '<button type="button" class="treasury-maturity-mode" data-mode="monthly">Nächste 12 Monate</button>'+
+      '</div>'+
+      '<div id="treasuryMaturityChart"></div>'+
+      '<div class="sofr-fwd-meta" id="treasuryMaturityMeta"></div>';
+    faceA.appendChild(panel);
+  }
+  const item=(data.USA&&data.USA.treasuryMaturities)||{};
+  const total=document.getElementById('treasuryMaturityTotal');
+  const date=document.getElementById('treasuryMaturityDate');
+  const host=document.getElementById('treasuryMaturityChart');
+  const meta=document.getElementById('treasuryMaturityMeta');
+  if(!host)return;
+  if(!item.weekly||!item.monthly){
+    if(total)total.textContent='Noch keine Daten';
+    if(date)date.textContent='Treasury-MSPD wird beim nächsten Datenlauf geladen';
+    if(meta)meta.textContent='Quelle: U.S. Treasury Fiscal Data · MSPD Table 3 Marketable';
+    host.innerHTML='<div class="sparkempty">Fälligkeitsdaten noch nicht verfügbar.</div>';
+    return;
+  }
+  let mode=window.__treasuryMaturityMode||'weekly';
+  const series=mode==='monthly'?item.monthly:item.weekly;
+  const sum=mode==='monthly'?(item.totals&&item.totals.next12Months):(item.totals&&item.totals.next13Weeks);
+  if(total)total.textContent=(Number(sum)||0).toLocaleString('de-DE',{maximumFractionDigits:1})+' Mrd. $';
+  if(date)date.textContent='Ausstehende Beträge · Datenstand '+item.asOf;
+  const max=Math.max(1,...series.map(p=>Number(p.value)||0));
+  const W=720,H=250,L=38,R=12,T=16,B=52,iw=W-L-R,ih=H-T-B;
+  const step=iw/series.length,bw=Math.max(5,step*.62);
+  const bars=series.map((p,i)=>{
+    const v=Math.max(0,Number(p.value)||0),h=(v/max)*ih,x=L+i*step+(step-bw)/2,y=T+ih-h;
+    const label=String(p.label||p.period);
+    return '<g><title>'+label+': '+v.toLocaleString('de-DE',{maximumFractionDigits:2})+' Mrd. $</title>'+
+      '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(1,h).toFixed(1)+'" rx="3" fill="var(--accent)" opacity=".86"/>'+
+      '<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-B+16)+'" text-anchor="middle" fill="var(--muted)" font-size="10">'+label+'</text>'+
+      (v>0?'<text x="'+(x+bw/2).toFixed(1)+'" y="'+Math.max(T+10,y-5).toFixed(1)+'" text-anchor="middle" fill="var(--text)" font-size="9">'+(v>=100?v.toFixed(0):v.toFixed(1))+'</text>':'')+
+      '</g>';
+  }).join('');
+  host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="US Treasury Fälligkeiten in Milliarden US-Dollar" style="width:100%;height:auto;overflow:visible">'+
+    '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="var(--line)"/>'+
+    '<text x="4" y="'+(T+5)+'" fill="var(--muted)" font-size="10">'+max.toFixed(0)+'</text>'+bars+'</svg>'+
+    '<div class="yield-chart-caption"><span>Angaben in Mrd. USD</span><span>'+series.length+' Zeitabschnitte</span></div>';
+  if(meta)meta.textContent=item.source+' · '+item.count+' Wertpapiere · Automatische Aktualisierung mit Treasury-MSPD. Die Fälligkeit ist nicht gleich der tatsächlichen Neuemission; Treasury kann den Betrag auch durch Kassenbestand oder andere Finanzierungsinstrumente decken.';
+  panel.querySelectorAll('.treasury-maturity-mode').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.mode===mode);
+    btn.onclick=()=>{window.__treasuryMaturityMode=btn.dataset.mode;paintTreasuryMaturities()};
+  });
+}
 </script><script src="eur-dollar.js?v=6"></script>
 
 <section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern">
