@@ -151,6 +151,25 @@ function paintChartDlg(){
 
   try{
 
+  // Japan's selectable yield-spread chart is calculated dynamically; render its
+  // saved series here instead of looking for a non-existent raw JPN series.
+  if(chartCtx.country==='JPN' && key.indexOf('diff-')===0){
+    let jpnDiff=histories['JPN-'+key]||[];
+    if(typeof filterByRange==='function'){
+      const jpnRange=filterByRange(jpnDiff,range);
+      if(jpnRange.length) jpnDiff=jpnRange;
+    }
+    if(!jpnDiff.length){
+      body.innerHTML='<div class="sparkempty">Keine Daten für diese Differenz</div>';
+      if(meta)meta.textContent='';
+      return;
+    }
+    body.innerHTML=renderLineChart(jpnDiff.map(p=>({period:String(p.period),value:Number(p.value)})),{w:720,h:300,big:true})+'<div class="chart-tip-inline" id="chartDlgTip"></div>';
+    if(typeof bindBigChartHover==='function')bindBigChartHover(body);
+    if(meta)meta.textContent='Japanische Renditedifferenz · '+rLabel+' · '+jpnDiff.length+' Punkte';
+    return;
+  }
+
   if(key==='us2ySofrDual'&&typeof renderUs2ySofrChart==='function'){
     let us2y=histories['USA-us2y']||[];
     const _pair=typeof getUs2yPairKey==='function'?getUs2yPairKey():'sofr';
@@ -1274,10 +1293,12 @@ function paintRateDiff(){
   const a1=histories['USA-'+k1]||[];
   const a2=histories['USA-'+k2]||[];
   const map2=new Map(a2.map(p=>[String(p.period)]));
-  const map2v=new Map(a2.map(p=>[String(p.period),Number(p.value)]));
+  // Normalize dates so daily/monthly series with timestamp suffixes still align.
+  const normPeriod=p=>String(p.period||'').slice(0,10);
+  const map2v=new Map(a2.map(p=>[normPeriod(p),Number(p.value)]));
   const pts=[];
   for(const p of a1){
-    const v2=map2v.get(String(p.period));
+    const v2=map2v.get(normPeriod(p));
     if(v2==null||!Number.isFinite(Number(p.value))||!Number.isFinite(v2))continue;
     pts.push({period:String(p.period),value:Math.round((Number(p.value)-v2)*10000)/10000});
   }
@@ -3097,6 +3118,12 @@ refresh();
       });
     });
     if (diff.length > 900) diff = diff.slice(-900);
+    // Keep the calculated series available to the shared chart-enlargement dialog.
+    var diffKey = 'diff-' + aKey + '-' + bKey;
+    try {
+      histories['JPN-' + diffKey] = diff;
+      window.__jpnDiffMeta = { aKey: aKey, bKey: bKey, diffKey: diffKey };
+    } catch (e) {}
     var labA = labels[aKey] || aKey;
     var labB = labels[bKey] || bKey;
     if (title) title.textContent = 'Differenz · ' + labA + ' − ' + labB;
