@@ -23,7 +23,7 @@ const parseNum = v => {
   // Strip currency symbols and grouping separators before numeric conversion.
   const raw = String(v).trim();
   const negative = /^\\(.*\\)$/.test(raw);
-  const cleaned = raw.replace(/[,$\\s]/g, '').replace(/^\\((.*)\\)$/, '$1');
+  const cleaned = raw.replace(/[$,\\s]/g, '').replace(/^\\((.*)\\)$/, '$1');
   const n = Number(cleaned);
   return Number.isFinite(n) ? (negative ? -n : n) : 0;
 };
@@ -92,41 +92,59 @@ try {
   }
 
   function keyMonth(d) { return d.toISOString().slice(0,7); }
-  // Long history: monthly redemptions of marketable Treasury securities since 2001.
-  // MSPD is monthly; current_month_redeemed_amt is monthly activity, not a pure maturity-only measure.
-  let historicalRedemptions = [];
+  // Historical maturities: reconstruct principal due by month from the last
+  // monthly MSPD snapshot before each security's maturity date. Table 3 Marketable
+  // does not publish current_month_redeemed_amt; use outstanding_amt instead.
+  let historicalMaturities = [];
   let historyAsOf = recordDate;
   try {
-    const historyFields = 'record_date,security_type_desc,current_month_redeemed_amt';
-    const historyFilter = 'record_date:gte:2001-01-31,record_date:lte:' + recordDate + ',security_type_desc:eq:Marketable';
-    const historyBase = 'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/debt/mspd/mspd_table_3' + '?fields=' + encodeURIComponent(historyFields) +
+    const historyFields = 'record_date,maturity_date,security_class1_desc,security_class2_desc,series_cd,issue_date,outstanding_amt';
+    const historyFilter = 'record_date:gte:2001-01-31,record_date:lte:' + recordDate +
+      ',maturity_date:gte:2001-01-01,maturity_date:lte:' + recordDate;
+    const historyBase = BASE + '?fields=' + encodeURIComponent(historyFields) +
       '&filter=' + encodeURIComponent(historyFilter) + '&sort=record_date&page%5Bsize%5D=10000';
-    const firstHistoryPage = await api(historyBase + '&page%5Bnumber%5D=1');
-    const pageCount = Math.max(1, Number(firstHistoryPage.meta && firstHistoryPage.meta['total-pages']) || 1);
+    const firstPage = await api(historyBase + '&page%5Bnumber%5D=1');
+    const pageCount = Math.max(1, Number(firstPage.meta && firstPage.meta['total-pages']) || 1);
     if (pageCount > 100) throw new Error('Historische MSPD-Daten überschreiten 100 API-Seiten');
+    const pages = [firstPage];
+    for (let first=2; first<=pageCount; first+=4) {
+      const batch = [];
+      for (let p=first; p<=Math.min(pageCount,first+3); p++) batch.push(api(historyBase + '&page%5Bnumber%5D=' + p));
+      pages.push(...await Promise.all(batch));
+    }
+    const latestBySecurity = new Map();
+    for (const page of pages) for (const row of page.data) {
+      if (!row.record_date || !row.maturity_date ||
+          !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.record_date) ||
+          !/^\\d{4}-\\d{2}-\\d{2}$/.test(row.maturity_date) ||
+          row.record_date >= row.maturity_date ||
+          row.maturity_date < '2001-01-01' || row.maturity_date > recordDate) continue;
+      const desc = String(row.security_class1_desc || '') + ' ' + String(row.security_class2_desc || '');
+      if (/total/i.test(desc)) continue;
+      const amount = parseNum(row.outstanding_amt);
+      if (amount <= 0) continue;
+      const cusip = String(row.security_class2_desc || '').trim();
+      const key = [cusip, row.series_cd || '', row.issue_date || '', row.maturity_date, row.security_class1_desc || ''].join('|');
+      const prev = latestBySecurity.get(key);
+      if (!prev || row.record_date > prev.record_date) latestBySecurity.set(key, { record_date: row.record_date, maturity_date: row.maturity_date, amount });
+    }
     const historyMap = new Map();
-    for (let page=1; page<=pageCount; page++) {
-      const resultPage = page===1 ? firstHistoryPage : await api(historyBase + '&page%5Bnumber%5D=' + page);
-      for (const row of resultPage.data) {
-        if (!row.record_date || !/^\d{4}-\d{2}-\d{2}$/.test(row.record_date)) continue;
-        if (!/marketable/i.test(String(row.security_type_desc || ''))) continue;
-        const amount = parseNum(row.current_month_redeemed_amt) / 1000;
-        if (amount <= 0) continue;
-        const monthKey = row.record_date.slice(0,7);
-        historyMap.set(monthKey, (historyMap.get(monthKey) || 0) + amount);
-      }
+    for (const security of latestBySecurity.values()) {
+      const monthKey = security.maturity_date.slice(0,7);
+      historyMap.set(monthKey, (historyMap.get(monthKey) || 0) + security.amount / 1000);
     }
     const first = new Date(Date.UTC(2001,0,1));
     const last = new Date(Date.UTC(Number(recordDate.slice(0,4)), Number(recordDate.slice(5,7))-1, 1));
     for (let d=new Date(first); d<=last; d.setUTCMonth(d.getUTCMonth()+1)) {
       const key = d.toISOString().slice(0,7);
-      historicalRedemptions.push({ period:key, label:key, value:round(historyMap.get(key)||0,3) });
+      historicalMaturities.push({ period:key, label:key, value:round(historyMap.get(key)||0,3) });
     }
-    console.log('Treasury historical redemptions:', historicalRedemptions.length, 'months since 2001');
+    const nonzeroMonths = historicalMaturities.filter(p=>p.value>0).length;
+    if (!nonzeroMonths) throw new Error('MSPD-Historie geladen, aber keine positiven Fälligkeitswerte gefunden');
+    console.log('Treasury historical maturities:', latestBySecurity.size, 'securities,', nonzeroMonths, 'months with maturities');
   } catch (historyError) {
-    console.warn('Treasury historical redemptions unavailable:', historyError.message);
-    historicalRedemptions = Array.isArray(payload.data.USA.treasuryMaturities && payload.data.USA.treasuryMaturities.history)
-      ? payload.data.USA.treasuryMaturities.history : [];
+    console.warn('Treasury historical maturities unavailable:', historyError.message);
+    historicalMaturities = [];
   }
 
   const total12m = round(months.reduce((s,p)=>s+p.value,0), 3);
@@ -138,8 +156,8 @@ try {
     currency: 'USD billions',
     weekly: weeks,
     monthly: months,
-    history: historicalRedemptions,
-    historySource: 'U.S. Treasury MSPD Table 3 Marketable · Current Month Redeemed Amount',
+    history: historicalMaturities,
+    historySource: 'U.S. Treasury MSPD Table 3 Marketable · last outstanding principal before maturity',
     historyAsOf,
     totals: { next13Weeks: weeklyTotal, next12Months: total12m },
     count: rows.length,
