@@ -72,7 +72,7 @@ function paintXeurbi(){
 .brand{font:700 1.35rem system-ui,sans-serif;text-decoration:none;color:var(--text,#edf3ff)}
 .brand span{color:var(--accent,#74d4c4)}
 
-#cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c);cursor:pointer}
+#cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c);cursor:pointer;-webkit-user-select:none;user-select:none}
 #cbHeatmap:hover{outline:1px solid rgba(96,165,250,.35)}
 #cbHeatmap h2{margin:0 0 .35rem;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 #cbHeatmap h2 .hm-open{font-size:12px;font-weight:500;color:var(--muted,#9aa6b2);border:1px solid var(--line,#2a3548);border-radius:8px;padding:.15rem .55rem}
@@ -80,14 +80,16 @@ function paintXeurbi(){
 #cbHeatmap .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin-bottom:.6rem;flex-wrap:wrap}
 #cbHeatmap .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
 #cbHeatmap .hm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-#cbHeatmap table{border-collapse:collapse;font-size:11px;min-width:640px;width:100%}
-#cbHeatmap th,#cbHeatmap td{padding:4px 3px;text-align:center;border:1px solid rgba(127,140,160,.15)}
-#cbHeatmap th{font-weight:600;color:var(--muted,#9aa6b2)}
-#cbHeatmap td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#151c2c);z-index:1}
-#cbHeatmap td.hm-cell{width:14px;min-width:10px;height:22px}
 #cbHeatmap .hm-meta{font-size:11px;color:var(--muted,#9aa6b2);margin-top:.55rem}
 
-/* Native dialog – same approach as chartDlg */
+/* Preview + dialog: div heatmap grid (works on iPad; empty <td> backgrounds often invisible) */
+.hm-wrap{overflow:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.hm-grid{display:grid;gap:2px;width:max-content;min-width:100%;align-items:stretch}
+.hm-grid .hm-corner{position:sticky;left:0;z-index:3;background:var(--panel,#151c2c)}
+.hm-grid .hm-mh{font-size:9px;color:var(--muted,#9aa6b2);text-align:center;padding:2px 0;min-width:14px;line-height:1.1;writing-mode:horizontal-tb}
+.hm-grid .hm-lab{position:sticky;left:0;z-index:2;background:var(--panel,#151c2c);font-size:11px;font-weight:600;padding:0 8px 0 0;display:flex;align-items:center;white-space:nowrap;min-width:88px}
+.hm-grid .hm-cell{width:14px;min-width:14px;height:22px;border-radius:2px;box-sizing:border-box;border:1px solid rgba(0,0,0,.15)}
+
 dialog#cbHmDlg{
   border:1px solid var(--line,#2a3548);
   border-radius:14px;
@@ -99,19 +101,17 @@ dialog#cbHmDlg{
   color:var(--text,#edf3ff);
   box-shadow:0 20px 60px rgba(0,0,0,.55);
 }
-dialog#cbHmDlg::backdrop{background:rgba(0,0,0,.72)}
+dialog#cbHmDlg::backdrop{background:rgba(0,0,0,.75)}
 dialog#cbHmDlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2a3548)}
 dialog#cbHmDlg .hd h3{margin:0;font-size:1.05rem}
+dialog#cbHmDlg .hd .hm-count{font-size:12px;color:var(--muted,#9aa6b2);font-weight:500}
 dialog#cbHmDlg .hd button,#cbHmClose{border:1px solid var(--line,#2a3548);background:var(--control,#202c40);color:inherit;font:inherit;border-radius:8px;padding:6px 12px;cursor:pointer}
 dialog#cbHmDlg .bd{overflow:auto;padding:10px 12px 16px;max-height:calc(92vh - 70px);-webkit-overflow-scrolling:touch}
-dialog#cbHmDlg table{border-collapse:collapse;font-size:10px;width:max-content;min-width:100%}
-dialog#cbHmDlg th,dialog#cbHmDlg td{padding:3px 2px;text-align:center;border:1px solid rgba(127,140,160,.12)}
-dialog#cbHmDlg th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0;background:var(--panel,#101827);z-index:2}
-dialog#cbHmDlg td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#101827);z-index:1}
-dialog#cbHmDlg td.hm-cell{width:11px;min-width:8px;height:20px}
-dialog#cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 8px;flex-wrap:wrap}
+dialog#cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 10px;flex-wrap:wrap}
 dialog#cbHmDlg .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
 dialog#cbHmDlg .hm-empty{padding:1.5rem;color:var(--muted,#9aa6b2)}
+dialog#cbHmDlg .hm-grid .hm-lab,dialog#cbHmDlg .hm-grid .hm-corner{background:var(--panel,#101827)}
+dialog#cbHmDlg .hm-cell{width:16px;min-width:16px;height:26px}
 </style></head><body>
 <header><div class="mw-top"><h1>Macro<span>Watch</span></h1><nav class="mw-nav" aria-label="Hauptmenü"><a href="./" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Übersicht</a><a href="./handel/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l5.5-6 4 3L18 5m-6 0h6v6"/></svg>Handel</a></nav></div><div class="sub">Makro-Dashboard v10 · 6 Länder</div></header>
 <main class="wrap">
@@ -3814,7 +3814,7 @@ refresh();
   <div class="hm-meta" id="cbHeatmapMeta"></div>
 </section>
 <dialog id="cbHmDlg" aria-label="Heatmap Vollansicht">
-  <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie</h3><button type="button" id="cbHmClose">Schließen</button></div>
+  <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie <span class="hm-count" id="cbHmCount"></span></h3><button type="button" id="cbHmClose">Schließen</button></div>
   <div class="bd">
     <div class="hm-legend">
       <span>Schrumpfung</span>
@@ -3827,7 +3827,7 @@ refresh();
 <script>
 (function(){
   function colorFor(pct){
-    if(pct==null||!Number.isFinite(pct)) return 'rgba(127,140,160,.12)';
+    if(pct==null||!Number.isFinite(pct)) return '#2a3548';
     var x = Math.max(-4, Math.min(4, pct)) / 4;
     if(x < 0){
       var g = Math.round(40 + (-x) * 100);
@@ -3848,36 +3848,44 @@ refresh();
   function esc(s){
     return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
   }
-  function buildTable(hm, months, compact){
+  function allMonths(hm){
+    var monthSet = {};
+    (hm.rows||[]).forEach(function(r){
+      (r.months||[]).forEach(function(m){
+        if(m && m.month) monthSet[m.month]=1;
+      });
+    });
+    return Object.keys(monthSet).sort();
+  }
+  /** Div-grid heatmap – reliable on iPad Safari */
+  function buildGrid(hm, months, compact){
     if(!hm || !hm.rows || !months || !months.length){
       return '<p class="hm-empty">Keine Heatmap-Daten geladen.</p>';
     }
-    var html = '<table><thead><tr><th></th>';
+    var labW = compact ? 72 : 96;
+    var cellW = compact ? 12 : 16;
+    var cols = 'minmax('+labW+'px,'+labW+'px) repeat('+months.length+', '+cellW+'px)';
+    var html = '<div class="hm-wrap"><div class="hm-grid" style="grid-template-columns:'+cols+'">';
+    html += '<div class="hm-corner"></div>';
     months.forEach(function(m){
-      var lab = compact ? m.slice(2,7).replace('-','/') : m;
-      html += '<th title="'+esc(m)+'">'+esc(lab)+'</th>';
+      var lab = compact ? m.slice(2,7).replace('-','/') : m.slice(2);
+      html += '<div class="hm-mh" title="'+esc(m)+'">'+esc(lab)+'</div>';
     });
-    html += '</tr></thead><tbody>';
     hm.rows.forEach(function(r){
       var map = {};
       (r.months||[]).forEach(function(m){ map[m.month]=m; });
-      html += '<tr><td class="hm-lab">'+esc(r.name)+'</td>';
+      html += '<div class="hm-lab">'+esc(r.name)+'</div>';
       months.forEach(function(m){
         var cell = map[m];
         var pct = cell && cell.pct;
-        var title = r.name+' · '+m+(pct!=null ? (' · '+Number(pct).toFixed(2)+' %') : ' · k.A.');
+        var title = r.name+' · '+m+(pct!=null && Number.isFinite(pct) ? (' · '+Number(pct).toFixed(2)+' %') : ' · k.A.');
         if(cell && cell.value!=null) title += ' · '+Math.round(Number(cell.value)).toLocaleString('de-DE');
-        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+esc(title)+'"></td>';
+        var bg = colorFor(pct);
+        html += '<div class="hm-cell" style="background-color:'+bg+'" title="'+esc(title)+'"></div>';
       });
-      html += '</tr>';
     });
-    html += '</tbody></table>';
+    html += '</div></div>';
     return html;
-  }
-  function allMonths(hm){
-    var monthSet = {};
-    (hm.rows||[]).forEach(function(r){ (r.months||[]).forEach(function(m){ if(m && m.month) monthSet[m.month]=1; }); });
-    return Object.keys(monthSet).sort();
   }
   function paint(){
     var root = document.getElementById('cbHeatmapTable');
@@ -3890,7 +3898,7 @@ refresh();
     }
     var months = allMonths(hm);
     var preview = months.length > 96 ? months.slice(-96) : months;
-    root.innerHTML = buildTable(hm, preview, true);
+    root.innerHTML = buildGrid(hm, preview, true);
     if(meta){
       meta.textContent = (hm.note||'') + ' · ' + months.length + ' Monate · ' +
         hm.rows.map(function(r){return r.id;}).join(', ') +
@@ -3900,13 +3908,18 @@ refresh();
   }
   function fillDlg(){
     var body = document.getElementById('cbHmDlgBody');
-    if(!body) return;
+    var cnt = document.getElementById('cbHmCount');
+    if(!body) return false;
     var hm = getHm();
     if(!hm || !hm.rows || !hm.rows.length){
       body.innerHTML = '<p class="hm-empty">Keine Daten verfügbar.</p>';
-      return;
+      if(cnt) cnt.textContent = '';
+      return false;
     }
-    body.innerHTML = buildTable(hm, allMonths(hm), false);
+    var months = allMonths(hm);
+    body.innerHTML = buildGrid(hm, months, false);
+    if(cnt) cnt.textContent = '('+months.length+' Monate · '+hm.rows.length+' Banken)';
+    return months.length > 0;
   }
   function openDlg(){
     var dlg = document.getElementById('cbHmDlg');
@@ -3914,11 +3927,17 @@ refresh();
     function show(){
       fillDlg();
       try{
-        if(typeof dlg.showModal === 'function') dlg.showModal();
-        else { dlg.setAttribute('open',''); }
+        if(typeof dlg.showModal === 'function'){
+          if(!dlg.open) dlg.showModal();
+        } else {
+          dlg.setAttribute('open','');
+        }
       }catch(e){
         try{ dlg.setAttribute('open',''); }catch(e2){}
       }
+      // iOS: reflow after open so grid paints
+      setTimeout(function(){ fillDlg(); }, 50);
+      setTimeout(function(){ fillDlg(); }, 200);
     }
     if(getHm() && getHm().rows && getHm().rows.length){
       show();
@@ -3927,10 +3946,10 @@ refresh();
     var body = document.getElementById('cbHmDlgBody');
     if(body) body.innerHTML = '<p class="hm-empty">Daten werden geladen …</p>';
     try{
-      if(typeof dlg.showModal === 'function') dlg.showModal();
+      if(typeof dlg.showModal === 'function'){ if(!dlg.open) dlg.showModal(); }
       else dlg.setAttribute('open','');
     }catch(e){}
-    loadHm(function(){ fillDlg(); });
+    loadHm(function(){ show(); });
   }
   function closeDlg(){
     var dlg = document.getElementById('cbHmDlg');
@@ -3978,11 +3997,7 @@ refresh();
     var dlg = document.getElementById('cbHmDlg');
     if(dlg && !dlg.__hmBound){
       dlg.__hmBound = true;
-      dlg.addEventListener('click', function(e){
-        // click on backdrop closes native dialog in some browsers via cancel; also handle direct
-        if(e.target === dlg) closeDlg();
-      });
-      dlg.addEventListener('cancel', function(e){ /* Esc */ });
+      dlg.addEventListener('click', function(e){ if(e.target === dlg) closeDlg(); });
     }
   }
   function start(){ boot(); bind(); }
