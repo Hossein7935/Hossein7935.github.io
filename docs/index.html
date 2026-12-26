@@ -58,30 +58,36 @@ function paintXeurbi(){
   }
   if(metaEl)metaEl.textContent=meta.note||'';
 }
-</script><style>
-:root{color-scheme:dark;--bg:#0b1120;--page-top:#101827;--panel:#141e30;--line:#29364c;--text:#edf3ff;--muted:#aab7cc;--accent:#74d4c4;--warn:#f5c76b;--bad:#ffb2a8;--control:#202c40;--control-line:#3a4b63;--metric:#0e1727;--metric-line:#26334a;--notice-bg:#292517;--notice-line:#5e5030;--notice-text:#ffe5a3;--link-line:#35564f;--bar-label:#8292aa}
-:root[data-theme="light"]{color-scheme:light;--bg:#f3f6fb;--page-top:#e8eef7;--panel:#ffffff;--line:#d5deea;--text:#172337;--muted:#5d6b80;--accent:#087f72;--warn:#8a5b00;--bad:#b42318;--control:#ffffff;--control-line:#c7d2e0;--metric:#f6f8fc;--metric-line:#dce4ef;--notice-bg:#fff7db;--notice-line:#e5cf82;--notice-text:#624b00;--link-line:#9ac9c1;--bar-label:#65758b}
-:root[data-theme="light"] body{background:linear-gradient(180deg,var(--page-top),var(--bg) 38%)}
-:root[data-theme="light"] .btn.primary{color:#fff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,var(--page-top),var(--bg) 38%);color:var(--text);font:15px system-ui,-apple-system,sans-serif}header{padding:25px 16px 14px;max-width:1200px;margin:auto}h1{font-size:30px;margin:0;letter-spacing:-.7px}h1 span{color:var(--accent)}.sub{color:var(--muted);margin-top:4px}.wrap{max-width:1200px;margin:auto;padding:0 12px 36px}.notice{border:1px solid var(--notice-line);background:var(--notice-bg);color:var(--notice-text);padding:12px;border-radius:12px;line-height:1.45;margin:8px 0 12px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn,select{background:var(--control);color:var(--text);border:1px solid var(--control-line);border-radius:10px;padding:10px 12px;font:inherit}.primary{background:var(--accent);color:#09211e;border-color:var(--accent);font-weight:700}.status{font-size:12px;color:var(--muted);margin:8px 2px 14px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.country{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.ctop{display:flex;align-items:center;gap:10px;margin-bottom:12px}.flag{font-size:28px}.country h2{font-size:18px;margin:0}.code{font-size:12px;color:var(--muted)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:var(--metric);border:1px solid var(--metric-line);border-radius:10px;padding:9px;min-height:94px;min-width:0}.metric.has-chart{min-height:118px}.name{font-size:12px;line-height:1.3;color:var(--muted);min-height:30px}.value{font-size:21px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}.na{font-size:12px;font-weight:500;color:#aab7cc}.date{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35}.metric button{margin-top:7px;font-size:11px;padding:5px 7px;border-radius:7px}.spark{height:27px;display:flex;align-items:flex-end;gap:3px;margin-top:6px;min-width:0}.barwrap{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}.bar{width:100%;max-width:14px;min-height:2px;border-radius:3px 3px 1px 1px;background:var(--accent);opacity:.88}.bar.neg{background:#ffb2a8}.barlabel{font-size:8px;line-height:1;color:var(--bar-label);white-space:nowrap}.sparkcaption{font-size:9px;color:var(--bar-label);margin-top:2px}.sparkempty{font-size:9px;color:var(--bar-label);margin-top:7px}.yield-chart{width:100%;height:58px;margin-top:6px;display:block}.yield-chart-wrap{margin-top:4px;cursor:pointer;position:relative}.yield-chart-wrap:hover{opacity:.92}.yield-chart-wrap::after{content:'⤢';position:absolute;top:2px;right:2px;font-size:10px;opacity:.45}.yield-chart-caption{font-size:9px;color:var(--bar-label);margin-top:2px;display:flex;justify-content:space-between;gap:4px}.links{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.links a{color:var(--accent);font-size:11px;text-decoration:none;border:1px solid var(--link-line);border-radius:7px;padding:6px 8px}.footer{border-top:1px solid var(--line);margin-top:22px;padding-top:13px;color:var(--muted);font-size:12px;line-height:1.5}dialog{max-width:420px;width:calc(100% - 24px);border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--text);padding:18px}dialog::backdrop{background:#0009}dialog#chartDlg{max-width:min(720px,96vw);width:96vw;padding:16px 18px 18px}dialog#chartDlg .chart-big{width:100%;height:auto;display:block;min-height:180px}dialog#chartDlg .chart-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}dialog#chartDlg .chart-toolbar button{padding:8px 12px;border-radius:8px;border:1px solid var(--control-line);background:var(--control);color:var(--text);font:inherit;cursor:pointer}dialog#chartDlg .chart-toolbar button.active{background:var(--accent);color:#09211e;border-color:var(--accent);font-weight:700}dialog#chartDlg h3{margin:0;font-size:17px}dialog#chartDlg .chart-meta{font-size:12px;color:var(--muted);margin-top:8px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}input{width:100%;padding:10px;border:1px solid var(--control-line);border-radius:8px;background:var(--metric);color:var(--text);font:inherit}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.err{color:var(--bad)}.chart-tip{position:fixed;z-index:9999;pointer-events:none;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:8px;font-size:12px;line-height:1.35;box-shadow:0 8px 24px #0006;opacity:0;transition:opacity .12s;max-width:220px}.chart-tip.show{opacity:1}.usa-flip-toggle{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.usa-flip-toggle label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:var(--muted);margin:0;user-select:none}.usa-flip-toggle input{width:18px;height:18px;accent-color:var(--accent)}.usa-face{display:grid;grid-template-columns:1fr 1fr;gap:8px}.usa-face.hidden{display:none}.yield-chart .hit,.chart-big .hit{fill:transparent;stroke:none;cursor:crosshair}@media(min-width:760px){header{padding-top:34px}}
-svg.chart-hover{cursor:crosshair}.chart-crosshair-v,.chart-crosshair-h{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 3;opacity:.7;pointer-events:none}.chart-crosshair-dot{fill:var(--accent);stroke:var(--panel);stroke-width:2;pointer-events:none}#chartDlg .chart-big{min-height:260px}#chartDlg .chart-tip-inline{position:absolute;z-index:5;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px #0005;pointer-events:none;opacity:0;white-space:nowrap}#chartDlg .chart-tip-inline.show{opacity:1}#chartDlg #chartBody{position:relative}.usa-flip-toggle{flex-wrap:wrap;gap:8px 12px}.usa-page-select{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.usa-page-select button{padding:6px 10px;border-radius:8px;border:1px solid var(--control-line);background:var(--control);color:var(--text);font:inherit;cursor:pointer}.usa-page-select button.active{background:var(--accent);color:#09211e;border-color:var(--accent);font-weight:700}.diff-pick{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--muted);cursor:pointer;user-select:none}.diff-pick input{width:14px;height:14px;accent-color:var(--accent)}.diff-panel{grid-column:1/-1;border:1px dashed var(--line);border-radius:10px;padding:10px;background:var(--metric)}.diff-panel .name{min-height:auto}.diff-hint{font-size:11px;color:var(--muted);margin-top:4px}.sofr-fwd-panel{grid-column:1/-1}#sofrFwdChart .yield-chart-wrap svg,#sofrFwdHistChart .yield-chart-wrap svg{width:100%;max-width:100%;height:auto}.sofr-fwd-meta{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.4}.sofr-fwd-bp{font-size:12px;margin-top:4px}.sofr-fwd-bp span{margin-right:10px}.chart-axis-x,.chart-axis-y{font-size:11px;fill:var(--text);opacity:.9;pointer-events:none}.chart-tip-inline{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:12px;box-shadow:0 4px 16px #0005;opacity:0;transition:opacity .1s;z-index:5;white-space:nowrap}.chart-tip-inline.show{opacity:1}#chartBody{position:relative}dialog#chartDlg .chart-big{min-height:260px;cursor:crosshair}.chart-crosshair-v,.chart-crosshair-h{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;opacity:.85;pointer-events:none}.chart-crosshair-dot{fill:var(--accent);stroke:var(--panel);stroke-width:2;pointer-events:none}.fhlb-mode{padding:4px 10px;border-radius:8px;border:1px solid var(--control-line);background:var(--control);color:var(--text);font:inherit;cursor:pointer;margin-right:4px}.fhlb-mode.active{background:var(--accent);color:#09211e;border-color:var(--accent);font-weight:700}.effrvol-alert{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-left:6px}.effrvol-alert.normal{background:rgba(116,212,196,.2);color:var(--accent)}.effrvol-alert.watch{background:rgba(255,193,7,.2);color:#e6a700}.effrvol-alert.high{background:rgba(231,76,60,.2);color:#e74c3c}
-/* usa-nav-sticky */
-.usa-flip-toggle{position:sticky;top:0;z-index:30;background:var(--panel);margin-top:0;padding:10px 0 8px;border-top:none;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.usa-page-select{display:flex;gap:6px;flex-wrap:wrap;width:100%}
-.usa-page-select button{padding:8px 12px;min-height:36px;touch-action:manipulation}
-
-#cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c)}
-#cbHeatmap h2{margin:0 0 .35rem;font-size:1.15rem}
+</script><style>.mw-top{display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}.mw-nav{display:flex;gap:5px;font:600 14px system-ui}.mw-nav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:10px}.mw-nav a:hover{color:var(--text);background:var(--control)}.mw-nav a[aria-current]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.mw-nav svg{width:17px;height:17px;flex-shrink:0}@media(max-width:600px){.mw-top{gap:14px}.mw-nav{order:3;flex-basis:100%}.mw-nav a{justify-content:center;flex:1;background:var(--panel)}}
+#cbHeatmap{margin:2rem 0 3rem;padding:1rem 1.1rem;border:1px solid var(--line,#2a3548);border-radius:14px;background:var(--panel,#151c2c);cursor:pointer}
+#cbHeatmap:hover{outline:1px solid rgba(96,165,250,.35)}
+#cbHeatmap h2{margin:0 0 .35rem;font-size:1.15rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+#cbHeatmap h2 .hm-open{font-size:12px;font-weight:500;color:var(--muted,#9aa6b2);border:1px solid var(--line,#2a3548);border-radius:8px;padding:.15rem .55rem}
 #cbHeatmap .hm-note{font-size:12px;color:var(--muted,#9aa6b2);margin:0 0 .75rem;line-height:1.4}
 #cbHeatmap .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin-bottom:.6rem;flex-wrap:wrap}
 #cbHeatmap .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
 #cbHeatmap .hm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 #cbHeatmap table{border-collapse:collapse;font-size:11px;min-width:640px;width:100%}
 #cbHeatmap th,#cbHeatmap td{padding:4px 3px;text-align:center;border:1px solid rgba(127,140,160,.15)}
-#cbHeatmap th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0}
+#cbHeatmap th{font-weight:600;color:var(--muted,#9aa6b2)}
 #cbHeatmap td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#151c2c);z-index:1}
-#cbHeatmap td.hm-cell{width:18px;min-width:14px;height:22px;cursor:default}
+#cbHeatmap td.hm-cell{width:14px;min-width:10px;height:22px}
 #cbHeatmap .hm-meta{font-size:11px;color:var(--muted,#9aa6b2);margin-top:.55rem}
-</style><style>.mw-top{display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}.mw-nav{display:flex;gap:5px;font:600 14px system-ui}.mw-nav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:10px}.mw-nav a:hover{color:var(--text);background:var(--control)}.mw-nav a[aria-current]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.mw-nav svg{width:17px;height:17px;flex-shrink:0}@media(max-width:600px){.mw-top{gap:14px}.mw-nav{order:3;flex-basis:100%}.mw-nav a{justify-content:center;flex:1;background:var(--panel)}}</style></head><body>
+#cbHmDlg{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.72)}
+#cbHmDlg.open{display:flex}
+#cbHmDlg .box{background:var(--panel,#101827);border:1px solid var(--line,#2a3548);border-radius:14px;max-width:min(98vw,1400px);max-height:92vh;width:100%;display:flex;flex-direction:column;overflow:hidden}
+#cbHmDlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line,#2a3548)}
+#cbHmDlg .hd h3{margin:0;font-size:1.05rem}
+#cbHmDlg .hd button{border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+#cbHmDlg .bd{overflow:auto;padding:10px 12px 16px;-webkit-overflow-scrolling:touch}
+#cbHmDlg table{border-collapse:collapse;font-size:10px;width:max-content;min-width:100%}
+#cbHmDlg th,#cbHmDlg td{padding:3px 2px;text-align:center;border:1px solid rgba(127,140,160,.12)}
+#cbHmDlg th{font-weight:600;color:var(--muted,#9aa6b2);position:sticky;top:0;background:var(--panel,#101827);z-index:2}
+#cbHmDlg td.hm-lab{text-align:left;white-space:nowrap;padding-right:8px;font-weight:600;position:sticky;left:0;background:var(--panel,#101827);z-index:1}
+#cbHmDlg td.hm-cell{width:11px;min-width:8px;height:20px}
+#cbHmDlg .hm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted,#9aa6b2);margin:0 0 8px;flex-wrap:wrap}
+#cbHmDlg .hm-legend i{display:inline-block;width:14px;height:14px;border-radius:3px}
+</style></head><body>
 <header><div class="mw-top"><h1>Macro<span>Watch</span></h1><nav class="mw-nav" aria-label="Hauptmenü"><a href="./" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="2" width="6" height="6" rx="1"/><rect x="12" y="2" width="6" height="6" rx="1"/><rect x="2" y="12" width="6" height="6" rx="1"/><rect x="12" y="12" width="6" height="6" rx="1"/></svg>Übersicht</a><a href="./handel/"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l5.5-6 4 3L18 5m-6 0h6v6"/></svg>Handel</a></nav></div><div class="sub">Makro-Dashboard v10 · 6 Länder</div></header>
 <main class="wrap">
 <div class="notice"><b>Hinweis:</b> Maus über Chart → Zeitpunkt & Wert. Chart antippen → vergrößern. TIPS/Bankreserven nur USA. USA: Umschalter → SOFR, Spreads, Reserven, Schulden & <b>Kupfer/Gold</b>.</div>
@@ -2725,117 +2731,6 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='usaExtraToggl
 refresh();
 </script><script src="eur-dollar.js?v=6"></script>
 
-<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap">
-  <h2>Zentralbank-Bilanzen · Heatmap</h2>
-  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung — je stärker die Änderung, desto intensiver die Farbe. Daten werden automatisch aktualisiert.</p>
-  <div class="hm-legend">
-    <span>Schrumpfung</span>
-    <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
-    <span>Ausweitung</span>
-  </div>
-  <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
-  <div class="hm-meta" id="cbHeatmapMeta"></div>
-</section>
-<script>
-(function(){
-  function colorFor(pct){
-    if(pct==null||!Number.isFinite(pct)) return 'rgba(127,140,160,.12)';
-    // map -3% .. +3% onto green→yellow→red (stronger = stronger color)
-    var x = Math.max(-4, Math.min(4, pct)) / 4; // -1..1
-    if(x < 0){
-      // green intensity
-      var g = Math.round(40 + (-x) * 100);
-      return 'rgb(' + Math.round(20+(-x)*30) + ',' + g + ',' + Math.round(50+(-x)*20) + ')';
-    }
-    if(Math.abs(x) < 0.08) return 'rgb(180,160,60)';
-    var r = Math.round(160 + x * 80);
-    var gg = Math.round(140 - x * 100);
-    return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
-  }
-  function paint(){
-    var root = document.getElementById('cbHeatmapTable');
-    var meta = document.getElementById('cbHeatmapMeta');
-    if(!root) return;
-    var hm = (typeof data !== 'undefined' && data && data.heatmap && data.heatmap.cb) || (window.__MW_DATA && window.__MW_DATA.heatmap && window.__MW_DATA.heatmap.cb);
-    // Also accept payload shape where heatmap is top-level after load from data.json
-    if(!hm && typeof histories !== 'undefined' && window.heatmapCb) hm = window.heatmapCb;
-    if(!hm || !hm.rows || !hm.rows.length){
-      // try reading from embedded last fetch via data.json fields on data object
-      try{
-        if(window.__cbHeat){ hm = window.__cbHeat; }
-      }catch(e){}
-    }
-    if(!hm || !hm.rows || !hm.rows.length){
-      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
-      return;
-    }
-    // union of months
-    var monthSet = {};
-    hm.rows.forEach(function(r){ (r.months||[]).forEach(function(m){ monthSet[m.month]=1; }); });
-    var months = Object.keys(monthSet).sort();
-    // show last ~72 months for readability
-    if(months.length > 72) months = months.slice(-72);
-    var html = '<table><thead><tr><th></th>';
-    months.forEach(function(m){
-      var lab = m.slice(2,7); // YY-MM shorter
-      html += '<th title="'+m+'">'+lab.replace('-','/')+'</th>';
-    });
-    html += '</tr></thead><tbody>';
-    hm.rows.forEach(function(r){
-      var map = {};
-      (r.months||[]).forEach(function(m){ map[m.month]=m; });
-      html += '<tr><td class="hm-lab">'+r.name+'</td>';
-      months.forEach(function(m){
-        var cell = map[m];
-        var pct = cell && cell.pct;
-        var title = r.name+' · '+m+(pct!=null ? (' · '+pct.toFixed(2)+' %') : ' · k.A.');
-        if(cell && cell.value!=null) title += ' · Stand '+Number(cell.value).toLocaleString('de-DE');
-        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+title.replace(/"/g,'')+'"></td>';
-      });
-      html += '</tr>';
-    });
-    html += '</tbody></table>';
-    root.innerHTML = html;
-    if(meta){
-      meta.textContent = (hm.note||'') + (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '');
-    }
-  }
-  function boot(){
-    // Prefer data.heatmap from in-page data object after MacroWatch loads data.json
-    function pull(){
-      try{
-        if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb){
-          paint();
-          return true;
-        }
-      }catch(e){}
-      return false;
-    }
-    if(pull()) return;
-    // fetch data.json directly so heatmap works even if main data shape differs
-    fetch('data.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-      if(j && j.heatmap && j.heatmap.cb){
-        try{ if(typeof data === 'object' && data) data.heatmap = j.heatmap; }catch(e){}
-        window.__cbHeat = j.heatmap.cb;
-        paint();
-      } else paint();
-    }).catch(function(){ paint(); });
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); });
-  else setTimeout(boot, 200);
-  setTimeout(boot, 1500);
-  setTimeout(boot, 4000);
-  // re-paint after main render
-  try{
-    if(typeof render === 'function' && !render.__cbHm){
-      var o = render;
-      render = function(){ var r=o.apply(this,arguments); setTimeout(boot, 50); return r; };
-      render.__cbHm = true;
-    }
-  }catch(e){}
-})();
-</script>
-
 <script>
 /* Japan yields — line charts like y2/y10 cards + page3 diff */
 (function () {
@@ -3882,4 +3777,162 @@ refresh();
 })();
 </script>
 
+<section id="cbHeatmap" aria-label="Zentralbank-Bilanz Heatmap" title="Klicken zum Vergrößern – volle Historie">
+  <h2>Zentralbank-Bilanzen · Heatmap <span class="hm-open">Klick = Vollansicht</span></h2>
+  <p class="hm-note">Monatliche Änderung der Bilanzsumme (Fed, BoJ, EZB, BoE). <b>Grün</b> = Schrumpfung, <b>Gelb</b> = stabil, <b>Rot</b> = Ausweitung. Klick öffnet die <b>volle Historie</b> in einem Bild.</p>
+  <div class="hm-legend">
+    <span>Schrumpfung</span>
+    <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
+    <span>Ausweitung</span>
+  </div>
+  <div class="hm-scroll"><div id="cbHeatmapTable">Lade Heatmap …</div></div>
+  <div class="hm-meta" id="cbHeatmapMeta"></div>
+</section>
+<div id="cbHmDlg" role="dialog" aria-modal="true" aria-label="Heatmap Vollansicht">
+  <div class="box">
+    <div class="hd"><h3>Zentralbank-Bilanzen · volle Historie</h3><button type="button" id="cbHmClose" aria-label="Schließen">×</button></div>
+    <div class="bd">
+      <div class="hm-legend">
+        <span>Schrumpfung</span>
+        <i style="background:#1b7a4a"></i><i style="background:#3d9b5f"></i><i style="background:#c9a227"></i><i style="background:#d97706"></i><i style="background:#c2410c"></i><i style="background:#9f1239"></i>
+        <span>Ausweitung</span>
+      </div>
+      <div id="cbHmDlgBody">…</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  function colorFor(pct){
+    if(pct==null||!Number.isFinite(pct)) return 'rgba(127,140,160,.12)';
+    var x = Math.max(-4, Math.min(4, pct)) / 4;
+    if(x < 0){
+      var g = Math.round(40 + (-x) * 100);
+      return 'rgb(' + Math.round(20+(-x)*30) + ',' + g + ',' + Math.round(50+(-x)*20) + ')';
+    }
+    if(Math.abs(x) < 0.08) return 'rgb(180,160,60)';
+    var r = Math.round(160 + x * 80);
+    var gg = Math.round(140 - x * 100);
+    return 'rgb(' + r + ',' + Math.max(20,gg) + ',' + Math.round(30 + (1-x)*20) + ')';
+  }
+  function getHm(){
+    try{
+      if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb) return data.heatmap.cb;
+    }catch(e){}
+    return window.__cbHeat || null;
+  }
+  function buildTable(hm, months, compact){
+    var html = '<table><thead><tr><th></th>';
+    months.forEach(function(m){
+      var lab = compact ? m.slice(2,7).replace('-','/') : m.slice(0,7);
+      html += '<th title="'+m+'">'+lab+'</th>';
+    });
+    html += '</tr></thead><tbody>';
+    hm.rows.forEach(function(r){
+      var map = {};
+      (r.months||[]).forEach(function(m){ map[m.month]=m; });
+      html += '<tr><td class="hm-lab">'+r.name+'</td>';
+      months.forEach(function(m){
+        var cell = map[m];
+        var pct = cell && cell.pct;
+        var title = r.name+' · '+m+(pct!=null ? (' · '+pct.toFixed(2)+' %') : ' · k.A.');
+        if(cell && cell.value!=null) title += ' · Stand '+Number(cell.value).toLocaleString('de-DE');
+        html += '<td class="hm-cell" style="background:'+colorFor(pct)+'" title="'+title.replace(/"/g,'')+'"></td>';
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table>';
+    return html;
+  }
+  function allMonths(hm){
+    var monthSet = {};
+    hm.rows.forEach(function(r){ (r.months||[]).forEach(function(m){ monthSet[m.month]=1; }); });
+    return Object.keys(monthSet).sort();
+  }
+  function paint(){
+    var root = document.getElementById('cbHeatmapTable');
+    var meta = document.getElementById('cbHeatmapMeta');
+    if(!root) return;
+    var hm = getHm();
+    if(!hm || !hm.rows || !hm.rows.length){
+      root.textContent = 'Heatmap-Daten noch nicht geladen (nächster Auto-Update).';
+      return;
+    }
+    var months = allMonths(hm);
+    // preview: last 96 months (~8y) on page; full in dialog
+    var preview = months.length > 96 ? months.slice(-96) : months;
+    root.innerHTML = buildTable(hm, preview, true);
+    if(meta){
+      meta.textContent = (hm.note||'') + ' · ' + months.length + ' Monate gesamt' +
+        (hm.updatedAt ? (' · Stand '+hm.updatedAt.slice(0,16).replace('T',' ')+' UTC') : '') +
+        ' · Klick = Vollansicht';
+    }
+  }
+  function openDlg(){
+    var hm = getHm();
+    if(!hm || !hm.rows) return;
+    var months = allMonths(hm);
+    var body = document.getElementById('cbHmDlgBody');
+    if(body) body.innerHTML = buildTable(hm, months, false);
+    var dlg = document.getElementById('cbHmDlg');
+    if(dlg){ dlg.classList.add('open'); document.body.style.overflow='hidden'; }
+  }
+  function closeDlg(){
+    var dlg = document.getElementById('cbHmDlg');
+    if(dlg){ dlg.classList.remove('open'); document.body.style.overflow=''; }
+  }
+  function boot(){
+    function pull(){
+      try{
+        if(typeof data === 'object' && data && data.heatmap && data.heatmap.cb){
+          paint();
+          return true;
+        }
+      }catch(e){}
+      return false;
+    }
+    if(pull()) return;
+    fetch('data.json', {cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+      if(j && j.heatmap && j.heatmap.cb){
+        try{ if(typeof data === 'object' && data) data.heatmap = j.heatmap; }catch(e){}
+        window.__cbHeat = j.heatmap.cb;
+        paint();
+      } else paint();
+    }).catch(function(){ paint(); });
+  }
+  function bind(){
+    var sec = document.getElementById('cbHeatmap');
+    if(sec && !sec.__hmBound){
+      sec.__hmBound = true;
+      sec.addEventListener('click', function(e){
+        if(e.target && e.target.closest && e.target.closest('a')) return;
+        openDlg();
+      });
+    }
+    var clo = document.getElementById('cbHmClose');
+    if(clo && !clo.__hmBound){
+      clo.__hmBound = true;
+      clo.addEventListener('click', function(e){ e.stopPropagation(); closeDlg(); });
+    }
+    var dlg = document.getElementById('cbHmDlg');
+    if(dlg && !dlg.__hmBound){
+      dlg.__hmBound = true;
+      dlg.addEventListener('click', function(e){ if(e.target === dlg) closeDlg(); });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDlg(); });
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(boot, 200); setTimeout(bind, 250); });
+  else { setTimeout(boot, 200); setTimeout(bind, 250); }
+  setTimeout(boot, 1500);
+  setTimeout(boot, 4000);
+  setTimeout(bind, 500);
+  try{
+    if(typeof render === 'function' && !render.__cbHm){
+      var o = render;
+      render = function(){ var r=o.apply(this,arguments); setTimeout(boot, 50); setTimeout(bind, 80); return r; };
+      render.__cbHm = true;
+    }
+  }catch(e){}
+})();
+</script>
 </body></html>
